@@ -15,20 +15,25 @@ never seen the code, and asked each one what had cost it time.
 
 ## The short answer
 
-- **Scattered facts cost readers the most.** The same number written out in
-  five files, or ten tables that have to agree and don't mention each
-  other. Give a fact one place and a name.
-- **Lost reasons came next.** The program knew what had wrecked a plane, and
-  reported only that it was wrecked. Keep the reason with the result.
-- **Then common words with several meanings,** which fill a search with
-  other things.
-- **Misleading names and stale comments cost less than we thought.** Readers
-  found plenty when we asked about them. When we asked only what had cost
-  them time, they hardly came up.
+Readers complained first about two things:
+
+- **Scattered facts.** The same number was written out in five files. Ten
+  tables had to agree, and didn't mention each other. Give a fact one place
+  and a name.
+- **Lost reasons.** The program knew what had wrecked a plane, and reported
+  only that it was wrecked. Keep the reason with the result.
+
+Fixing them made a change smaller, and gave a question an answer. The rest
+surprised us more:
+
+- **Misleading names and stale comments hardly came up.** Readers found
+  plenty when we asked about them. When we asked only what had cost them
+  time, they talked of other things. Common words with several meanings
+  did come up, because they fill a search.
 - **Function length made no clear difference.** One long function, and the
   same function split into 33 helpers, came out about level.
-- **Tidy code isn't quicker to read into.** Readers took as many steps after
-  the cleanup as before it. What shrank was the change they had to make.
+- **Tidying didn't make reading quicker.** Readers took about as many steps
+  after the cleanup as before it.
 
 These were small trials on one codebase. Each chapter says how far its
 result goes, and [one page](method.md) has the method, the limits and the
@@ -72,59 +77,62 @@ the rule.
 - A fact lives in one place, and has a name. Ask "if this changes, must
   that change too?" If yes, share it: a reader can search for a name, and
   can't tell one bare 9.81 from another. If no, leave similar code alone.
-- Bring together what must agree, such as tables with a row for each kind
-  of thing. If you can't, because they're in two languages, make a check
-  fail when one is missed. A comment that lists the others is the last
-  resort, because it's soon incomplete.
+- When several tables or files each need an entry for every kind of thing,
+  add a test that fails if one is missing. Whoever finds one table can't
+  tell that there are others, and a comment listing them is soon out of
+  date. Merge them only if they do the same job.
 - When code decides something, keep the reason with the result, so that
   the output can answer "why did this happen?"
 - One word for one idea. Search before you name something. If it's the
   same idea, use the word that's there. If it's a different idea, pick
   another word, because readers find their way by searching.
 - Write down what the code takes for granted, such as "these never stop".
-  Otherwise a reader has to work it out from the whole of the code.
+  Otherwise a reader has to work it out from all of the code.
 - A comment says what the code can't: why, in what units, what was tried
   and failed. Delete one that repeats the code. Nothing checks a comment,
   and readers believe it.
 - Don't write "everything about X is here" unless it will stay true. It
   stops a reader from looking further.
 - A name covers what the thing does, all of it and nothing else. If a file
-  called Crash handles only cars, call it CarCrash.
-- There is no limit on the length of a function. Keep steps together when
-  they run in order and share state. Lift out a piece that means something
+  called Crash handles only cars, call it CarCrash, or somebody looking for
+  plane crashes will open it.
+- There is no limit on the length of a function, because splitting one
+  doesn't make it easier to follow by itself. Keep steps together when they
+  run in order on the same variables. Lift out a piece that means something
   alone or is used twice. Give special cases a name and an early return.
 - Keep lines short enough for a search result, 200 characters at most.
   Search tools cut long lines off, or leave them out.
 - After you rename, move or delete something, search for what still points
-  to it: code, comments and documents. Where no compiler checks names, run
-  a tool that does.
-- When the tests pass, have somebody new read the change. They find what
-  no test reaches.
+  to it: code, comments and documents. What's left over misleads readers
+  or breaks when it runs. Where no compiler checks names, run a linter that
+  does.
+- When the tests pass, have somebody new read the change. They can find
+  what no test reaches.
 - A cleanup has worked if the next change touches fewer places, or if a
   question that had no answer has one. Shorter code isn't the aim.
 ```
 
-Every rule carries its reason on purpose. An agent follows an instruction
-literally, past the point where a person would shrug and use judgement. A
-reason tells it where to stop.
+Every rule carries its reason on purpose. An agent can follow an
+instruction literally, past the point where a person would shrug and use
+judgement. A reason should help it to see where to stop.
 
-They're in order: what cost our readers most comes first.
+The first three are what our readers put at the top of their lists.
 
 ## How far to trust each one
 
 | The rule | What's behind it | How sure |
 |---|---|---|
-| A fact lives in one place | First on the list of all three readers who changed a number. One edit now, where it took five. [More](cleanup.md) | Strong |
-| Bring together what must agree | On the list of all fifteen who added a thing. A comment that named some of the places didn't help. [More](cleanup.md#what-we-missed) | Strong on the cost. We haven't tried the cure yet |
-| Keep the reason with the result | First on the list of all three who asked "why?" All nine can now find the answer, where none could. [More](cleanup.md) | Strong |
-| One word for one idea | Once the bare number was gone, all twelve who changed it raised this next. [More](lost-time.md#where-names-and-comments-do-matter) | Good |
-| Write down what's taken for granted | Eight of the fifteen who added a thing. [More](method.md#the-numbers) | Fair |
-| Comments say why | Readers named many bad comments when asked about comments, and hardly any when asked what cost them time. [More](lost-time.md) | Fair |
-| A name covers what the thing does | Readers named many when asked, and one in three wasted a step on one. [More](lost-time.md#the-leading-question) | Fair |
-| No limit on function length | About level over 54 answers. [More](functions.md) | Good against a limit. The advice on special cases is a lean |
+| A fact lives in one place | All three readers who changed a number put this first. It takes one edit now, where it took five. [More](cleanup.md) | Strong |
+| Test that no table is missed | All fifteen readers who added a thing complained of this. A comment that named some of the tables didn't help. [More](cleanup.md#what-we-missed) | Strong on the problem. We haven't tried the cure yet |
+| Keep the reason with the result | All three who asked "why?" put this first. All nine since can find the answer, where none could. [More](cleanup.md) | Strong |
+| One word for one idea | Once the bare number was gone, all twelve readers who changed it complained of this. [More](lost-time.md#where-names-and-comments-do-matter) | Good |
+| Write down what's taken for granted | Eight of the fifteen who added a thing complained of this. [More](method.md#the-numbers) | Fair |
+| Comments say why, and don't claim to be complete | Readers named many bad comments when asked about comments, and hardly any when asked what cost them time. [More](lost-time.md) | Fair |
+| A name covers what the thing does | Readers named many when asked. Of three who weren't asked, one opened a file it didn't need. [More](lost-time.md#the-leading-question) | Fair |
+| No limit on function length | About level over 54 answers. [More](functions.md) | Fair. The advice on special cases is only a hint |
 | Short lines | Nine of 45 readers had results cut off or left out. [More](method.md#the-numbers) | Fair |
 | Search after a rename; have somebody new read it | I broke something no test reached, and three of three readers found it. [More](cleanup.md#the-bugs-i-made) | It happened once |
-| How to judge a cleanup | Reading took as many steps as before. [More](cleanup.md) | Good |
+| How to judge a cleanup | Reading took as many steps as before. [More](cleanup.md) | Fair |
 
 All of this is from [one codebase, in small trials](method.md).
 
@@ -142,8 +150,8 @@ If your instructions have any of these, consider taking them out.
 
 # What cost readers time
 
-Every reader in our trials was a fresh agent. It got the code, one job,
-and no notes about where things were. The jobs were small and ordinary:
+Every reader was a fresh agent. It got the code, one job, and no notes
+about where things were. The jobs were small and ordinary:
 
 1. **Change a number.** Make the tank's shell drop faster as it flies.
 2. **Add a thing.** Plan an ice cream van that drives itself round the
@@ -168,8 +176,8 @@ cleanup. For each job, all three put the same kind of thing first:
 | Add a thing | What there is to know of each kind of car was in about ten tables, with nothing to say that the others were there |
 | Explain something | Ten different tests ended in one flag that said "crashed", and the reason was lost |
 
-So the costly things were facts that had to be put together from pieces,
-and a fact that had been thrown away. Further down the lists came:
+So at the top were facts that had to be put together from pieces, and a
+fact that had been thrown away. Further down the lists came:
 
 - **What the code takes for granted.** Two of the three who planned the
   van had to work out that cars in the towns never stop. It was "only
@@ -203,29 +211,32 @@ Half were about names, and I wrote a first version of this book that said
 so in its first line. Then a reader of the draft pointed out that we'd
 asked for names, so we ran the trial again.
 
-The names were real. All six readers who were asked what wrecks a *plane*
-objected that `Crash.swift` was only about cars. But an irritation isn't a
-cost. Among the three with the plain question, one opened that file. It
-was about a twentieth of what that reader read, and it didn't think the
-file worth a mention.
+The bad names were real. Until I renamed it, every reader with that prompt
+who was asked what wrecks a *plane* objected that `Crash.swift` was only
+about cars. But an irritation isn't a cost. Among the three with the plain
+question, one opened that file. It was about a twentieth of all that the
+reader looked at, and its list of costs doesn't mention it.
 
 This matters beyond our game. If you ask an agent to look for bad names,
 or long functions, or missing comments, it will find some. That tells you
 that they're there. It doesn't tell you that they're what's slowing
 anybody down.
 
+The plain question has a limit as well. It tells you what readers *say*
+cost them most, and we can't measure that directly.
+
 ## Where names and comments do matter
 
 So names and comments come lower in our rules than they did, but they're
 still there.
 
-**One word for several things** is the one that readers raised without
-being asked. Agents find their way by searching, and a word with four
-meanings brings back all four. `traffic` was a class, a step of the
-simulation, a constant and a lookup. After the cleanup, when the bare
-`9.81`s were gone, all twelve readers who changed the shell's fall
-complained of the next thing down: "shell" and "falls" each meant other
-things as well.
+**One word for several things** is the one that readers raised without being
+asked. Agents find their way by searching, and a word with four meanings
+brings back all four. `traffic` was a class, a constant, a step of the
+simulation, and a question the page could ask. After the cleanup, when the
+bare `9.81`s were gone, all twelve readers who changed the shell's fall (six
+of them [with a glossary](glossary.md)) complained of the next thing down:
+"shell" and "falls" each meant other things as well.
 
 The other kinds came up mostly when we asked for them, though several
 readers found each one independently:
@@ -235,14 +246,14 @@ readers found each one independently:
   Names like these are often right on the day they're given. Then the code
   grows, and the name stays.
 - **A comment that claims to be complete.** One table was headed "What
-  there is to know of each make" of car. Seven other files had tables like
-  it, which is the very thing that cost the van's planners most.
+  there is to know of each make" of car. Other files had tables like it,
+  which is the very thing that the van's planners put first.
 - **A comment that has gone stale.** One said that you can't get into the
   town's cars. Once, that was so. Readers had to go and find out.
 
 A comment can save time, too. After the cleanup, one said in passing that
-the airfield's gun "has its own sum". A reader listed it unasked, as a
-thing that had helped.
+the airfield's gun "has its own sum". A reader listed it unasked, as a thing
+that had helped.
 
 # What the cleanup bought
 
@@ -252,8 +263,8 @@ Later, new readers did the same jobs again with the plain question, on
 the code from before and the code from after. In all, six readers did each
 job before the cleanup, and nine after it.
 
-Apart from some of its messages, the game does exactly what it did before.
-About fifty automatic checks came out identical, to the last bit.
+About fifty automatic checks came out exactly as before. I did break one
+thing that they didn't reach, and it's [below](#the-bugs-i-made).
 
 ## One change: five places to one
 
@@ -277,7 +288,7 @@ static let speed = 365.0, falls = 9.81, life = 8.0
 
 "Make the shell drop faster" went from edits in five files to one edit of
 one number. All nine new readers gave exactly that answer. The copied
-number had been first on every list of costs, and it was gone.
+number had been at the top of the lists, and it was gone from them.
 
 **A caution.** The readers before the cleanup found all five places too.
 So the change became smaller, and we can't say that it became safer. Fewer
@@ -294,7 +305,16 @@ Before, all six readers said that nothing in the game's output named the
 cause. They suggested ways to narrow it down from a recording, and
 admitted that several causes would look the same.
 
-The fix was a list of causes, with the cause carried along in the event.
+The fix was a list of causes, with the cause carried along in the event:
+
+```swift
+// Cut down
+enum Doom { case shot, ground, water, wall, tree, car, train }
+
+// Before: wreck(plane)
+wreck(plane, on: .tree)
+```
+
 After, all nine could say where to find it. Players got something as well,
 because the game can now tell you: "The tree won."
 
@@ -325,11 +345,12 @@ The leading question gave us a long list, and we worked through it. It
 didn't make plain what cost the most, and for one of the three jobs we
 walked straight past it. To add a kind of car, you have to find ten
 tables. That was in the first lists too, but as a complaint about a
-comment: "What there is to know of each make", when seven other files had
-tables of their own.
+comment: "What there is to know of each make", when other files had tables
+of their own.
 
 So I mended the comment. It now names some of the other tables. In the
-last rounds, all twelve readers who planned the van still had the tables
+last rounds, all twelve readers who planned the van (six of them
+[with a glossary](glossary.md)) still had the tables
 on their lists, and ten put them first. Nine added that the comment names
 only some of them. The comment had never been the problem.
 
@@ -338,7 +359,8 @@ only some of them. The comment had never been the problem.
 **A name.** I called the shell's gravity `falls`, and the next three
 readers objected, because `falls` was already a bullet's drop and a
 walking person's falling speed. I'd broken a rule about names while
-tidying names. That's why the rule says to search first.
+tidying names. It's still called that, and readers still complain. That's
+why the rule says to search first.
 
 **A crash.** I removed a table called `DRIVES` and missed one place that
 used it, in a branch that ran only when a town driver spoke near you. It
@@ -346,27 +368,9 @@ would have thrown an error in the middle of the game. Every test passed.
 All three readers who were planning the ice cream van came across that
 line, and all three reported it, though nobody had asked them about bugs.
 
-JavaScript has no compiler to catch that, so a check for undefined names
-now runs before every release. The order of work I'd recommend is to tidy,
-to test, and then to have somebody new read it.
-
-## And the build: look before you split
-
-A full test build took 275 seconds, and the usual advice is to split a big
-module into smaller ones. Timing it first changed the question. The
-engine was under half of the wait, and everything that uses the engine has
-to be built again whenever it changes, so splitting it promised little.
-
-The compiler can say which expressions it took longest to work out. Five
-lines, out of 37,000, took about 30 seconds between them. Each was a long
-sum or list in which the compiler had to guess the types. Writing the
-types in, or using a plain loop, fixed all five, and nothing had to be
-rearranged. In Swift, this finds them:
-
-```sh
-swiftc -typecheck -Xfrontend -debug-time-expression-type-checking \
-  $(find Sources/YourModule -name '*.swift') 2>&1 | sort -rn | head
-```
+JavaScript has no compiler to catch that, so a check for undefined names now
+runs before every release. The order of work I'd recommend is to tidy, to
+test, and then to have somebody new read it.
 
 # Does a glossary help?
 
@@ -383,8 +387,8 @@ eighteen had the same code without it.
 
 It didn't cure the complaint. That makes sense afterwards. An agent finds
 its way with a text search. A page can explain that `falls` is a shell's
-drop, a bullet's drop and a walking person's speed, but searching for
-`falls` still brings back all three.
+drop, a bullet's drop and a walking person's falling speed, but searching
+for `falls` still brings back all three.
 
 It may have saved some steps. After nine readers a side the gap was five
 steps, so I ran nine more a side, and wrote down first that I'd believe it
@@ -395,12 +399,10 @@ this one didn't show that it pays for that. A glossary may well do more
 where people and agents have to agree on what to call things, or in a
 business with words of its own. We didn't test that.
 
-What should help is what a search can see: a different word for a
-different thing. That's what the rule asks for.
+What should help is what a search can see: a different word for a different
+thing. That's what the rule asks for.
 
 # Long functions or short
-
-People have argued about this for decades, so we tried it.
 
 One function drives every car in the game. It runs to 207 lines: where
 each wheel is, how hard it presses on the road, how it grips, what the
@@ -475,9 +477,10 @@ func spinInTheAir(_ wheel: Wheel) {
 **The long version did better on the bug.** Two small-model readers of the
 short version proposed the right fix and gave a wrong explanation. The
 large model explained it every time, but needed more steps in the short
-version: 7.0 on average, against 4.7. In the long version, the wrong
-number and what it does are on one page. In the short version, a reader
-has to carry it from function to function.
+version: 7.0 on average, against 4.7. The check we'd removed kept a wheel
+that has come off from dragging on the one beside it. In the long version,
+the cause and the effect are on one page. In the short version, they're in
+different functions.
 
 **The short version took the small model more reading** on all three jobs:
 5.4 steps on average, against 4.3.
@@ -489,12 +492,12 @@ as 2 of 6 against 5 of 6 turns up by luck about one time in four.
 
 Don't use length to decide. This function is four times as long as a
 common linter allows by default (ESLint's rule stops at 50 lines). If
-length by itself did much harm, splitting it should have shown a clear
-gain, and it didn't.
+length by itself did great harm, splitting it should have shown a clear
+gain, and it didn't. (A small gain could hide in groups of this size.)
 
 Decide by what the pieces are. Steps that run in order and share what
 they're working on can stay together. A special case is worth a name and
-an early return, though that part is only a lean.
+an early return, though our evidence for that is only a hint.
 
 We kept the long version.
 
@@ -510,16 +513,15 @@ is John Ousterhout's, from *A Philosophy of Software Design*.
 It fits what we measured better than I expected. In the words of
 `codebase-design`, a good module has *locality*: a change, a bug or a piece
 of knowledge is in one place, and not spread across everybody who uses it.
-Our readers had never heard the word. Two of the three things that cost
-them most were a lack of it: gravity in five files, and each kind of car
-in ten tables.
+Two of the three things our readers put first were a lack of it: gravity
+in five files, and each kind of car in ten tables.
 
-So for the largest costs, his is the tool. It's made for finding knowledge
-that has leaked, and putting it behind one interface. Our small case shows
-the size this can come in: the tanks, the page and the tests now ask one
-short function how high to aim, and none of them knows how a shell falls.
+So for scattered facts, his is the tool. It's made for finding knowledge
+that has spread, and putting it behind one interface. That can be a small
+job: the tanks, the page and the tests now ask one short function how high
+to aim, and none of them knows how a shell falls.
 
-They agree about length, too. `codebase-design` says that depth belongs to
+His skills and our rules agree about length, too. `codebase-design` says that depth belongs to
 the interface and not to what's behind it, so a long function behind a
 simple call is no fault. The other skill warns about small functions
 pulled out so that they can be tested, while "the real bugs hide in how
@@ -528,7 +530,7 @@ they're called".
 
 ## What these rules add
 
-**A check on small interfaces.** The third large cost was that a crash
+**A check on small interfaces.** The third thing at the top was that a crash
 didn't say why. That interface was very small, and it was small because it
 left out something people needed. A deep module hides *how*. It shouldn't
 hide *why*.
@@ -561,7 +563,8 @@ comments, these rules are enough.
 # Try it on your own code
 
 What trips readers up in our code may not be what trips them up in yours.
-You can find out in an afternoon.
+You can find out in an afternoon, and one job with three readers is enough
+for a first look.
 
 ## 1. Choose three small, real jobs
 
@@ -643,11 +646,11 @@ from all three. The before-and-after figures leave out the first, because
 the game had grown since.
 
 **The plain question** (45 readers) came after the cleanup was finished.
-Nine readers had the code from just before it, the same as the second
-round above. Eighteen had the finished code, and eighteen more had the
-finished code with [a glossary](glossary.md). I took one file out of the finished code
-for this: a guided tour of it, written during the cleanup, that happened
-to give away the answer to the first job.
+Nine readers had the code from just before it, the same as the second round
+above. Eighteen had the finished code, and eighteen more had the finished
+code with [a glossary](glossary.md). I took one file out of the finished
+code for this: a guided tour of it, written during the cleanup, that
+happened to give away the answer to the first job.
 
 **The functions trial** (54 readers) is described in
 [its own chapter](functions.md).
@@ -656,7 +659,7 @@ to give away the answer to the first job.
 
 - **It's one codebase,** in one style, written mostly by AI.
 - **The groups are small.** Five files to one is plain enough, and so is 9
-  of 9 against 0 of 9. The finer differences are leanings.
+  of 9 against 0 of 9. The finer differences are only hints.
 - **The readers were all Claude models.** Other models, and people, may
   trip on other things.
 - **I marked my own work.** I did the cleanup, wrote the answer sheets,
@@ -664,7 +667,8 @@ to give away the answer to the first job.
   version each reader had been given. I went over the closest result a
   second time before publishing, and it held.
 - **What readers say isn't what they do.** "What cost me time" is a
-  reader's own account. We counted steps as well, but we have only looked
+  reader's own account, and each job had its own first complaint, so we
+  can't rank one against another. We counted steps as well, but we have only looked
   at a few of the steps one by one.
 - **Some of the cost was ours.** Many readers lost a step or two to
   commands that their sealed copy refused, or looked for a folder that
@@ -714,6 +718,7 @@ said they'd made too broad.
 | The number is written out in many places | 3 of 3 | 0 of 6 | 0 of 6 |
 | Common words make searching noisy | 2 of 3 | 6 of 6 | 6 of 6 |
 | **Of those who added a thing** | | | |
+| Common words make searching noisy | 0 of 3 | 0 of 6 | 1 of 6 |
 | Tables that must agree are scattered | 3 of 3 | 6 of 6 | 6 of 6 |
 | Something is taken for granted and not said | 2 of 3 | 3 of 6 | 3 of 6 |
 | **Of those who explained something** | | | |
@@ -734,21 +739,10 @@ said they'd made too broad.
 **Marking the functions trial.** On the hand brake, "fully right" means
 right for every vehicle, both for a wheel in the air and for one that has
 come off. The chance of a gap as wide as 2 of 6 against 5 of 6, if the two
-versions were really the same, is 0.24 (Fisher's exact test, two-sided).
-On the bug, two of the large model's three readers of the short version
-proposed a different fix from putting back what we'd taken out. As far as I can tell
-from reading it, theirs would work too, and I counted it as right.
-
-**The build,** timed once each on a small two-core laptop. The five lines
-account for about 30 of the 45 seconds saved, and I can't say what the rest
-was.
-
-| | Before | After |
-|---|---:|---:|
-| Full test build | 275 s | 230 s |
-| Checking types: the engine | 41 s | 31 s |
-| Checking types: the test tool | 29 s | 11 s |
-| Checking types: the text layer | 8 s | 4 s |
+versions were really the same, is 0.24 (Fisher's exact test, two-sided). On
+the bug, two of the large model's three readers of the short version
+proposed a different fix from putting back what we'd taken out. As far as I
+can tell from reading it, theirs would work too, and I counted it as right.
 
 # What we'd like to know next
 

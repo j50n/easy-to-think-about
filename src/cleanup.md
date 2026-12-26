@@ -6,8 +6,8 @@ Later, new readers did the same jobs again with the plain question, on
 the code from before and the code from after. In all, six readers did each
 job before the cleanup, and nine after it.
 
-Apart from some of its messages, the game does exactly what it did before.
-About fifty automatic checks came out identical, to the last bit.
+About fifty automatic checks came out exactly as before. I did break one
+thing that they didn't reach, and it's [below](#the-bugs-i-made).
 
 ## One change: five places to one
 
@@ -31,7 +31,7 @@ static let speed = 365.0, falls = 9.81, life = 8.0
 
 "Make the shell drop faster" went from edits in five files to one edit of
 one number. All nine new readers gave exactly that answer. The copied
-number had been first on every list of costs, and it was gone.
+number had been at the top of the lists, and it was gone from them.
 
 **A caution.** The readers before the cleanup found all five places too.
 So the change became smaller, and we can't say that it became safer. Fewer
@@ -48,7 +48,16 @@ Before, all six readers said that nothing in the game's output named the
 cause. They suggested ways to narrow it down from a recording, and
 admitted that several causes would look the same.
 
-The fix was a list of causes, with the cause carried along in the event.
+The fix was a list of causes, with the cause carried along in the event:
+
+```swift
+// Cut down
+enum Doom { case shot, ground, water, wall, tree, car, train }
+
+// Before: wreck(plane)
+wreck(plane, on: .tree)
+```
+
 After, all nine could say where to find it. Players got something as well,
 because the game can now tell you: "The tree won."
 
@@ -79,11 +88,12 @@ The leading question gave us a long list, and we worked through it. It
 didn't make plain what cost the most, and for one of the three jobs we
 walked straight past it. To add a kind of car, you have to find ten
 tables. That was in the first lists too, but as a complaint about a
-comment: "What there is to know of each make", when seven other files had
-tables of their own.
+comment: "What there is to know of each make", when other files had tables
+of their own.
 
 So I mended the comment. It now names some of the other tables. In the
-last rounds, all twelve readers who planned the van still had the tables
+last rounds, all twelve readers who planned the van (six of them
+[with a glossary](glossary.md)) still had the tables
 on their lists, and ten put them first. Nine added that the comment names
 only some of them. The comment had never been the problem.
 
@@ -92,7 +102,8 @@ only some of them. The comment had never been the problem.
 **A name.** I called the shell's gravity `falls`, and the next three
 readers objected, because `falls` was already a bullet's drop and a
 walking person's falling speed. I'd broken a rule about names while
-tidying names. That's why the rule says to search first.
+tidying names. It's still called that, and readers still complain. That's
+why the rule says to search first.
 
 **A crash.** I removed a table called `DRIVES` and missed one place that
 used it, in a branch that ran only when a town driver spoke near you. It
@@ -100,24 +111,6 @@ would have thrown an error in the middle of the game. Every test passed.
 All three readers who were planning the ice cream van came across that
 line, and all three reported it, though nobody had asked them about bugs.
 
-JavaScript has no compiler to catch that, so a check for undefined names
-now runs before every release. The order of work I'd recommend is to tidy,
-to test, and then to have somebody new read it.
-
-## And the build: look before you split
-
-A full test build took 275 seconds, and the usual advice is to split a big
-module into smaller ones. Timing it first changed the question. The
-engine was under half of the wait, and everything that uses the engine has
-to be built again whenever it changes, so splitting it promised little.
-
-The compiler can say which expressions it took longest to work out. Five
-lines, out of 37,000, took about 30 seconds between them. Each was a long
-sum or list in which the compiler had to guess the types. Writing the
-types in, or using a plain loop, fixed all five, and nothing had to be
-rearranged. In Swift, this finds them:
-
-```sh
-swiftc -typecheck -Xfrontend -debug-time-expression-type-checking \
-  $(find Sources/YourModule -name '*.swift') 2>&1 | sort -rn | head
-```
+JavaScript has no compiler to catch that, so a check for undefined names now
+runs before every release. The order of work I'd recommend is to tidy, to
+test, and then to have somebody new read it.

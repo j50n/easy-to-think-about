@@ -1,7 +1,8 @@
 # Try it on your own code
 
 What trips readers up in our code may not be what trips them up in yours.
-You can find out in an afternoon.
+You can find out in an afternoon, and one job with three readers is enough
+for a first look.
 
 ## 1. Choose three small, real jobs
 

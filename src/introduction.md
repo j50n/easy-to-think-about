@@ -15,20 +15,25 @@ never seen the code, and asked each one what had cost it time.
 
 ## The short answer
 
-- **Scattered facts cost readers the most.** The same number written out in
-  five files, or ten tables that have to agree and don't mention each
-  other. Give a fact one place and a name.
-- **Lost reasons came next.** The program knew what had wrecked a plane, and
-  reported only that it was wrecked. Keep the reason with the result.
-- **Then common words with several meanings,** which fill a search with
-  other things.
-- **Misleading names and stale comments cost less than we thought.** Readers
-  found plenty when we asked about them. When we asked only what had cost
-  them time, they hardly came up.
+Readers complained first about two things:
+
+- **Scattered facts.** The same number was written out in five files. Ten
+  tables had to agree, and didn't mention each other. Give a fact one place
+  and a name.
+- **Lost reasons.** The program knew what had wrecked a plane, and reported
+  only that it was wrecked. Keep the reason with the result.
+
+Fixing them made a change smaller, and gave a question an answer. The rest
+surprised us more:
+
+- **Misleading names and stale comments hardly came up.** Readers found
+  plenty when we asked about them. When we asked only what had cost them
+  time, they talked of other things. Common words with several meanings
+  did come up, because they fill a search.
 - **Function length made no clear difference.** One long function, and the
   same function split into 33 helpers, came out about level.
-- **Tidy code isn't quicker to read into.** Readers took as many steps after
-  the cleanup as before it. What shrank was the change they had to make.
+- **Tidying didn't make reading quicker.** Readers took about as many steps
+  after the cleanup as before it.
 
 These were small trials on one codebase. Each chapter says how far its
 result goes, and [one page](method.md) has the method, the limits and the

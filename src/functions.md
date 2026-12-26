@@ -1,7 +1,5 @@
 # Long functions or short
 
-People have argued about this for decades, so we tried it.
-
 One function drives every car in the game. It runs to 207 lines: where
 each wheel is, how hard it presses on the road, how it grips, what the
 engine does. I wrote it a second way, as 16 lines and 33 helpers. The file
@@ -75,9 +73,10 @@ func spinInTheAir(_ wheel: Wheel) {
 **The long version did better on the bug.** Two small-model readers of the
 short version proposed the right fix and gave a wrong explanation. The
 large model explained it every time, but needed more steps in the short
-version: 7.0 on average, against 4.7. In the long version, the wrong
-number and what it does are on one page. In the short version, a reader
-has to carry it from function to function.
+version: 7.0 on average, against 4.7. The check we'd removed kept a wheel
+that has come off from dragging on the one beside it. In the long version,
+the cause and the effect are on one page. In the short version, they're in
+different functions.
 
 **The short version took the small model more reading** on all three jobs:
 5.4 steps on average, against 4.3.
@@ -89,11 +88,11 @@ as 2 of 6 against 5 of 6 turns up by luck about one time in four.
 
 Don't use length to decide. This function is four times as long as a
 common linter allows by default (ESLint's rule stops at 50 lines). If
-length by itself did much harm, splitting it should have shown a clear
-gain, and it didn't.
+length by itself did great harm, splitting it should have shown a clear
+gain, and it didn't. (A small gain could hide in groups of this size.)
 
 Decide by what the pieces are. Steps that run in order and share what
 they're working on can stay together. A special case is worth a name and
-an early return, though that part is only a lean.
+an early return, though our evidence for that is only a hint.
 
 We kept the long version.

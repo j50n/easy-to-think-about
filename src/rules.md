@@ -9,27 +9,27 @@ It's also a plain file, [rules.txt](rules.txt).
 {{#include rules.txt}}
 ```
 
-Every rule carries its reason on purpose. An agent follows an instruction
-literally, past the point where a person would shrug and use judgement. A
-reason tells it where to stop.
+Every rule carries its reason on purpose. An agent can follow an
+instruction literally, past the point where a person would shrug and use
+judgement. A reason should help it to see where to stop.
 
-They're in order: what cost our readers most comes first.
+The first three are what our readers put at the top of their lists.
 
 ## How far to trust each one
 
 | The rule | What's behind it | How sure |
 |---|---|---|
-| A fact lives in one place | First on the list of all three readers who changed a number. One edit now, where it took five. [More](cleanup.md) | Strong |
-| Bring together what must agree | On the list of all fifteen who added a thing. A comment that named some of the places didn't help. [More](cleanup.md#what-we-missed) | Strong on the cost. We haven't tried the cure yet |
-| Keep the reason with the result | First on the list of all three who asked "why?" All nine can now find the answer, where none could. [More](cleanup.md) | Strong |
-| One word for one idea | Once the bare number was gone, all twelve who changed it raised this next. [More](lost-time.md#where-names-and-comments-do-matter) | Good |
-| Write down what's taken for granted | Eight of the fifteen who added a thing. [More](method.md#the-numbers) | Fair |
-| Comments say why | Readers named many bad comments when asked about comments, and hardly any when asked what cost them time. [More](lost-time.md) | Fair |
-| A name covers what the thing does | Readers named many when asked, and one in three wasted a step on one. [More](lost-time.md#the-leading-question) | Fair |
-| No limit on function length | About level over 54 answers. [More](functions.md) | Good against a limit. The advice on special cases is a lean |
+| A fact lives in one place | All three readers who changed a number put this first. It takes one edit now, where it took five. [More](cleanup.md) | Strong |
+| Test that no table is missed | All fifteen readers who added a thing complained of this. A comment that named some of the tables didn't help. [More](cleanup.md#what-we-missed) | Strong on the problem. We haven't tried the cure yet |
+| Keep the reason with the result | All three who asked "why?" put this first. All nine since can find the answer, where none could. [More](cleanup.md) | Strong |
+| One word for one idea | Once the bare number was gone, all twelve readers who changed it complained of this. [More](lost-time.md#where-names-and-comments-do-matter) | Good |
+| Write down what's taken for granted | Eight of the fifteen who added a thing complained of this. [More](method.md#the-numbers) | Fair |
+| Comments say why, and don't claim to be complete | Readers named many bad comments when asked about comments, and hardly any when asked what cost them time. [More](lost-time.md) | Fair |
+| A name covers what the thing does | Readers named many when asked. Of three who weren't asked, one opened a file it didn't need. [More](lost-time.md#the-leading-question) | Fair |
+| No limit on function length | About level over 54 answers. [More](functions.md) | Fair. The advice on special cases is only a hint |
 | Short lines | Nine of 45 readers had results cut off or left out. [More](method.md#the-numbers) | Fair |
 | Search after a rename; have somebody new read it | I broke something no test reached, and three of three readers found it. [More](cleanup.md#the-bugs-i-made) | It happened once |
-| How to judge a cleanup | Reading took as many steps as before. [More](cleanup.md) | Good |
+| How to judge a cleanup | Reading took as many steps as before. [More](cleanup.md) | Fair |
 
 All of this is from [one codebase, in small trials](method.md).
 

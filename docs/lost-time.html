@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-a3bfc204.js";
+            window.path_to_searchindex_js = "searchindex-2aeee852.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-59f8cd58.js"></script>
@@ -179,8 +179,8 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="what-cost-readers-time"><a class="header" href="#what-cost-readers-time">What cost readers time</a></h1>
-<p>Every reader in our trials was a fresh agent. It got the code, one job,
-and no notes about where things were. The jobs were small and ordinary:</p>
+<p>Every reader was a fresh agent. It got the code, one job, and no notes
+about where things were. The jobs were small and ordinary:</p>
 <ol>
 <li><strong>Change a number.</strong> Make the tank’s shell drop faster as it flies.</li>
 <li><strong>Add a thing.</strong> Plan an ice cream van that drives itself round the
@@ -209,8 +209,8 @@ cleanup. For each job, all three put the same kind of thing first:</p>
 </tbody>
 </table>
 </div>
-<p>So the costly things were facts that had to be put together from pieces,
-and a fact that had been thrown away. Further down the lists came:</p>
+<p>So at the top were facts that had to be put together from pieces, and a
+fact that had been thrown away. Further down the lists came:</p>
 <ul>
 <li><strong>What the code takes for granted.</strong> Two of the three who planned the
 van had to work out that cars in the towns never stop. It was “only
@@ -246,25 +246,27 @@ differently:</p>
 Half were about names, and I wrote a first version of this book that said
 so in its first line. Then a reader of the draft pointed out that we’d
 asked for names, so we ran the trial again.</p>
-<p>The names were real. All six readers who were asked what wrecks a <em>plane</em>
-objected that <code>Crash.swift</code> was only about cars. But an irritation isn’t a
-cost. Among the three with the plain question, one opened that file. It
-was about a twentieth of what that reader read, and it didn’t think the
-file worth a mention.</p>
+<p>The bad names were real. Until I renamed it, every reader with that prompt
+who was asked what wrecks a <em>plane</em> objected that <code>Crash.swift</code> was only
+about cars. But an irritation isn’t a cost. Among the three with the plain
+question, one opened that file. It was about a twentieth of all that the
+reader looked at, and its list of costs doesn’t mention it.</p>
 <p>This matters beyond our game. If you ask an agent to look for bad names,
 or long functions, or missing comments, it will find some. That tells you
 that they’re there. It doesn’t tell you that they’re what’s slowing
 anybody down.</p>
+<p>The plain question has a limit as well. It tells you what readers <em>say</em>
+cost them most, and we can’t measure that directly.</p>
 <h2 id="where-names-and-comments-do-matter"><a class="header" href="#where-names-and-comments-do-matter">Where names and comments do matter</a></h2>
 <p>So names and comments come lower in our rules than they did, but they’re
 still there.</p>
-<p><strong>One word for several things</strong> is the one that readers raised without
-being asked. Agents find their way by searching, and a word with four
-meanings brings back all four. <code>traffic</code> was a class, a step of the
-simulation, a constant and a lookup. After the cleanup, when the bare
-<code>9.81</code>s were gone, all twelve readers who changed the shell’s fall
-complained of the next thing down: “shell” and “falls” each meant other
-things as well.</p>
+<p><strong>One word for several things</strong> is the one that readers raised without being
+asked. Agents find their way by searching, and a word with four meanings
+brings back all four. <code>traffic</code> was a class, a constant, a step of the
+simulation, and a question the page could ask. After the cleanup, when the
+bare <code>9.81</code>s were gone, all twelve readers who changed the shell’s fall (six
+of them <a href="glossary.html">with a glossary</a>) complained of the next thing down:
+“shell” and “falls” each meant other things as well.</p>
 <p>The other kinds came up mostly when we asked for them, though several
 readers found each one independently:</p>
 <ul>
@@ -273,14 +275,14 @@ value called <code>left</code>, which meant an abandoned car and not a direction
 Names like these are often right on the day they’re given. Then the code
 grows, and the name stays.</li>
 <li><strong>A comment that claims to be complete.</strong> One table was headed “What
-there is to know of each make” of car. Seven other files had tables like
-it, which is the very thing that cost the van’s planners most.</li>
+there is to know of each make” of car. Other files had tables like it,
+which is the very thing that the van’s planners put first.</li>
 <li><strong>A comment that has gone stale.</strong> One said that you can’t get into the
 town’s cars. Once, that was so. Readers had to go and find out.</li>
 </ul>
 <p>A comment can save time, too. After the cleanup, one said in passing that
-the airfield’s gun “has its own sum”. A reader listed it unasked, as a
-thing that had helped.</p>
+the airfield’s gun “has its own sum”. A reader listed it unasked, as a thing
+that had helped.</p>
 
                     </main>
 

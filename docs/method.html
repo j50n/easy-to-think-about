@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-a3bfc204.js";
+            window.path_to_searchindex_js = "searchindex-2aeee852.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-59f8cd58.js"></script>
@@ -197,18 +197,18 @@ cleanup, and the third just after its first pass. The 157 complaints come
 from all three. The before-and-after figures leave out the first, because
 the game had grown since.</p>
 <p><strong>The plain question</strong> (45 readers) came after the cleanup was finished.
-Nine readers had the code from just before it, the same as the second
-round above. Eighteen had the finished code, and eighteen more had the
-finished code with <a href="glossary.html">a glossary</a>. I took one file out of the finished code
-for this: a guided tour of it, written during the cleanup, that happened
-to give away the answer to the first job.</p>
+Nine readers had the code from just before it, the same as the second round
+above. Eighteen had the finished code, and eighteen more had the finished
+code with <a href="glossary.html">a glossary</a>. I took one file out of the finished
+code for this: a guided tour of it, written during the cleanup, that
+happened to give away the answer to the first job.</p>
 <p><strong>The functions trial</strong> (54 readers) is described in
 <a href="functions.html">its own chapter</a>.</p>
 <h2 id="the-limits"><a class="header" href="#the-limits">The limits</a></h2>
 <ul>
 <li><strong>It’s one codebase,</strong> in one style, written mostly by AI.</li>
 <li><strong>The groups are small.</strong> Five files to one is plain enough, and so is 9
-of 9 against 0 of 9. The finer differences are leanings.</li>
+of 9 against 0 of 9. The finer differences are only hints.</li>
 <li><strong>The readers were all Claude models.</strong> Other models, and people, may
 trip on other things.</li>
 <li><strong>I marked my own work.</strong> I did the cleanup, wrote the answer sheets,
@@ -216,7 +216,8 @@ sorted the complaints and marked the answers, and I could see which
 version each reader had been given. I went over the closest result a
 second time before publishing, and it held.</li>
 <li><strong>What readers say isn’t what they do.</strong> “What cost me time” is a
-reader’s own account. We counted steps as well, but we have only looked
+reader’s own account, and each job had its own first complaint, so we
+can’t rank one against another. We counted steps as well, but we have only looked
 at a few of the steps one by one.</li>
 <li><strong>Some of the cost was ours.</strong> Many readers lost a step or two to
 commands that their sealed copy refused, or looked for a folder that
@@ -277,6 +278,7 @@ said they’d made too broad.</p>
 <tr><td>The number is written out in many places</td><td style="text-align: center">3 of 3</td><td style="text-align: center">0 of 6</td><td style="text-align: center">0 of 6</td></tr>
 <tr><td>Common words make searching noisy</td><td style="text-align: center">2 of 3</td><td style="text-align: center">6 of 6</td><td style="text-align: center">6 of 6</td></tr>
 <tr><td><strong>Of those who added a thing</strong></td><td style="text-align: center"></td><td style="text-align: center"></td><td style="text-align: center"></td></tr>
+<tr><td>Common words make searching noisy</td><td style="text-align: center">0 of 3</td><td style="text-align: center">0 of 6</td><td style="text-align: center">1 of 6</td></tr>
 <tr><td>Tables that must agree are scattered</td><td style="text-align: center">3 of 3</td><td style="text-align: center">6 of 6</td><td style="text-align: center">6 of 6</td></tr>
 <tr><td>Something is taken for granted and not said</td><td style="text-align: center">2 of 3</td><td style="text-align: center">3 of 6</td><td style="text-align: center">3 of 6</td></tr>
 <tr><td><strong>Of those who explained something</strong></td><td style="text-align: center"></td><td style="text-align: center"></td><td style="text-align: center"></td></tr>
@@ -304,26 +306,10 @@ said they’d made too broad.</p>
 <p><strong>Marking the functions trial.</strong> On the hand brake, “fully right” means
 right for every vehicle, both for a wheel in the air and for one that has
 come off. The chance of a gap as wide as 2 of 6 against 5 of 6, if the two
-versions were really the same, is 0.24 (Fisher’s exact test, two-sided).
-On the bug, two of the large model’s three readers of the short version
-proposed a different fix from putting back what we’d taken out. As far as I can tell
-from reading it, theirs would work too, and I counted it as right.</p>
-<p><strong>The build,</strong> timed once each on a small two-core laptop. The five lines
-account for about 30 of the 45 seconds saved, and I can’t say what the rest
-was.</p>
-<div class="table-wrapper">
-<table>
-<thead>
-<tr><th></th><th style="text-align: right">Before</th><th style="text-align: right">After</th></tr>
-</thead>
-<tbody>
-<tr><td>Full test build</td><td style="text-align: right">275 s</td><td style="text-align: right">230 s</td></tr>
-<tr><td>Checking types: the engine</td><td style="text-align: right">41 s</td><td style="text-align: right">31 s</td></tr>
-<tr><td>Checking types: the test tool</td><td style="text-align: right">29 s</td><td style="text-align: right">11 s</td></tr>
-<tr><td>Checking types: the text layer</td><td style="text-align: right">8 s</td><td style="text-align: right">4 s</td></tr>
-</tbody>
-</table>
-</div>
+versions were really the same, is 0.24 (Fisher’s exact test, two-sided). On
+the bug, two of the large model’s three readers of the short version
+proposed a different fix from putting back what we’d taken out. As far as I
+can tell from reading it, theirs would work too, and I counted it as right.</p>
 
                     </main>
 

@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-a3bfc204.js";
+            window.path_to_searchindex_js = "searchindex-2aeee852.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-59f8cd58.js"></script>
@@ -190,21 +190,25 @@ measurement.</p>
 tidy. So before and after, we gave small, realistic jobs to agents who had
 never seen the code, and asked each one what had cost it time.</p>
 <h2 id="the-short-answer"><a class="header" href="#the-short-answer">The short answer</a></h2>
+<p>Readers complained first about two things:</p>
 <ul>
-<li><strong>Scattered facts cost readers the most.</strong> The same number written out in
-five files, or ten tables that have to agree and don’t mention each
-other. Give a fact one place and a name.</li>
-<li><strong>Lost reasons came next.</strong> The program knew what had wrecked a plane, and
-reported only that it was wrecked. Keep the reason with the result.</li>
-<li><strong>Then common words with several meanings,</strong> which fill a search with
-other things.</li>
-<li><strong>Misleading names and stale comments cost less than we thought.</strong> Readers
-found plenty when we asked about them. When we asked only what had cost
-them time, they hardly came up.</li>
+<li><strong>Scattered facts.</strong> The same number was written out in five files. Ten
+tables had to agree, and didn’t mention each other. Give a fact one place
+and a name.</li>
+<li><strong>Lost reasons.</strong> The program knew what had wrecked a plane, and reported
+only that it was wrecked. Keep the reason with the result.</li>
+</ul>
+<p>Fixing them made a change smaller, and gave a question an answer. The rest
+surprised us more:</p>
+<ul>
+<li><strong>Misleading names and stale comments hardly came up.</strong> Readers found
+plenty when we asked about them. When we asked only what had cost them
+time, they talked of other things. Common words with several meanings
+did come up, because they fill a search.</li>
 <li><strong>Function length made no clear difference.</strong> One long function, and the
 same function split into 33 helpers, came out about level.</li>
-<li><strong>Tidy code isn’t quicker to read into.</strong> Readers took as many steps after
-the cleanup as before it. What shrank was the change they had to make.</li>
+<li><strong>Tidying didn’t make reading quicker.</strong> Readers took about as many steps
+after the cleanup as before it.</li>
 </ul>
 <p>These were small trials on one codebase. Each chapter says how far its
 result goes, and <a href="method.html">one page</a> has the method, the limits and the

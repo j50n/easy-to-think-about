@@ -23,11 +23,11 @@ from all three. The before-and-after figures leave out the first, because
 the game had grown since.
 
 **The plain question** (45 readers) came after the cleanup was finished.
-Nine readers had the code from just before it, the same as the second
-round above. Eighteen had the finished code, and eighteen more had the
-finished code with [a glossary](glossary.md). I took one file out of the finished code
-for this: a guided tour of it, written during the cleanup, that happened
-to give away the answer to the first job.
+Nine readers had the code from just before it, the same as the second round
+above. Eighteen had the finished code, and eighteen more had the finished
+code with [a glossary](glossary.md). I took one file out of the finished
+code for this: a guided tour of it, written during the cleanup, that
+happened to give away the answer to the first job.
 
 **The functions trial** (54 readers) is described in
 [its own chapter](functions.md).
@@ -36,7 +36,7 @@ to give away the answer to the first job.
 
 - **It's one codebase,** in one style, written mostly by AI.
 - **The groups are small.** Five files to one is plain enough, and so is 9
-  of 9 against 0 of 9. The finer differences are leanings.
+  of 9 against 0 of 9. The finer differences are only hints.
 - **The readers were all Claude models.** Other models, and people, may
   trip on other things.
 - **I marked my own work.** I did the cleanup, wrote the answer sheets,
@@ -44,7 +44,8 @@ to give away the answer to the first job.
   version each reader had been given. I went over the closest result a
   second time before publishing, and it held.
 - **What readers say isn't what they do.** "What cost me time" is a
-  reader's own account. We counted steps as well, but we have only looked
+  reader's own account, and each job had its own first complaint, so we
+  can't rank one against another. We counted steps as well, but we have only looked
   at a few of the steps one by one.
 - **Some of the cost was ours.** Many readers lost a step or two to
   commands that their sealed copy refused, or looked for a folder that
@@ -94,6 +95,7 @@ said they'd made too broad.
 | The number is written out in many places | 3 of 3 | 0 of 6 | 0 of 6 |
 | Common words make searching noisy | 2 of 3 | 6 of 6 | 6 of 6 |
 | **Of those who added a thing** | | | |
+| Common words make searching noisy | 0 of 3 | 0 of 6 | 1 of 6 |
 | Tables that must agree are scattered | 3 of 3 | 6 of 6 | 6 of 6 |
 | Something is taken for granted and not said | 2 of 3 | 3 of 6 | 3 of 6 |
 | **Of those who explained something** | | | |
@@ -114,18 +116,7 @@ said they'd made too broad.
 **Marking the functions trial.** On the hand brake, "fully right" means
 right for every vehicle, both for a wheel in the air and for one that has
 come off. The chance of a gap as wide as 2 of 6 against 5 of 6, if the two
-versions were really the same, is 0.24 (Fisher's exact test, two-sided).
-On the bug, two of the large model's three readers of the short version
-proposed a different fix from putting back what we'd taken out. As far as I can tell
-from reading it, theirs would work too, and I counted it as right.
-
-**The build,** timed once each on a small two-core laptop. The five lines
-account for about 30 of the 45 seconds saved, and I can't say what the rest
-was.
-
-| | Before | After |
-|---|---:|---:|
-| Full test build | 275 s | 230 s |
-| Checking types: the engine | 41 s | 31 s |
-| Checking types: the test tool | 29 s | 11 s |
-| Checking types: the text layer | 8 s | 4 s |
+versions were really the same, is 0.24 (Fisher's exact test, two-sided). On
+the bug, two of the large model's three readers of the short version
+proposed a different fix from putting back what we'd taken out. As far as I
+can tell from reading it, theirs would work too, and I counted it as right.

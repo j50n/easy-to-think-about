@@ -10,16 +10,15 @@ is John Ousterhout's, from *A Philosophy of Software Design*.
 It fits what we measured better than I expected. In the words of
 `codebase-design`, a good module has *locality*: a change, a bug or a piece
 of knowledge is in one place, and not spread across everybody who uses it.
-Our readers had never heard the word. Two of the three things that cost
-them most were a lack of it: gravity in five files, and each kind of car
-in ten tables.
+Two of the three things our readers put first were a lack of it: gravity
+in five files, and each kind of car in ten tables.
 
-So for the largest costs, his is the tool. It's made for finding knowledge
-that has leaked, and putting it behind one interface. Our small case shows
-the size this can come in: the tanks, the page and the tests now ask one
-short function how high to aim, and none of them knows how a shell falls.
+So for scattered facts, his is the tool. It's made for finding knowledge
+that has spread, and putting it behind one interface. That can be a small
+job: the tanks, the page and the tests now ask one short function how high
+to aim, and none of them knows how a shell falls.
 
-They agree about length, too. `codebase-design` says that depth belongs to
+His skills and our rules agree about length, too. `codebase-design` says that depth belongs to
 the interface and not to what's behind it, so a long function behind a
 simple call is no fault. The other skill warns about small functions
 pulled out so that they can be tested, while "the real bugs hide in how
@@ -28,7 +27,7 @@ they're called".
 
 ## What these rules add
 
-**A check on small interfaces.** The third large cost was that a crash
+**A check on small interfaces.** The third thing at the top was that a crash
 didn't say why. That interface was very small, and it was small because it
 left out something people needed. A deep module hides *how*. It shouldn't
 hide *why*.

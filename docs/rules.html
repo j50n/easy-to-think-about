@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-a3bfc204.js";
+            window.path_to_searchindex_js = "searchindex-2aeee852.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-59f8cd58.js"></script>
@@ -191,41 +191,44 @@ the rule.
 - A fact lives in one place, and has a name. Ask "if this changes, must
   that change too?" If yes, share it: a reader can search for a name, and
   can't tell one bare 9.81 from another. If no, leave similar code alone.
-- Bring together what must agree, such as tables with a row for each kind
-  of thing. If you can't, because they're in two languages, make a check
-  fail when one is missed. A comment that lists the others is the last
-  resort, because it's soon incomplete.
+- When several tables or files each need an entry for every kind of thing,
+  add a test that fails if one is missing. Whoever finds one table can't
+  tell that there are others, and a comment listing them is soon out of
+  date. Merge them only if they do the same job.
 - When code decides something, keep the reason with the result, so that
   the output can answer "why did this happen?"
 - One word for one idea. Search before you name something. If it's the
   same idea, use the word that's there. If it's a different idea, pick
   another word, because readers find their way by searching.
 - Write down what the code takes for granted, such as "these never stop".
-  Otherwise a reader has to work it out from the whole of the code.
+  Otherwise a reader has to work it out from all of the code.
 - A comment says what the code can't: why, in what units, what was tried
   and failed. Delete one that repeats the code. Nothing checks a comment,
   and readers believe it.
 - Don't write "everything about X is here" unless it will stay true. It
   stops a reader from looking further.
 - A name covers what the thing does, all of it and nothing else. If a file
-  called Crash handles only cars, call it CarCrash.
-- There is no limit on the length of a function. Keep steps together when
-  they run in order and share state. Lift out a piece that means something
+  called Crash handles only cars, call it CarCrash, or somebody looking for
+  plane crashes will open it.
+- There is no limit on the length of a function, because splitting one
+  doesn't make it easier to follow by itself. Keep steps together when they
+  run in order on the same variables. Lift out a piece that means something
   alone or is used twice. Give special cases a name and an early return.
 - Keep lines short enough for a search result, 200 characters at most.
   Search tools cut long lines off, or leave them out.
 - After you rename, move or delete something, search for what still points
-  to it: code, comments and documents. Where no compiler checks names, run
-  a tool that does.
-- When the tests pass, have somebody new read the change. They find what
-  no test reaches.
+  to it: code, comments and documents. What's left over misleads readers
+  or breaks when it runs. Where no compiler checks names, run a linter that
+  does.
+- When the tests pass, have somebody new read the change. They can find
+  what no test reaches.
 - A cleanup has worked if the next change touches fewer places, or if a
   question that had no answer has one. Shorter code isn't the aim.
 </code></pre>
-<p>Every rule carries its reason on purpose. An agent follows an instruction
-literally, past the point where a person would shrug and use judgement. A
-reason tells it where to stop.</p>
-<p>They’re in order: what cost our readers most comes first.</p>
+<p>Every rule carries its reason on purpose. An agent can follow an
+instruction literally, past the point where a person would shrug and use
+judgement. A reason should help it to see where to stop.</p>
+<p>The first three are what our readers put at the top of their lists.</p>
 <h2 id="how-far-to-trust-each-one"><a class="header" href="#how-far-to-trust-each-one">How far to trust each one</a></h2>
 <div class="table-wrapper">
 <table>
@@ -233,17 +236,17 @@ reason tells it where to stop.</p>
 <tr><th>The rule</th><th>What’s behind it</th><th>How sure</th></tr>
 </thead>
 <tbody>
-<tr><td>A fact lives in one place</td><td>First on the list of all three readers who changed a number. One edit now, where it took five. <a href="cleanup.html">More</a></td><td>Strong</td></tr>
-<tr><td>Bring together what must agree</td><td>On the list of all fifteen who added a thing. A comment that named some of the places didn’t help. <a href="cleanup.html#what-we-missed">More</a></td><td>Strong on the cost. We haven’t tried the cure yet</td></tr>
-<tr><td>Keep the reason with the result</td><td>First on the list of all three who asked “why?” All nine can now find the answer, where none could. <a href="cleanup.html">More</a></td><td>Strong</td></tr>
-<tr><td>One word for one idea</td><td>Once the bare number was gone, all twelve who changed it raised this next. <a href="lost-time.html#where-names-and-comments-do-matter">More</a></td><td>Good</td></tr>
-<tr><td>Write down what’s taken for granted</td><td>Eight of the fifteen who added a thing. <a href="method.html#the-numbers">More</a></td><td>Fair</td></tr>
-<tr><td>Comments say why</td><td>Readers named many bad comments when asked about comments, and hardly any when asked what cost them time. <a href="lost-time.html">More</a></td><td>Fair</td></tr>
-<tr><td>A name covers what the thing does</td><td>Readers named many when asked, and one in three wasted a step on one. <a href="lost-time.html#the-leading-question">More</a></td><td>Fair</td></tr>
-<tr><td>No limit on function length</td><td>About level over 54 answers. <a href="functions.html">More</a></td><td>Good against a limit. The advice on special cases is a lean</td></tr>
+<tr><td>A fact lives in one place</td><td>All three readers who changed a number put this first. It takes one edit now, where it took five. <a href="cleanup.html">More</a></td><td>Strong</td></tr>
+<tr><td>Test that no table is missed</td><td>All fifteen readers who added a thing complained of this. A comment that named some of the tables didn’t help. <a href="cleanup.html#what-we-missed">More</a></td><td>Strong on the problem. We haven’t tried the cure yet</td></tr>
+<tr><td>Keep the reason with the result</td><td>All three who asked “why?” put this first. All nine since can find the answer, where none could. <a href="cleanup.html">More</a></td><td>Strong</td></tr>
+<tr><td>One word for one idea</td><td>Once the bare number was gone, all twelve readers who changed it complained of this. <a href="lost-time.html#where-names-and-comments-do-matter">More</a></td><td>Good</td></tr>
+<tr><td>Write down what’s taken for granted</td><td>Eight of the fifteen who added a thing complained of this. <a href="method.html#the-numbers">More</a></td><td>Fair</td></tr>
+<tr><td>Comments say why, and don’t claim to be complete</td><td>Readers named many bad comments when asked about comments, and hardly any when asked what cost them time. <a href="lost-time.html">More</a></td><td>Fair</td></tr>
+<tr><td>A name covers what the thing does</td><td>Readers named many when asked. Of three who weren’t asked, one opened a file it didn’t need. <a href="lost-time.html#the-leading-question">More</a></td><td>Fair</td></tr>
+<tr><td>No limit on function length</td><td>About level over 54 answers. <a href="functions.html">More</a></td><td>Fair. The advice on special cases is only a hint</td></tr>
 <tr><td>Short lines</td><td>Nine of 45 readers had results cut off or left out. <a href="method.html#the-numbers">More</a></td><td>Fair</td></tr>
 <tr><td>Search after a rename; have somebody new read it</td><td>I broke something no test reached, and three of three readers found it. <a href="cleanup.html#the-bugs-i-made">More</a></td><td>It happened once</td></tr>
-<tr><td>How to judge a cleanup</td><td>Reading took as many steps as before. <a href="cleanup.html">More</a></td><td>Good</td></tr>
+<tr><td>How to judge a cleanup</td><td>Reading took as many steps as before. <a href="cleanup.html">More</a></td><td>Fair</td></tr>
 </tbody>
 </table>
 </div>
