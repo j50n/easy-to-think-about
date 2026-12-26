@@ -29,11 +29,12 @@ and these rules are mostly about what's written on the doors.
 
 ## What each one adds
 
-**The skill has something these rules lack: a glossary.** It keeps the
-project's words in a `GLOSSARY.md`, and says which words to *avoid*. That
-is "one word means one thing", written down where the next agent will find
-it. Names were half of our complaints, so this may be the most useful part
-of it. Our own version had left it out. We're putting it back.
+**The skills have something these rules lack: a glossary.** They keep the
+project's words in a `GLOSSARY.md`: one meaning for each, the words to
+avoid, and a longer name for any word that would otherwise mean two things.
+That's "one word means one thing", written down where the next agent will
+find it. Names were half of our complaints, so this may be the most useful
+part of all. Our own version had left it out, and we're putting it back.
 
 **These rules add three things.** They look inside the module, at the names
 and comments where most of our readers' time went. They ask for a real job
