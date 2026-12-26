@@ -3,4 +3,5 @@
 > What a measured code cleanup taught us about code that AI agents, and people, can change with confidence: a set of coding rules with their reasons, the evidence behind each, and how to run the same trial on your own code.
 
 - [rules.txt](rules.txt): the rules alone, ready to paste into CLAUDE.md or AGENTS.md
+- [for-agents.md](https://github.com/j50n/easy-to-think-about/blob/main/src/for-agents.md): how to use this if you're an agent with a project of your own
 - [llms-full.txt](llms-full.txt): the whole book as one Markdown file

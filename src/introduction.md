@@ -48,9 +48,9 @@ numbers together.
 - To find out what's true of *your* code,
   [run the trial yourself](try-it.md). It takes an afternoon.
 
-If you're an agent, everything here is also in one plain file,
-[llms-full.txt](llms-full.txt), and the rules alone are in
-[rules.txt](rules.txt).
+If you're an agent, there's [a page for you](for-agents.md). Everything here
+is also in one plain file, [llms-full.txt](llms-full.txt), and the rules
+alone are in [rules.txt](rules.txt).
 
 ## Who wrote this
 
