@@ -11,9 +11,9 @@ write the answers down before you start.
 
 ## 2. Give them to agents who know nothing
 
-Use fresh sessions, with no memory, no project notes and no tickets. Notes
-hide the problem: an agent that has been told where things are can't show
-you that they're hard to find. Let them read, and not change anything. Use
+Use fresh sessions, with no memory and no tickets, and leave out any notes
+that say where things are. Notes hide the problem: an agent that has been
+told the way can't show you that it's hard to find. Let them read, and not change anything. Use
 at least three for each job, because one reader's bad luck looks just like
 a finding.
 
@@ -25,18 +25,21 @@ change, as file:line with the old and new text, and then everything else
 that would be wrong, or would need checking, afterwards.
 
 Only read; change nothing. Answer in under 400 words. End with a section
-"Where I lost time": everything that sent you to the wrong place, or that
-you had to open something else to understand, or that was hard to follow,
-one line each, or "nothing".
+"What cost me time": whatever made this harder or slower than it should
+have been, the most costly first, one line each, or "nothing".
 ```
 
-(The last request is worded more broadly than ours was. Ours named names,
-files and comments, and that tilted the answers.)
+Don't name any suspects in the last request. We did, the first time, and
+[it sent us the wrong way](lost-time.md#the-leading-question).
 
 ## 3. Fix what two of them mention
 
 One complaint may be chance. When two readers who never met say the same
-thing, fix it. Keep the list, because it's what you'll compare with later.
+thing, fix it, and start with whatever they put first. Ask what the
+complaint is about before you mend it: a wrong comment on scattered code
+is mostly a complaint about the scattering.
+
+Keep the list, because it's what you'll compare with later.
 
 ## 4. Send in new readers
 
@@ -52,5 +55,5 @@ Count their steps if you like, but don't be surprised if they don't fall.
 
 ## 5. Write your prediction down first
 
-Do it before each trial. I was wrong twice in this one: about reading, and
-about long functions. It's easy to remember having known all along.
+Do it before each trial. I was wrong about reading, about long functions,
+and about names. It's easy to remember having known all along.

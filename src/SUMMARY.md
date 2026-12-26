@@ -6,10 +6,10 @@
 
 # The evidence
 
-- [Where readers lost time](lost-time.md)
+- [What cost readers time](lost-time.md)
 - [What the cleanup bought](cleanup.md)
+- [Does a glossary help?](glossary.md)
 - [Long functions or short](functions.md)
-- [Five slow lines](builds.md)
 
 # Using it
 

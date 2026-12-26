@@ -4,25 +4,36 @@ Whoever reads this code next, person or agent, has never seen it before.
 Each rule gives its reason. Where the reason doesn't hold, neither does
 the rule.
 
-- One word means one thing. Search for a name before you use it, and pick
-  another if it's taken, because readers find their way by searching.
-- A name covers what the thing does, all of it and nothing else. If a file
-  called Crash handles only cars, call it CarCrash.
-- A comment says why, or what was tried and failed. Delete one that
-  repeats the code: nothing checks it, and readers believe it.
-- A comment that says "everything about X is here" has to stay true. If
-  you can't keep it true, don't write it.
-- A fact lives in one place. Ask "if this changes, must that change too?"
-  If yes, share it. If no, leave similar code alone. Look for facts in
-  disguise, such as half of a constant.
+- A fact lives in one place, and has a name. Ask "if this changes, must
+  that change too?" If yes, share it: a reader can search for a name, and
+  can't tell one bare 9.81 from another. If no, leave similar code alone.
+- Bring together what must agree, such as tables with a row for each kind
+  of thing. If you can't, because they're in two languages, make a check
+  fail when one is missed. A comment that lists the others is the last
+  resort, because it's soon incomplete.
 - When code decides something, keep the reason with the result, so that
   the output can answer "why did this happen?"
+- One word for one idea. Search before you name something. If it's the
+  same idea, use the word that's there. If it's a different idea, pick
+  another word, because readers find their way by searching.
+- Write down what the code takes for granted, such as "these never stop".
+  Otherwise a reader has to work it out from the whole of the code.
+- A comment says what the code can't: why, in what units, what was tried
+  and failed. Delete one that repeats the code. Nothing checks a comment,
+  and readers believe it.
+- Don't write "everything about X is here" unless it will stay true. It
+  stops a reader from looking further.
+- A name covers what the thing does, all of it and nothing else. If a file
+  called Crash handles only cars, call it CarCrash.
 - There is no limit on the length of a function. Keep steps together when
   they run in order and share state. Lift out a piece that means something
-  alone, is used twice, or has its own exceptions.
-- Make exceptions easy to find: give them a name and an early return.
+  alone or is used twice. Give special cases a name and an early return.
+- Keep lines short enough for a search result, 200 characters at most.
+  Search tools cut long lines off, or leave them out.
 - After you rename, move or delete something, search for what still points
   to it: code, comments and documents. Where no compiler checks names, run
   a tool that does.
-- Judge a cleanup by how many places a change now touches and which
-  questions can now be answered, and not by how much shorter the code is.
+- When the tests pass, have somebody new read the change. They find what
+  no test reaches.
+- A cleanup has worked if the next change touches fewer places, or if a
+  question that had no answer has one. Shorter code isn't the aim.

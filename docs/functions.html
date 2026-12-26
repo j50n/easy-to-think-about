@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-5ac5d102.js";
+            window.path_to_searchindex_js = "searchindex-a3bfc204.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-01f49565.js"></script>
+        <script src="toc-59f8cd58.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -216,53 +216,63 @@ them ran.</p>
 <p><strong>The large model got everything right both ways.</strong></p>
 <p><strong>My prediction was wrong.</strong> I expected the small model to forget one kind
 of tyre when the two were far apart in a long function. Nobody forgot.</p>
-<p><strong>Exceptions were clearer in the short version.</strong> The hand brake question
-is really “which cases does this skip?” In the long version, the answer is
-a nested <code>if</code> and a <code>continue</code>, partway through a loop:</p>
+<p><strong>The short version did better on special cases.</strong> The hand brake question
+is really “which wheels does this skip?” In the long version, the answers
+are two branches, each with a <code>continue</code>, partway through a loop:</p>
 <pre><code class="language-swift">// Long version, cut down
-for k in wheels {
+for wheel in wheels {
     // ...
-    if offTheGround {
+    if wheel.isOffTheGround {
         if let gearbox {
-            // slow the rim down
+            // slow the wheel down
         }
         continue
     }
-    // ... and much further on, the wheel that has come off
+    // ...
+    if wheel.hasComeOff {
+        // scrape along on the hub
+        continue
+    }
+    // ...and so on, on the road
 }
 </code></pre>
-<p>In the short version it has a name, and leaves early:</p>
+<p>In the short version, each case has a name and leaves early:</p>
 <pre><code class="language-swift">// Short version, cut down
-func hangs(_ wheel: Wheel) {
-    guard let gearbox else { return }   // no gearbox: nothing happens
-    // slow the rim down
+func spinInTheAir(_ wheel: Wheel) {
+    guard let gearbox else { return }
+    // slow the wheel down
 }
 </code></pre>
-<p><strong>The bug leaned the other way.</strong> Two small-model readers of the short
-version proposed the right fix and gave a wrong explanation. One thought
-the lost wheel was in the air, and one had the tyre turning backwards. A
-wrong number may be harder to follow through several functions than down
-one page.</p>
-<p><strong>The short version took the small model more reading,</strong> by about a
-quarter: 5.4 steps on average against 4.3.</p>
-<p>With six readers, none of these gaps proves anything. One as wide as 2 of
-6 against 5 of 6 turns up by luck about one time in four.</p>
+<p>(I’ve changed some names, to make sense here.)</p>
+<p><strong>The long version did better on the bug.</strong> Two small-model readers of the
+short version proposed the right fix and gave a wrong explanation. The
+large model explained it every time, but needed more steps in the short
+version: 7.0 on average, against 4.7. In the long version, the wrong
+number and what it does are on one page. In the short version, a reader
+has to carry it from function to function.</p>
+<p><strong>The short version took the small model more reading</strong> on all three jobs:
+5.4 steps on average, against 4.3.</p>
+<p>None of these gaps proves anything. With six readers a side, one as wide
+as 2 of 6 against 5 of 6 turns up by luck about one time in four.</p>
 <h2 id="what-id-do-with-that"><a class="header" href="#what-id-do-with-that">What I’d do with that</a></h2>
-<p>Leave a function long when its steps run in order and share what they’re
-working on. Lift a piece out when it has exceptions of its own, because
-the name and the early return seem to be what readers used. And take
-length limits out of your rules.</p>
+<p>Don’t use length to decide. This function is four times as long as a
+common linter allows by default (ESLint’s rule stops at 50 lines). If
+length by itself did much harm, splitting it should have shown a clear
+gain, and it didn’t.</p>
+<p>Decide by what the pieces are. Steps that run in order and share what
+they’re working on can stay together. A special case is worth a name and
+an early return, though that part is only a lean.</p>
 <p>We kept the long version.</p>
 
                     </main>
 
                     <nav class="nav-wrapper" aria-label="Page navigation">
                         <!-- Mobile navigation buttons -->
-                            <a rel="prev" href="cleanup.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                            <a rel="prev" href="glossary.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                                 <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                             </a>
 
-                            <a rel="next prefetch" href="builds.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                            <a rel="next prefetch" href="deep-modules.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                                 <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                             </a>
 
@@ -272,11 +282,11 @@ length limits out of your rules.</p>
             </div>
 
             <nav class="nav-wide-wrapper" aria-label="Page navigation">
-                    <a rel="prev" href="cleanup.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                    <a rel="prev" href="glossary.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                         <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                     </a>
 
-                    <a rel="next prefetch" href="builds.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                    <a rel="next prefetch" href="deep-modules.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                         <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                     </a>
             </nav>

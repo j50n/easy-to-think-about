@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-5ac5d102.js";
+            window.path_to_searchindex_js = "searchindex-a3bfc204.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-01f49565.js"></script>
+        <script src="toc-59f8cd58.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -190,29 +190,37 @@ project’s own short instruction file, but no memory, no tickets, no
 history, and no hint that this was a trial or that anything had been
 tidied. It could read and search. It couldn’t change, build or run
 anything.</p>
-<p><strong>The cleanup trial</strong> ran in three rounds, each with three readers on each
-of three jobs, all on Claude Opus 5.6. The first round, a day early, was
-to learn what to fix. The second was just before the cleanup, and the
-third just after its first pass. The before-and-after figures compare the
-second and the third, because the game had grown since the first. The 157
-complaints come from all three.</p>
-<p><strong>A second pass</strong> fixed much of what the third round complained about. We
-haven’t measured again since.</p>
-<p><strong>The functions trial</strong> is described in
+<p><strong>The leading question</strong> (27 readers) ran in three rounds, each with three
+readers on each of three jobs, all on Claude Opus 5.6. The first round, a
+day early, was to learn what to fix. The second was just before the
+cleanup, and the third just after its first pass. The 157 complaints come
+from all three. The before-and-after figures leave out the first, because
+the game had grown since.</p>
+<p><strong>The plain question</strong> (45 readers) came after the cleanup was finished.
+Nine readers had the code from just before it, the same as the second
+round above. Eighteen had the finished code, and eighteen more had the
+finished code with <a href="glossary.html">a glossary</a>. I took one file out of the finished code
+for this: a guided tour of it, written during the cleanup, that happened
+to give away the answer to the first job.</p>
+<p><strong>The functions trial</strong> (54 readers) is described in
 <a href="functions.html">its own chapter</a>.</p>
 <h2 id="the-limits"><a class="header" href="#the-limits">The limits</a></h2>
 <ul>
 <li><strong>It’s one codebase,</strong> in one style, written mostly by AI.</li>
-<li><strong>The groups are small.</strong> Five files to one is plain enough. The finer
-differences are leanings.</li>
+<li><strong>The groups are small.</strong> Five files to one is plain enough, and so is 9
+of 9 against 0 of 9. The finer differences are leanings.</li>
 <li><strong>The readers were all Claude models.</strong> Other models, and people, may
 trip on other things.</li>
 <li><strong>I marked my own work.</strong> I did the cleanup, wrote the answer sheets,
 sorted the complaints and marked the answers, and I could see which
 version each reader had been given. I went over the closest result a
 second time before publishing, and it held.</li>
-<li><strong>The prompt was tilted.</strong> It asked about names, files and comments, and
-got them.</li>
+<li><strong>What readers say isn’t what they do.</strong> “What cost me time” is a
+reader’s own account. We counted steps as well, but we have only looked
+at a few of the steps one by one.</li>
+<li><strong>Some of the cost was ours.</strong> Many readers lost a step or two to
+commands that their sealed copy refused, or looked for a folder that
+we’d taken out. I’ve left those complaints out of the tables.</li>
 <li><strong>Nothing the readers proposed was run.</strong> I marked their answers by
 reading them. One small-model answer to the bug hunt had the right fix,
 written in a way that wouldn’t compile, and I counted it as right.</li>
@@ -225,12 +233,58 @@ tool: a search, or a look at a file.</p>
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>Job</th><th>Before</th><th>After</th></tr>
+<tr><th>Job</th><th>Question</th><th>Before</th><th>After</th></tr>
 </thead>
 <tbody>
-<tr><td>Change a number</td><td>16, 23, 30 (mean 23.0)</td><td>20, 30, 33 (mean 27.7)</td></tr>
-<tr><td>Add a thing</td><td>41, 48, 54 (mean 47.7)</td><td>38, 46, 49 (mean 44.3)</td></tr>
-<tr><td>Explain something</td><td>31, 32, 40 (mean 34.3)</td><td>35, 36, 37 (mean 36.0)</td></tr>
+<tr><td>Change a number</td><td>leading</td><td>16, 23, 30</td><td>20, 30, 33</td></tr>
+<tr><td></td><td>plain</td><td>18, 18, 24</td><td>22, 25, 26, 26, 27, 34</td></tr>
+<tr><td>Add a thing</td><td>leading</td><td>41, 48, 54</td><td>38, 46, 49</td></tr>
+<tr><td></td><td>plain</td><td>26, 39, 56</td><td>23, 26, 30, 39, 52, 53</td></tr>
+<tr><td>Explain something</td><td>leading</td><td>31, 32, 40</td><td>35, 36, 37</td></tr>
+<tr><td></td><td>plain</td><td>33, 33, 43</td><td>25, 35, 35, 37, 38, 39</td></tr>
+</tbody>
+</table>
+</div>
+<p>“After” is the first pass for the leading question, and the finished
+cleanup for the plain one. With the glossary, the three jobs took 19, 21,
+25, 25, 30, 32; then 19, 25, 26, 27, 28, 41; then 35, 35, 36, 36, 37, 37.</p>
+<p><strong>The 157 complaints</strong> from the leading question:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Kind</th><th style="text-align: right">Complaints</th><th style="text-align: right"></th></tr>
+</thead>
+<tbody>
+<tr><td>One word used for several things</td><td style="text-align: right">40</td><td style="text-align: right">25%</td></tr>
+<tr><td>A name that says something other than what the code does</td><td style="text-align: right">38</td><td style="text-align: right">24%</td></tr>
+<tr><td>A comment that’s untrue, incomplete or in the wrong place</td><td style="text-align: right">44</td><td style="text-align: right">28%</td></tr>
+<tr><td>A fact copied, left as a bare number, or in disguise</td><td style="text-align: right">11</td><td style="text-align: right">7%</td></tr>
+<tr><td>Something that isn’t where you’d look</td><td style="text-align: right">11</td><td style="text-align: right">7%</td></tr>
+<tr><td>Everything else</td><td style="text-align: right">13</td><td style="text-align: right">8%</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>What came up with the plain question,</strong> by readers. I leave out what was
+our doing: refused commands, a missing folder, and searches that readers
+said they’d made too broad.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Raised, unprompted, by</th><th style="text-align: center">Before</th><th style="text-align: center">After</th><th style="text-align: center">With glossary</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Of those who changed a number</strong></td><td style="text-align: center"></td><td style="text-align: center"></td><td style="text-align: center"></td></tr>
+<tr><td>The number is written out in many places</td><td style="text-align: center">3 of 3</td><td style="text-align: center">0 of 6</td><td style="text-align: center">0 of 6</td></tr>
+<tr><td>Common words make searching noisy</td><td style="text-align: center">2 of 3</td><td style="text-align: center">6 of 6</td><td style="text-align: center">6 of 6</td></tr>
+<tr><td><strong>Of those who added a thing</strong></td><td style="text-align: center"></td><td style="text-align: center"></td><td style="text-align: center"></td></tr>
+<tr><td>Tables that must agree are scattered</td><td style="text-align: center">3 of 3</td><td style="text-align: center">6 of 6</td><td style="text-align: center">6 of 6</td></tr>
+<tr><td>Something is taken for granted and not said</td><td style="text-align: center">2 of 3</td><td style="text-align: center">3 of 6</td><td style="text-align: center">3 of 6</td></tr>
+<tr><td><strong>Of those who explained something</strong></td><td style="text-align: center"></td><td style="text-align: center"></td><td style="text-align: center"></td></tr>
+<tr><td>Nothing reports the reason</td><td style="text-align: center">3 of 3</td><td style="text-align: center">0 of 6</td><td style="text-align: center">0 of 6</td></tr>
+<tr><td>The tests are spread over many files</td><td style="text-align: center">3 of 3</td><td style="text-align: center">6 of 6</td><td style="text-align: center">6 of 6</td></tr>
+<tr><td>Common words make searching noisy</td><td style="text-align: center">0 of 3</td><td style="text-align: center">2 of 6</td><td style="text-align: center">5 of 6</td></tr>
+<tr><td><strong>Of all of them</strong></td><td style="text-align: center"></td><td style="text-align: center"></td><td style="text-align: center"></td></tr>
+<tr><td>Very long lines</td><td style="text-align: center">2 of 9</td><td style="text-align: center">5 of 18</td><td style="text-align: center">2 of 18</td></tr>
 </tbody>
 </table>
 </div>
@@ -252,9 +306,11 @@ right for every vehicle, both for a wheel in the air and for one that has
 come off. The chance of a gap as wide as 2 of 6 against 5 of 6, if the two
 versions were really the same, is 0.24 (Fisher’s exact test, two-sided).
 On the bug, two of the large model’s three readers of the short version
-proposed a different fix from the one we’d removed. As far as I can tell
+proposed a different fix from putting back what we’d taken out. As far as I can tell
 from reading it, theirs would work too, and I counted it as right.</p>
-<p><strong>The build,</strong> timed once each on a small two-core laptop:</p>
+<p><strong>The build,</strong> timed once each on a small two-core laptop. The five lines
+account for about 30 of the 45 seconds saved, and I can’t say what the rest
+was.</p>
 <div class="table-wrapper">
 <table>
 <thead>

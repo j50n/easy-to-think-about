@@ -10,35 +10,36 @@ yourself. Comment everything, or nothing. Little of it comes with a
 measurement.
 
 We had a game of about 60,000 lines that had grown quickly and needed a
-tidy. Before touching it, we gave small, realistic jobs to agents who had
-never seen the code, and asked each one what had cost it time. Then we
-tidied, and gave new agents the same jobs.
+tidy. So before and after, we gave small, realistic jobs to agents who had
+never seen the code, and asked each one what had cost it time.
 
 ## The short answer
 
-- **Names cost readers the most.** One word used for several things, or a
-  name that says something other than what the code does: that was half of
-  everything they complained about.
-- **Comments came next.** A comment that has stopped being true is worse
-  than none, because it's believed.
-- **Put each fact in one place.** One change went from edits in five files
-  to one number.
-- **Keep the reason with the result.** "What wrecked my plane?" went from
-  a question the program couldn't answer to one it could.
-- **Stop counting lines.** One long function and the same function split
-  into 33 helpers came out almost level.
-- **Don't expect faster reading.** Readers took as many steps after the
-  cleanup as before it. What shrank was the change they had to make.
+- **Scattered facts cost readers the most.** The same number written out in
+  five files, or ten tables that have to agree and don't mention each
+  other. Give a fact one place and a name.
+- **Lost reasons came next.** The program knew what had wrecked a plane, and
+  reported only that it was wrecked. Keep the reason with the result.
+- **Then common words with several meanings,** which fill a search with
+  other things.
+- **Misleading names and stale comments cost less than we thought.** Readers
+  found plenty when we asked about them. When we asked only what had cost
+  them time, they hardly came up.
+- **Function length made no clear difference.** One long function, and the
+  same function split into 33 helpers, came out about level.
+- **Tidy code isn't quicker to read into.** Readers took as many steps after
+  the cleanup as before it. What shrank was the change they had to make.
 
 These were small trials on one codebase. Each chapter says how far its
-result goes, and [the last one](method.md) lists the limits together.
+result goes, and [one page](method.md) has the method, the limits and the
+numbers together.
 
 ## How to read this
 
 - To use it today, copy [the rules](rules.md) into your agents'
   instructions.
 - To see why you should believe them, read
-  [the evidence](lost-time.md), about ten minutes in all.
+  [the evidence](lost-time.md). It takes about ten minutes.
 - To find out what's true of *your* code,
   [run the trial yourself](try-it.md). It takes an afternoon.
 

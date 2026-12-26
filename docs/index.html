@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-5ac5d102.js";
+            window.path_to_searchindex_js = "searchindex-a3bfc204.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-01f49565.js"></script>
+        <script src="toc-59f8cd58.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -187,33 +187,34 @@ easy for us?</p>
 yourself. Comment everything, or nothing. Little of it comes with a
 measurement.</p>
 <p>We had a game of about 60,000 lines that had grown quickly and needed a
-tidy. Before touching it, we gave small, realistic jobs to agents who had
-never seen the code, and asked each one what had cost it time. Then we
-tidied, and gave new agents the same jobs.</p>
+tidy. So before and after, we gave small, realistic jobs to agents who had
+never seen the code, and asked each one what had cost it time.</p>
 <h2 id="the-short-answer"><a class="header" href="#the-short-answer">The short answer</a></h2>
 <ul>
-<li><strong>Names cost readers the most.</strong> One word used for several things, or a
-name that says something other than what the code does: that was half of
-everything they complained about.</li>
-<li><strong>Comments came next.</strong> A comment that has stopped being true is worse
-than none, because it’s believed.</li>
-<li><strong>Put each fact in one place.</strong> One change went from edits in five files
-to one number.</li>
-<li><strong>Keep the reason with the result.</strong> “What wrecked my plane?” went from
-a question the program couldn’t answer to one it could.</li>
-<li><strong>Stop counting lines.</strong> One long function and the same function split
-into 33 helpers came out almost level.</li>
-<li><strong>Don’t expect faster reading.</strong> Readers took as many steps after the
-cleanup as before it. What shrank was the change they had to make.</li>
+<li><strong>Scattered facts cost readers the most.</strong> The same number written out in
+five files, or ten tables that have to agree and don’t mention each
+other. Give a fact one place and a name.</li>
+<li><strong>Lost reasons came next.</strong> The program knew what had wrecked a plane, and
+reported only that it was wrecked. Keep the reason with the result.</li>
+<li><strong>Then common words with several meanings,</strong> which fill a search with
+other things.</li>
+<li><strong>Misleading names and stale comments cost less than we thought.</strong> Readers
+found plenty when we asked about them. When we asked only what had cost
+them time, they hardly came up.</li>
+<li><strong>Function length made no clear difference.</strong> One long function, and the
+same function split into 33 helpers, came out about level.</li>
+<li><strong>Tidy code isn’t quicker to read into.</strong> Readers took as many steps after
+the cleanup as before it. What shrank was the change they had to make.</li>
 </ul>
 <p>These were small trials on one codebase. Each chapter says how far its
-result goes, and <a href="method.html">the last one</a> lists the limits together.</p>
+result goes, and <a href="method.html">one page</a> has the method, the limits and the
+numbers together.</p>
 <h2 id="how-to-read-this"><a class="header" href="#how-to-read-this">How to read this</a></h2>
 <ul>
 <li>To use it today, copy <a href="rules.html">the rules</a> into your agents’
 instructions.</li>
 <li>To see why you should believe them, read
-<a href="lost-time.html">the evidence</a>, about ten minutes in all.</li>
+<a href="lost-time.html">the evidence</a>. It takes about ten minutes.</li>
 <li>To find out what’s true of <em>your</em> code,
 <a href="try-it.html">run the trial yourself</a>. It takes an afternoon.</li>
 </ul>

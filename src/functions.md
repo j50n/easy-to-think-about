@@ -37,51 +37,63 @@ them ran.
 **My prediction was wrong.** I expected the small model to forget one kind
 of tyre when the two were far apart in a long function. Nobody forgot.
 
-**Exceptions were clearer in the short version.** The hand brake question
-is really "which cases does this skip?" In the long version, the answer is
-a nested `if` and a `continue`, partway through a loop:
+**The short version did better on special cases.** The hand brake question
+is really "which wheels does this skip?" In the long version, the answers
+are two branches, each with a `continue`, partway through a loop:
 
 ```swift
 // Long version, cut down
-for k in wheels {
+for wheel in wheels {
     // ...
-    if offTheGround {
+    if wheel.isOffTheGround {
         if let gearbox {
-            // slow the rim down
+            // slow the wheel down
         }
         continue
     }
-    // ... and much further on, the wheel that has come off
+    // ...
+    if wheel.hasComeOff {
+        // scrape along on the hub
+        continue
+    }
+    // ...and so on, on the road
 }
 ```
 
-In the short version it has a name, and leaves early:
+In the short version, each case has a name and leaves early:
 
 ```swift
 // Short version, cut down
-func hangs(_ wheel: Wheel) {
-    guard let gearbox else { return }   // no gearbox: nothing happens
-    // slow the rim down
+func spinInTheAir(_ wheel: Wheel) {
+    guard let gearbox else { return }
+    // slow the wheel down
 }
 ```
 
-**The bug leaned the other way.** Two small-model readers of the short
-version proposed the right fix and gave a wrong explanation. One thought
-the lost wheel was in the air, and one had the tyre turning backwards. A
-wrong number may be harder to follow through several functions than down
-one page.
+(I've changed some names, to make sense here.)
 
-**The short version took the small model more reading,** by about a
-quarter: 5.4 steps on average against 4.3.
+**The long version did better on the bug.** Two small-model readers of the
+short version proposed the right fix and gave a wrong explanation. The
+large model explained it every time, but needed more steps in the short
+version: 7.0 on average, against 4.7. In the long version, the wrong
+number and what it does are on one page. In the short version, a reader
+has to carry it from function to function.
 
-With six readers, none of these gaps proves anything. One as wide as 2 of
-6 against 5 of 6 turns up by luck about one time in four.
+**The short version took the small model more reading** on all three jobs:
+5.4 steps on average, against 4.3.
+
+None of these gaps proves anything. With six readers a side, one as wide
+as 2 of 6 against 5 of 6 turns up by luck about one time in four.
 
 ## What I'd do with that
 
-Leave a function long when its steps run in order and share what they're
-working on. Lift a piece out when it has exceptions of its own, because
-the name and the early return seem to be what readers used. And take
-length limits out of your rules.
+Don't use length to decide. This function is four times as long as a
+common linter allows by default (ESLint's rule stops at 50 lines). If
+length by itself did much harm, splitting it should have shown a clear
+gain, and it didn't.
+
+Decide by what the pieces are. Steps that run in order and share what
+they're working on can stay together. A special case is worth a name and
+an early return, though that part is only a lean.
 
 We kept the long version.
