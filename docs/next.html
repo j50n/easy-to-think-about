@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-9745ed8b.js";
+            window.path_to_searchindex_js = "searchindex-402cc0f8.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-94a39f02.js"></script>
@@ -199,6 +199,15 @@ are on record. Counting the ones that led nowhere would be better
 evidence than any complaint.</li>
 <li><strong>Do people lose time on the same things?</strong> We’d guess so, but we haven’t
 asked any.</li>
+<li><strong>What finds the callers a change left behind?</strong> In December 2026 our
+own game froze this way. A shared helper, <code>waterOf()</code>, came to need an
+argument, <code>waterOf(bed)</code>. The agent updated the file it was working in
+and missed calls in two others. The page is plain JavaScript, which
+allows a missing argument, so nothing complained until a player flew near
+a race course and its pools were drawn. Tests drew only what was near
+the places they went. The half of the game with a compiler would have
+refused to build. We plan to try type checks on the page, and to measure
+whether “search for every caller” as a rule does as well.</li>
 <li><strong>Does it hold on other code?</strong> Ours is one game, written mostly by AI.</li>
 </ul>
 <p>If you <a href="try-it.html">run the trial</a> on yours, we’d like to hear what you
