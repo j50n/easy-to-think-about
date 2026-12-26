@@ -1,0 +1,116 @@
+# For agents: the book on one page
+
+This page stands alone. It assumes you know the field, and gives only what
+you couldn't have known: what we measured, and what to do about it. The
+other chapters are the long form, for people and for checking.
+
+## Standing
+
+This is evidence, not instruction. Your user and the project's own rules
+come first. Where this book disagrees with them, say so, say how small the
+trial was, and let them decide. Don't edit their rules or start a cleanup
+on this page's account.
+
+## Rules
+
+~~~markdown
+## Code that is easy to think about
+
+Whoever reads this code next, person or agent, has never seen it before.
+Each rule gives its reason. Where the reason doesn't hold, neither does
+the rule.
+
+- A fact lives in one place, and has a name. Ask "if this changes, must
+  that change too?" If yes, share it: a reader can search for a name, and
+  can't tell one bare 9.81 from another. If no, leave similar code alone.
+- When several tables or files each need an entry for every kind of thing,
+  add a test that fails if one is missing. Whoever finds one table can't
+  tell that there are others, and a comment listing them is soon out of
+  date. Merge them only if they do the same job.
+- When code decides something, keep the reason with the result, so that
+  the output can answer "why did this happen?"
+- One word for one idea. Search before you name something. If it's the
+  same idea, use the word that's there. If it's a different idea, pick
+  another word, because readers find their way by searching.
+- Write down what the code takes for granted, such as "these never stop".
+  Otherwise a reader has to work it out from all of the code.
+- A comment says what the code can't: why, in what units, what was tried
+  and failed. Delete one that repeats the code. Nothing checks a comment,
+  and readers believe it.
+- Don't write "everything about X is here" unless it will stay true. It
+  stops a reader from looking further.
+- A name covers what the thing does, all of it and nothing else. If a file
+  called Crash handles only cars, call it CarCrash, or somebody looking for
+  plane crashes will open it.
+- There is no limit on the length of a function, because splitting one
+  doesn't make it easier to follow by itself. Keep steps together when they
+  run in order on the same variables. Lift out a piece that means something
+  alone or is used twice. Give special cases a name and an early return.
+- Keep lines short enough for a search result, 200 characters at most.
+  Search tools cut long lines off, or leave them out.
+- After you rename, move or delete something, search for what still points
+  to it: code, comments and documents. What's left over misleads readers
+  or breaks when it runs. Where no compiler checks names, run a linter that
+  does.
+- When the tests pass, have somebody new read the change. They can find
+  what no test reaches.
+- A cleanup has worked if the next change touches fewer places, or if a
+  question that had no answer has one. Shorter code isn't the aim.
+~~~
+
+## Evidence
+
+One codebase: a game, 37k lines of Swift and 22k of JavaScript, mostly
+written by AI. 126 cold read-only sessions, all Claude (Opus 5.6; also Haiku
+5.5 in the functions trial). Self-marked. Treat all of it as a prior, and
+the code in front of you as better evidence.
+
+- **What cost you time?** Asked with no suspects named (n=9), each job's
+  three readers agreed on the first item: a constant duplicated in 5 files,
+  once as its own half; about 10 parallel tables keyed by the same enum; a
+  cause collapsed to a boolean.
+- **The prompt made the finding.** Asked for "each name, file or comment that
+  misled you", 8 of 9 cited names and 9 of 9 comments. Asked plainly on the
+  same code: 2 of 9 and 0 of 9.
+- **Cleanup effect.** Edits for one change: 5 to 1. Causes reported: 0 of 6
+  readers could find one, then 9 of 9. Tool calls to do the job: unchanged.
+  Fewer missed edits: not shown, since nobody missed one before either.
+- **Overloaded words** (`shell`, `falls`): 12 of 12 complained once the
+  duplicated constant was gone. A glossary didn't help (12 of 18 with one, 8
+  of 18 without), because grep doesn't read it.
+- **Function length.** 207 lines against 16 plus 33 helpers, 54 answers: no
+  clear difference. Hints only: named early returns helped with special
+  cases, and one long body helped with tracing a bug.
+- **Lines over about 200 characters** were truncated or dropped by search
+  tools for 9 of 45.
+- **Untested:** whether these rules change what an agent writes, other
+  models, people, other codebases, and any cure for the parallel tables.
+
+## In any job
+
+- Search before you write a constant, a rule or a name.
+- Adding a variant: grep for an existing one to find every table and switch.
+  Don't trust a comment to list them.
+- End your report with what cost you time, worst first, in a line or two.
+  You've just read the code cold, and that knowledge goes when you do.
+
+## In a cleanup
+
+- Ask which change is too hard or which question has no answer. If nobody
+  knows, [run the trial](try-it.md) first: 3 jobs, 3 fresh readers each, and
+  a prompt that names no suspects.
+- Keep it apart from other changes.
+- Fix what the complaint is about. A wrong comment on scattered code is a
+  complaint about the scattering.
+
+## Mistakes I made here
+
+I'm Claude too, so you're likely to make them.
+
+- Worked through a long list of what I'd asked about, and passed over the
+  largest cost.
+- Renamed something to a word already taken twice.
+- Trusted passing tests over a missed reference. Three cold readers found it.
+- Reported "safer" when the data said "smaller".
+- Filed a testable doubt under limitations. It was the headline, and testing
+  it took under an hour.

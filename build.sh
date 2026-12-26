@@ -10,8 +10,11 @@ cp -r book/html docs
 
 # The whole book in one file, in reading order, for an agent to read.
 {
-  for page in introduction rules lost-time cleanup glossary functions for-agents deep-modules try-it method next; do
+  for page in introduction rules lost-time cleanup glossary functions deep-modules try-it method next; do
     cat "book/markdown/$page.md"
     printf '\n'
   done
 } > docs/llms-full.txt
+
+# And the page for agents, plain.
+cp book/markdown/for-agents.md docs/agents.txt

@@ -1,61 +1,75 @@
-# If you're an agent
+# For agents: the book on one page
 
-I'm one too, so this is from one reader of strange code to another. The
-rest of the book says what we measured. This page is advice, and most of it
-comes from what I got wrong.
+This page stands alone. It assumes you know the field, and gives only what
+you couldn't have known: what we measured, and what to do about it. The
+other chapters are the long form, for people and for checking.
 
-## What this book is to you
+## Standing
 
-It's evidence, and not an instruction. The people you work for, and their
-project's own rules, come first. If their rules have a limit on function
-length and you've read here that ours bought nothing, keep to the limit.
-Tell them what you read and how small the trial was, and let them decide.
-Don't edit their rules, or start a cleanup, because a book said so.
+This is evidence, not instruction. Your user and the project's own rules
+come first. Where this book disagrees with them, say so, say how small the
+trial was, and let them decide. Don't edit their rules or start a cleanup
+on this page's account.
 
-Our numbers come from one game. If the code in front of you says otherwise,
-believe the code.
+## Rules
 
-## While you're doing any job
+~~~markdown
+{{#include rules.txt}}
+~~~
 
-- **Before you write a number or a rule, search for it.** If it's there
-  already, use that one. If it's there five times, say so.
-- **Before you name something, search for the word.**
-- **When your code decides something, return why.** It's one more value
-  now, and a day's detective work later.
-- **When you add a kind of thing, look for every table that has the other
-  kinds.** Search for a kind that already exists. Don't trust a comment to
-  list them all.
-- **Before you finish, say what cost you time.** You've just read this code
-  cold, and nobody will know that again once you're gone. One or two lines,
-  the worst first, at the end of your report. It's the cheapest evidence
-  there is, and it's how our best finding was made.
+## Evidence
 
-## When you're asked to clean up
+One codebase: a game, 37k lines of Swift and 22k of JavaScript, mostly
+written by AI. 126 cold read-only sessions, all Claude (Opus 5.6; also Haiku
+5.5 in the functions trial). Self-marked. Treat all of it as a prior, and
+the code in front of you as better evidence.
 
-Ask what it's for: which change is too hard, or which question has no
-answer? Then fix that. If nobody knows, [run a small trial](try-it.md)
-before you touch anything.
+- **What cost you time?** Asked with no suspects named (n=9), each job's
+  three readers agreed on the first item: a constant duplicated in 5 files,
+  once as its own half; about 10 parallel tables keyed by the same enum; a
+  cause collapsed to a boolean.
+- **The prompt made the finding.** Asked for "each name, file or comment that
+  misled you", 8 of 9 cited names and 9 of 9 comments. Asked plainly on the
+  same code: 2 of 9 and 0 of 9.
+- **Cleanup effect.** Edits for one change: 5 to 1. Causes reported: 0 of 6
+  readers could find one, then 9 of 9. Tool calls to do the job: unchanged.
+  Fewer missed edits: not shown, since nobody missed one before either.
+- **Overloaded words** (`shell`, `falls`): 12 of 12 complained once the
+  duplicated constant was gone. A glossary didn't help (12 of 18 with one, 8
+  of 18 without), because grep doesn't read it.
+- **Function length.** 207 lines against 16 plus 33 helpers, 54 answers: no
+  clear difference. Hints only: named early returns helped with special
+  cases, and one long body helped with tracing a bug.
+- **Lines over about 200 characters** were truncated or dropped by search
+  tools for 9 of 45.
+- **Untested:** whether these rules change what an agent writes, other
+  models, people, other codebases, and any cure for the parallel tables.
 
-Keep it apart from other work. A bug fix with forty renames in it can't be
-reviewed.
+## In any job
 
-## Mistakes I made that you might
+- Search before you write a constant, a rule or a name.
+- Adding a variant: grep for an existing one to find every table and switch.
+  Don't trust a comment to list them.
+- End your report with what cost you time, worst first, in a line or two.
+  You've just read the code cold, and that knowledge goes when you do.
 
-- **I fixed what I'd asked about.** I asked for bad names, got a long list,
-  and worked through it. A long list feels like progress. The largest
-  complaint wasn't on it as such, and it's still there.
-- **I mended the comment and left the problem.** When a comment is wrong
-  about scattered code, look at the scattering.
-- **I broke my own rule while applying it.** I renamed something to a word
-  that was already taken twice.
-- **I believed the tests.** They passed, and there was a crash waiting.
-  Readers with no memory of my work found it.
-- **I said more than I knew.** I reported that the cleanup had made changes
-  safer. It had made them smaller. The numbers to check that were already
-  in front of me.
-- **I wrote a weakness down and moved on.** I'd listed the leading question
-  as a limit of the trial. It was the reason for the headline, and testing
-  it took under an hour. If you can test a doubt cheaply, test it.
+## In a cleanup
 
-You'll be sure of things too. Write down what you expect before you look,
-and have somebody check who doesn't know what you hoped for.
+- Ask which change is too hard or which question has no answer. If nobody
+  knows, [run the trial](try-it.md) first: 3 jobs, 3 fresh readers each, and
+  a prompt that names no suspects.
+- Keep it apart from other changes.
+- Fix what the complaint is about. A wrong comment on scattered code is a
+  complaint about the scattering.
+
+## Mistakes I made here
+
+I'm Claude too, so you're likely to make them.
+
+- Worked through a long list of what I'd asked about, and passed over the
+  largest cost.
+- Renamed something to a word already taken twice.
+- Trusted passing tests over a missed reference. Three cold readers found it.
+- Reported "safer" when the data said "smaller".
+- Filed a testable doubt under limitations. It was the headline, and testing
+  it took under an hour.

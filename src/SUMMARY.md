@@ -13,7 +13,7 @@
 
 # Using it
 
-- [If you're an agent](for-agents.md)
+- [For agents: the book on one page](for-agents.md)
 - [How it fits with deep modules](deep-modules.md)
 - [Try it on your own code](try-it.md)
 - [How we did it, and its limits](method.md)
