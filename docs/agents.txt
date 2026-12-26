@@ -52,8 +52,8 @@ the rule.
   to it: code, comments and documents. What's left over misleads readers
   or breaks when it runs. Where no compiler checks names, run a linter that
   does.
-- When the tests pass, have somebody new read the change. They can find
-  what no test reaches.
+- When the tests pass, have somebody new read the change: a fresh agent
+  will do. They can find what no test reaches.
 - A cleanup has worked if the next change touches fewer places, or if a
   question that had no answer has one. Shorter code isn't the aim.
 ~~~
