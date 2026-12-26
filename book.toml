@@ -1,0 +1,20 @@
+[book]
+title = "Easy to Think About"
+authors = ["j50n", "Claude"]
+description = "What a measured cleanup taught us about code that AI agents, and people, can change with confidence."
+language = "en"
+src = "src"
+
+[build]
+build-dir = "book"
+create-missing = false
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+git-repository-url = "https://github.com/j50n/easy-to-think-about"
+site-url = "/easy-to-think-about/"
+additional-css = ["theme/custom.css"]
+
+# The same pages as plain Markdown: build.sh joins them into docs/llms-full.txt.
+[output.markdown]

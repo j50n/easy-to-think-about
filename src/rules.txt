@@ -1,0 +1,28 @@
+## Code that is easy to think about
+
+Whoever reads this code next, person or agent, has never seen it before.
+Each rule gives its reason. Where the reason doesn't hold, neither does
+the rule.
+
+- One word means one thing. Search for a name before you use it, and pick
+  another if it's taken, because readers find their way by searching.
+- A name covers what the thing does, all of it and nothing else. If a file
+  called Crash handles only cars, call it CarCrash.
+- A comment says why, or what was tried and failed. Delete one that
+  repeats the code: nothing checks it, and readers believe it.
+- A comment that says "everything about X is here" has to stay true. If
+  you can't keep it true, don't write it.
+- A fact lives in one place. Ask "if this changes, must that change too?"
+  If yes, share it. If no, leave similar code alone. Look for facts in
+  disguise, such as half of a constant.
+- When code decides something, keep the reason with the result, so that
+  the output can answer "why did this happen?"
+- There is no limit on the length of a function. Keep steps together when
+  they run in order and share state. Lift out a piece that means something
+  alone, is used twice, or has its own exceptions.
+- Make exceptions easy to find: give them a name and an early return.
+- After you rename, move or delete something, search for what still points
+  to it: code, comments and documents. Where no compiler checks names, run
+  a tool that does.
+- Judge a cleanup by how many places a change now touches and which
+  questions can now be answered, and not by how much shorter the code is.

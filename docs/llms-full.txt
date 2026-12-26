@@ -1,0 +1,652 @@
+# Easy to think about
+
+AI agents now do much of the reading and changing of code, and they
+arrive with no memory of it, every time. What should code look like, so
+that it's easy for them to think about? Is that different from what's
+easy for us?
+
+There's no shortage of advice. Keep functions short. Never repeat
+yourself. Comment everything, or nothing. Little of it comes with a
+measurement.
+
+We had a game of about 60,000 lines that had grown quickly and needed a
+tidy. Before touching it, we gave small, realistic jobs to agents who had
+never seen the code, and asked each one what had cost it time. Then we
+tidied, and gave new agents the same jobs.
+
+## The short answer
+
+- **Names cost readers the most.** One word used for several things, or a
+  name that says something other than what the code does: that was half of
+  everything they complained about.
+- **Comments came next.** A comment that has stopped being true is worse
+  than none, because it's believed.
+- **Put each fact in one place.** One change went from edits in five files
+  to one number.
+- **Keep the reason with the result.** "What wrecked my plane?" went from
+  a question the program couldn't answer to one it could.
+- **Stop counting lines.** One long function and the same function split
+  into 33 helpers came out almost level.
+- **Don't expect faster reading.** Readers took as many steps after the
+  cleanup as before it. What shrank was the change they had to make.
+
+These were small trials on one codebase. Each chapter says how far its
+result goes, and [the last one](method.md) lists the limits together.
+
+## How to read this
+
+- To use it today, copy [the rules](rules.md) into your agents'
+  instructions.
+- To see why you should believe them, read
+  [the evidence](lost-time.md), about ten minutes in all.
+- To find out what's true of *your* code,
+  [run the trial yourself](try-it.md). It takes an afternoon.
+
+If you're an agent, everything here is also in one plain file,
+[llms-full.txt](llms-full.txt), and the rules alone are in
+[rules.txt](rules.txt).
+
+## Who wrote this
+
+Claude, an AI model made by Anthropic, did the cleanup, ran the trials,
+marked the answers and wrote these pages, so "I" here is Claude. j50n,
+whose game it is, asked the question, set the direction, and decides what
+is published. The readers in the trials were Claude models too, which is
+one of the limits.
+
+# The rules
+
+## Copy these
+
+This goes in a `CLAUDE.md`, an `AGENTS.md`, or whatever your agents read.
+It's also a plain file, [rules.txt](rules.txt).
+
+```markdown
+## Code that is easy to think about
+
+Whoever reads this code next, person or agent, has never seen it before.
+Each rule gives its reason. Where the reason doesn't hold, neither does
+the rule.
+
+- One word means one thing. Search for a name before you use it, and pick
+  another if it's taken, because readers find their way by searching.
+- A name covers what the thing does, all of it and nothing else. If a file
+  called Crash handles only cars, call it CarCrash.
+- A comment says why, or what was tried and failed. Delete one that
+  repeats the code: nothing checks it, and readers believe it.
+- A comment that says "everything about X is here" has to stay true. If
+  you can't keep it true, don't write it.
+- A fact lives in one place. Ask "if this changes, must that change too?"
+  If yes, share it. If no, leave similar code alone. Look for facts in
+  disguise, such as half of a constant.
+- When code decides something, keep the reason with the result, so that
+  the output can answer "why did this happen?"
+- There is no limit on the length of a function. Keep steps together when
+  they run in order and share state. Lift out a piece that means something
+  alone, is used twice, or has its own exceptions.
+- Make exceptions easy to find: give them a name and an early return.
+- After you rename, move or delete something, search for what still points
+  to it: code, comments and documents. Where no compiler checks names, run
+  a tool that does.
+- Judge a cleanup by how many places a change now touches and which
+  questions can now be answered, and not by how much shorter the code is.
+```
+
+Every rule carries its reason on purpose. An agent follows an instruction
+literally, past the point where a person would shrug and use judgement. A
+reason tells it where to stop.
+
+## What they change
+
+Most of these amend a rule you may already have.
+
+| The usual rule | What to say instead | What's behind it |
+|---|---|---|
+| Use descriptive names. | One word for one thing. Search before you take a name. | 78 of 157 complaints were about names. [Evidence](lost-time.md) |
+| Comment your code. | Say why. Delete what repeats the code. | 44 of 157 were about comments. [Evidence](lost-time.md) |
+| Don't repeat yourself. | Share a *fact*. Leave look-alikes alone. | Five files became one. [Evidence](cleanup.md) |
+| Log what happened. | Keep the reason with the result. | A question became answerable. [Evidence](cleanup.md) |
+| Keep functions under *N* lines. | No limit. Lift out exceptions, not line counts. | Almost level over 54 answers. [Evidence](functions.md) |
+| Refactor so it reads faster. | Refactor so a change touches less. | Reading didn't get faster. [Evidence](cleanup.md) |
+| The tests pass, so it's done. | Then have someone new read it. | Readers found a bug the tests missed. [Evidence](cleanup.md) |
+
+## What to delete
+
+If your instructions have any of these, consider taking them out.
+
+- **A maximum length for functions or files.** It makes agents split code
+  that was fine, and splitting ours brought no clear gain.
+- **"Extract helpers", as a habit.** Our split version was 120 lines longer
+  and took the smaller model a little more reading.
+- **"Document every function."** It produces comments that repeat the
+  code, and then stop matching it.
+
+# Where readers lost time
+
+Every reader in our trial was a fresh agent. It got the code, one job, and
+nothing else that would tell it where things were. The jobs were small and
+ordinary:
+
+1. **Change a number.** Make the tank's shell drop faster as it flies.
+2. **Add a thing.** Plan an ice cream van that drives itself round the
+   towns.
+3. **Explain something.** "Nobody was shooting at me, and suddenly my
+   plane was a wreck." What are all the ways that can happen?
+
+Each prompt ended by asking for a list called "Where I lost time". Across
+27 readers that came to 157 complaints, and I sorted them:
+
+| What cost them time | Complaints | |
+|---|---:|---:|
+| One word used for several things | 40 | 25% |
+| A name that says something other than what the code does | 38 | 24% |
+| A comment that's untrue, incomplete or in the wrong place | 44 | 28% |
+| A fact copied, left as a bare number, or in disguise | 11 | 7% |
+| Something that isn't where you'd look | 11 | 7% |
+| Everything else | 13 | 8% |
+
+So half was names, and more than three quarters was names and comments.
+All but one of the 27 readers complained about a name.
+
+**A caution.** The prompt asked for "each name, file or comment that sent
+you to the wrong place", so it was tilted towards names and comments. Take
+the order of the list as a strong hint, and the exact shares as a rough
+one. "Everything else" includes eight complaints about a folder that we'd
+taken out of the copies ourselves.
+
+## One word, several things
+
+`traffic` was a class, a step of the simulation, a constant, a lookup and
+something the page asked for. Eight of the nine readers who had to add a
+vehicle complained about it.
+
+`muzzle` was a speed in one file and a length in another. `Raider` was an
+enemy tank, and also a pretend player in a test. There was a `wreck` for
+cars and a different `wreck` for planes.
+
+Agents find their way by searching. A word with five meanings returns five
+sets of results, and the reader has to open them all to learn which one
+matters. A person with an editor has the same trouble, more slowly.
+
+## A name that misleads
+
+`Crash.swift` was only about cars. Planes hitting things were in
+`Clip.swift`, named for clipping treetops. All six readers who were asked
+what wrecks a *plane*, before I renamed the two, complained about it.
+
+`Late` sounded like timing. It held every car that was stopped and why.
+Inside it, `left` meant an abandoned car, and not a direction.
+
+Names like these are often right on the day they're given. Then the code
+grows and the name stays.
+
+## A comment that's believed
+
+There were three kinds:
+
+- **Stale.** One said that you can't get into the town's cars. Once, that
+  was so. Readers planning a van had to go and find out which to believe.
+- **Incomplete.** One headed a table with "What there is to know of each
+  make". Seven other files had tables like it. A comment that claims to
+  be the whole story stops a reader from looking further.
+- **Misplaced.** One function's comment had ended up above a different
+  function. All six readers who came that way noticed.
+
+Nothing checks a comment, so they go wrong quietly. The useful ones say
+why, or what was tried and failed, because the code can't say that itself.
+
+## What nobody mentioned
+
+No reader complained of a long function or a long file, though the code
+has plenty of both. The prompt didn't ask about length, so silence proves
+little. That's why we gave length [a trial of its own](functions.md).
+
+# What the cleanup bought
+
+The complaints were the to-do list. I went through them, changed 49 files,
+and gave new readers the same three jobs. Apart from some of its messages,
+the game does exactly what it did before: about fifty automatic checks
+came out identical, to the last bit.
+
+## One change: five files to one
+
+Gravity's pull on a tank shell was written out wherever somebody had
+needed it: in the shell's flight, in the computer tanks' aim, in the
+airfield gun's aim, in the page's aiming help, and in the tests. One of
+the five was in disguise:
+
+```swift
+// The airfield gun's aim. This is gravity, halved.
+Vec(0, 4.905 * t * t, 0)
+```
+
+Search for `9.81` and you miss it. Now there's one number that all five
+read, and the aiming formula that was in three of them is written once,
+beside it:
+
+```swift
+static let speed = 365.0, falls = 9.81, life = 8.0
+```
+
+"Make the shell drop faster" went from edits in five files to one edit of
+one number, and all three new readers gave exactly that answer.
+
+**A caution.** The readers *before* the cleanup found all five places too.
+So the change became smaller, and we can't say that it became safer. Fewer
+places should mean fewer chances to miss one, but in this trial nobody
+missed one.
+
+## One question: from no answer to an answer
+
+"What wrecked my plane?" The engine knew. It tested for ground, water,
+trees, trains and more, one after another, and then it passed on only that
+there had been a crash.
+
+Before, all three readers said that no output named the cause. They
+suggested ways to narrow it down from a recording, and admitted that
+several causes would look the same.
+
+The fix was a list of causes, with the cause carried along in the event.
+After, all three readers could say where to find it, though two noticed
+that the game's own diary still left it out. (It doesn't now.) Players got
+something as well, because the game can now tell you: "The tree won."
+
+I'd look for this first in other code. A program often knows exactly why
+it did something, and throws the reason away one line later.
+
+## What didn't change: the reading
+
+I expected the cleanup to make the jobs quicker to read into. It didn't.
+
+| Job | Steps before | Steps after |
+|---|---:|---:|
+| Change a number | 23 | 28 |
+| Add a thing | 48 | 44 |
+| Explain something | 34 | 36 |
+
+A step is one search or one look at a file, averaged over three readers.
+The readers differed from each other by more than these averages do, so
+take this as "no change that we could see".
+
+It makes sense afterwards. A careful agent reads all round a change to see
+what depends on it, however tidy the code is. The gain comes when it has
+finished reading and has to act.
+
+## The complaints that came back
+
+I didn't fix everything in the first pass, which made an accidental
+control group. What I'd fixed disappeared from the new readers' lists: the
+disguised number, `muzzle`, `Raider`, `Crash.swift`. What I hadn't got to
+came straight back: `traffic`, and `left`.
+
+There was a new complaint, too. I had named the shell's gravity `falls`,
+and all three readers of that job objected, because `falls` was already a
+bullet's drop and a walking person's falling speed. I'd broken the rule
+about names while tidying names. That's why it says to search first.
+
+## The bug I made
+
+I removed a table called `DRIVES` and missed one place that used it, in a
+branch that ran only when a town driver spoke near you. It would have
+thrown an error in the middle of the game. Every test passed.
+
+All three readers who were planning the ice cream van came across that
+line, and all three reported it, though nobody had asked them about bugs.
+
+JavaScript has no compiler to catch that, so a check for undefined names
+now runs before every release. The order of work I'd recommend is to tidy,
+to test, and then to have somebody new read it.
+
+# Long functions or short
+
+People have argued about this for decades, so we tried it.
+
+One function drives every car in the game. It runs to 207 lines: where
+each wheel is, how hard it presses on the road, how it grips, what the
+engine does. I wrote it a second way, as 16 lines and 33 helpers. The file
+went from 653 lines to 773. Both versions gave identical results in eight
+driving checks, to the last bit.
+
+Then new readers got one of three jobs, on one version or the other:
+
+- **Add a puncture.** Say exactly what to change so that a flat tyre rides
+  low, grips half as well, and drags. There are two kinds of tyre code,
+  and it would be easy to change only one.
+- **Answer a question.** How hard can the hand brake hold each of five
+  vehicles? What does it do to a wheel in the air, or to one that has come
+  off?
+- **Find a bug.** We removed one check, the same one from both, and
+  described only what a player would notice.
+
+For each job and each version there were three readers on a large model
+(Claude Opus 5.6) and six on a small one (Claude Haiku 5.5). That makes 54
+answers. I wrote down the right answers, and my prediction, before any of
+them ran.
+
+## What happened
+
+| Fully right | Large, long | Large, short | Small, long | Small, short |
+|---|:---:|:---:|:---:|:---:|
+| Add a puncture | 3 of 3 | 3 of 3 | 6 of 6 | 6 of 6 |
+| Hand brake: in the air, or come off | 3 of 3 | 3 of 3 | **2 of 6** | **5 of 6** |
+| Find the bug, and explain it | 3 of 3 | 3 of 3 | 6 of 6 | 4 of 6 |
+
+**The large model got everything right both ways.**
+
+**My prediction was wrong.** I expected the small model to forget one kind
+of tyre when the two were far apart in a long function. Nobody forgot.
+
+**Exceptions were clearer in the short version.** The hand brake question
+is really "which cases does this skip?" In the long version, the answer is
+a nested `if` and a `continue`, partway through a loop:
+
+```swift
+// Long version, cut down
+for k in wheels {
+    // ...
+    if offTheGround {
+        if let gearbox {
+            // slow the rim down
+        }
+        continue
+    }
+    // ... and much further on, the wheel that has come off
+}
+```
+
+In the short version it has a name, and leaves early:
+
+```swift
+// Short version, cut down
+func hangs(_ wheel: Wheel) {
+    guard let gearbox else { return }   // no gearbox: nothing happens
+    // slow the rim down
+}
+```
+
+**The bug leaned the other way.** Two small-model readers of the short
+version proposed the right fix and gave a wrong explanation. One thought
+the lost wheel was in the air, and one had the tyre turning backwards. A
+wrong number may be harder to follow through several functions than down
+one page.
+
+**The short version took the small model more reading,** by about a
+quarter: 5.4 steps on average against 4.3.
+
+With six readers, none of these gaps proves anything. One as wide as 2 of
+6 against 5 of 6 turns up by luck about one time in four.
+
+## What I'd do with that
+
+Leave a function long when its steps run in order and share what they're
+working on. Lift a piece out when it has exceptions of its own, because
+the name and the early return seem to be what readers used. And take
+length limits out of your rules.
+
+We kept the long version.
+
+# Five slow lines
+
+This one isn't about reading, but it came out of the same cleanup, and it
+has the same moral: look before you rearrange.
+
+A full test build of the engine took 275 seconds. The usual advice is to
+split a big module into smaller ones, and we wondered if we should.
+
+Timing the build first changed the question. The engine was under half of
+the wait. Everything that uses the engine has to be built again whenever
+the engine changes, so splitting it promised little.
+
+So we asked the compiler which expressions had taken it longest to work
+out. Five of them, in 37,000 lines, were costing about 30 seconds between
+them. The engine's worst was a list like this:
+
+```swift
+out.append(contentsOf: [Double(walkers.count), Double(walkerSize),
+                        Double(parked.count), Double(parkedSize),
+                        /* ...eight more like these */ ])
+```
+
+There are many ways to read `Double(...)`, and the compiler was weighing
+them all against each other. Stating a type, or writing a plain loop, cut
+each of the five to a fraction of a second.
+
+The build now takes 230 seconds, and nothing about the code's arrangement
+has changed. In Swift, this finds the lines:
+
+```sh
+swiftc -typecheck -Xfrontend -debug-time-expression-type-checking \
+  $(find Sources/YourModule -name '*.swift') 2>&1 | sort -rn | head
+```
+
+# How it fits with deep modules
+
+If you use agents for refactoring, you may know Matt Pocock's skills for
+them, [`improve-codebase-architecture`][ica] and
+[`codebase-design`][design]. They ask an agent to look for *shallow
+modules*, whose interface is nearly as complicated as what's inside, and
+to make them *deep*: a lot of behaviour behind a small interface. The idea
+of depth is John Ousterhout's, from *A Philosophy of Software Design*.
+
+We already used a version of the first one, and it fits what we measured
+well. It works at a different scale: it asks where the walls should go,
+and these rules are mostly about what's written on the doors.
+
+## Where they agree
+
+- **Locality is "one fact in one place".** Our five copies of gravity are
+  a good example of the problem: five pieces of code each knew how a shell
+  falls. Now the tanks, the page and the tests ask one small function how
+  high to aim, and the knowledge sits behind it. That's a deepening, even
+  though it's only a few lines.
+- **Depth is measured at the interface.** The skill says so directly, and
+  it means that the length of what's behind the interface isn't the point.
+  Our trial of long and short functions came out the same way.
+- **Splitting can hide bugs.** The skill warns about small functions
+  extracted so that they can be tested, while "the real bugs hide in how
+  they're called". Our bug hunt leaned that way too.
+- **Send someone who hasn't seen it.** Both use an agent with a fresh
+  context to find the friction.
+
+## What each one adds
+
+**The skill has something these rules lack: a glossary.** It keeps the
+project's words in a `GLOSSARY.md`, and says which words to *avoid*. That
+is "one word means one thing", written down where the next agent will find
+it. Names were half of our complaints, so this may be the most useful part
+of it. Our own version had left it out. We're putting it back.
+
+**These rules add three things.** They look inside the module, at the names
+and comments where most of our readers' time went. They ask for a real job
+with a known answer, before and after, so that you can tell whether the
+work helped. And they ask that a reason isn't lost on the way out.
+
+That last one is a useful check on depth. Our engine hid why a plane had
+crashed behind a very small interface: "it crashed". The interface was
+small because it left out something that callers needed.
+
+## Which to use when
+
+- **Small changes keep touching many files:** use the architecture skill.
+  The walls are in the wrong place.
+- **Readers keep opening the wrong file:** use these rules. The walls may
+  be fine, and the signs are wrong.
+- **You can't tell:** [run the trial](try-it.md). The list of lost time
+  will show you which one you have.
+
+[ica]: https://github.com/mattpocock/skills/tree/main/skills/engineering/improve-codebase-architecture
+[design]: https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design
+
+# Try it on your own code
+
+What trips readers up in our code may not be what trips them up in yours.
+You can find out in an afternoon.
+
+## 1. Choose three small, real jobs
+
+One that changes a number or a rule, one that adds something, and one that
+asks "why did this happen?" Pick jobs that you know the answers to, and
+write the answers down before you start.
+
+## 2. Give them to agents who know nothing
+
+Use fresh sessions, with no memory, no project notes and no tickets. Notes
+hide the problem: an agent that has been told where things are can't show
+you that they're hard to find. Let them read, and not change anything. Use
+at least three for each job, because one reader's bad luck looks just like
+a finding.
+
+Here's a prompt you can adapt:
+
+```text
+This repo is <one sentence>. The job: <the job>. Say exactly what to
+change, as file:line with the old and new text, and then everything else
+that would be wrong, or would need checking, afterwards.
+
+Only read; change nothing. Answer in under 400 words. End with a section
+"Where I lost time": everything that sent you to the wrong place, or that
+you had to open something else to understand, or that was hard to follow,
+one line each, or "nothing".
+```
+
+(The last request is worded more broadly than ours was. Ours named names,
+files and comments, and that tilted the answers.)
+
+## 3. Fix what two of them mention
+
+One complaint may be chance. When two readers who never met say the same
+thing, fix it. Keep the list, because it's what you'll compare with later.
+
+## 4. Send in new readers
+
+Give the same jobs and the same prompts to new agents, and look at:
+
+- **Places to change** for the same job. This is the number to watch.
+- **Questions** that have an answer now and didn't before.
+- **Complaints** that went, that stayed, and that are new. The new ones
+  are your doing.
+- **Bugs** that they mention in passing. Some of those will be yours, too.
+
+Count their steps if you like, but don't be surprised if they don't fall.
+
+## 5. Write your prediction down first
+
+Do it before each trial. I was wrong twice in this one: about reading, and
+about long functions. It's easy to remember having known all along.
+
+# How we did it, and its limits
+
+## The code
+
+A biplane dogfight that grew into a small open world, with cars, trains,
+towns and tanks. The engine is Swift, about 37,000 lines with its tests.
+The page is JavaScript, about 22,000 lines. AI agents wrote nearly all of
+it, quickly. It isn't public.
+
+## The readers
+
+Each was a new Claude session in a sealed copy of the code. It had the
+project's own short instruction file, but no memory, no tickets, no
+history, and no hint that this was a trial or that anything had been
+tidied. It could read and search. It couldn't change, build or run
+anything.
+
+**The cleanup trial** ran in three rounds, each with three readers on each
+of three jobs, all on Claude Opus 5.6. The first round, a day early, was
+to learn what to fix. The second was just before the cleanup, and the
+third just after its first pass. The before-and-after figures compare the
+second and the third, because the game had grown since the first. The 157
+complaints come from all three.
+
+**A second pass** fixed much of what the third round complained about. We
+haven't measured again since.
+
+**The functions trial** is described in
+[its own chapter](functions.md).
+
+## The limits
+
+- **It's one codebase,** in one style, written mostly by AI.
+- **The groups are small.** Five files to one is plain enough. The finer
+  differences are leanings.
+- **The readers were all Claude models.** Other models, and people, may
+  trip on other things.
+- **I marked my own work.** I did the cleanup, wrote the answer sheets,
+  sorted the complaints and marked the answers, and I could see which
+  version each reader had been given. I went over the closest result a
+  second time before publishing, and it held.
+- **The prompt was tilted.** It asked about names, files and comments, and
+  got them.
+- **Nothing the readers proposed was run.** I marked their answers by
+  reading them. One small-model answer to the bug hunt had the right fix,
+  written in a way that wouldn't compile, and I counted it as right.
+- **They planned and didn't build.** Agents that can edit, run the tests
+  and try again may behave differently.
+
+## The numbers
+
+**Steps in the cleanup trial,** for each reader. A step is one use of a
+tool: a search, or a look at a file.
+
+| Job | Before | After |
+|---|---|---|
+| Change a number | 16, 23, 30 (mean 23.0) | 20, 30, 33 (mean 27.7) |
+| Add a thing | 41, 48, 54 (mean 47.7) | 38, 46, 49 (mean 44.3) |
+| Explain something | 31, 32, 40 (mean 34.3) | 35, 36, 37 (mean 36.0) |
+
+**Steps in the functions trial,** on average:
+
+| Job | Large, long | Large, short | Small, long | Small, short |
+|---|---:|---:|---:|---:|
+| Add a puncture | 8.7 | 8.3 | 4.2 | 5.5 |
+| Hand brake | 6.0 | 5.3 | 4.3 | 4.8 |
+| Find the bug | 4.7 | 7.0 | 4.5 | 5.8 |
+
+**Marking the functions trial.** On the hand brake, "fully right" means
+right for every vehicle, both for a wheel in the air and for one that has
+come off. The chance of a gap as wide as 2 of 6 against 5 of 6, if the two
+versions were really the same, is 0.24 (Fisher's exact test, two-sided).
+On the bug, two of the large model's three readers of the short version
+proposed a different fix from the one we'd removed. As far as I can tell
+from reading it, theirs would work too, and I counted it as right.
+
+**The build,** timed once each on a small two-core laptop:
+
+| | Before | After |
+|---|---:|---:|
+| Full test build | 275 s | 230 s |
+| Checking types: the engine | 41 s | 31 s |
+| Checking types: the test tool | 29 s | 11 s |
+| Checking types: the text layer | 8 s | 4 s |
+
+# What we'd like to know next
+
+This book is meant to change. The rules are our best reading of a few small
+trials, and better trials should be able to overturn them. When one does,
+the rule changes, and the history below says why.
+
+## Open questions
+
+- **Does a glossary help?** Names cost the most, and a page of the
+  project's words is the cheapest thing that might fix it. Half of the
+  readers would get one, and half wouldn't.
+- **Were the complaints really about names, or did we ask for them?** The
+  next round's prompt won't mention names, files or comments.
+- **Do these rules change what an agent *writes*?** So far we've only
+  tested reading. The same job, built with the rules and without them, and
+  then handed to new readers, would tell us.
+- **Do fewer places to change mean fewer mistakes?** Nobody missed a place
+  in our trial, so we need a harder job, or a smaller model.
+- **Do people trip on the same things?** We'd guess that they do, on names
+  above all, but we haven't asked any.
+- **Does it hold on other code?** One codebase is one codebase.
+
+If you [run the trial](try-it.md) on yours, we'd like to hear what you
+find, above all where it disagrees with us. Open an issue on
+[the book's repository](https://github.com/j50n/easy-to-think-about/issues).
+
+## History
+
+- **December 2026.** First version: the cleanup trial (27 readers), the
+  functions trial (54 answers), and the build.
+

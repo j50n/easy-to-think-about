@@ -1,0 +1,3 @@
+/* Tables read better across the column, and scroll rather than squeeze on a phone. */
+.content table { width: 100%; margin: 1.5em 0; }
+.content td, .content th { text-align: left; vertical-align: top; }
