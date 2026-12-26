@@ -23,8 +23,8 @@ Readers complained first about two things:
 - **Lost reasons.** The program knew what had wrecked a plane, and reported
   only that it was wrecked. Keep the reason with the result.
 
-Fixing them made a change smaller, and gave a question an answer. The rest
-surprised us more:
+Where we fixed these, a change got smaller, and a question got an answer.
+(The ten tables are still there.) The rest surprised us more:
 
 - **Misleading names and stale comments hardly came up.** Readers found
   plenty when we asked about them. When we asked only what had cost them

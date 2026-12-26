@@ -52,7 +52,10 @@ The fix was a list of causes, with the cause carried along in the event:
 
 ```swift
 // Cut down
-enum Doom { case shot, ground, water, wall, tree, car, train }
+enum Doom {
+  case shot, ground, water
+  case wall, tree, car, train
+}
 
 // Before: wreck(plane)
 wreck(plane, on: .tree)

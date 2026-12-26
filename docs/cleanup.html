@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-2aeee852.js";
+            window.path_to_searchindex_js = "searchindex-cbfec206.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-59f8cd58.js"></script>
@@ -215,7 +215,10 @@ cause. They suggested ways to narrow it down from a recording, and
 admitted that several causes would look the same.</p>
 <p>The fix was a list of causes, with the cause carried along in the event:</p>
 <pre><code class="language-swift">// Cut down
-enum Doom { case shot, ground, water, wall, tree, car, train }
+enum Doom {
+  case shot, ground, water
+  case wall, tree, car, train
+}
 
 // Before: wreck(plane)
 wreck(plane, on: .tree)
