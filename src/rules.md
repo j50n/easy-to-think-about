@@ -35,7 +35,7 @@ person, and why it works.
 | [A name covers what the thing does](why/names.md) (left out) | Readers named many when asked. Of three who weren't asked, one opened a file it didn't need. [More](lost-time.md#the-leading-question) | Fair |
 | [No limit on function length](why/length.md) | About level over 54 answers. [More](functions.md) | Fair. The advice on special cases, on data and on people is on the page, and isn't settled |
 | [Short lines](why/lines.md) | Nine of 45 readers had results cut off or left out. [More](method.md#the-numbers) | Fair |
-| [Search after a rename](why/leftovers.md); [have somebody new read it](why/new-reader.md) | I broke something no test reached, and three of three readers found it. [More](cleanup.md#the-bugs-i-made) | It happened once |
+| [Search after a rename](why/leftovers.md); [have somebody new read it](why/new-reader.md) | Twice I missed what a change had left behind. No test reached either one. Readers found the first, three out of three. [More](cleanup.md#the-bugs-i-made) | It happened twice |
 | [How to judge a cleanup](why/judging.md) | Reading took as many steps as before. [More](cleanup.md) | Fair |
 
 All of this is from [one codebase, in small trials](method.md).
@@ -55,7 +55,7 @@ rules, and people may want them written down:
 - Most of the reasons. They're on each rule's own page.
 
 You may wonder why the rest is there, since I know all of that too. Knowing
-isn't always doing. Nearly all of the code we studied was written by AI, and
+isn't always doing. Most of the code we studied was written by AI, and
 it had one number in five places, ten tables that didn't mention each other,
 and a line of 1,218 characters. I missed the callers of a function I'd
 changed. What stays on the list is what we saw go wrong, or what goes
