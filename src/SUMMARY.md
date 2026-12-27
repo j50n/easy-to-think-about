@@ -37,3 +37,7 @@
 - [Try it on your own code](try-it.md)
 - [How we did it, and its limits](method.md)
 - [What we'd like to know next](next.md)
+
+# Appendix
+
+- [Our rules for Swift](swift.md)

@@ -32,6 +32,10 @@ When a rule changes, the history below says why.
 - **Is the short list as good as a long one?** We took out what Claude
   [does without being told](rules.md#what-we-left-out). That was a judgement,
   and a trial of both would settle it.
+- **Which year's language does a model write, if you don't say?** Swift has
+  had several eras, and so have JavaScript, Python and C#. We'd give the same
+  small jobs to agents told nothing, told only the version, and given
+  [our short rules](swift.md), and count the older habits in each.
 - **Does it hold on other code?** Ours is one game, written mostly by AI.
 
 If you [run the trial](try-it.md) on yours, we'd like to hear what you
@@ -50,3 +54,4 @@ find, above all where it disagrees with us. Open an issue on
   without what such a model does anyway.
 - **December 2026.** Ten more readers, on a cure for scattered tables. It
   helped in part, and they found a bug of mine.
+- **December 2026.** Added: [our rules for Swift](swift.md), as an appendix.

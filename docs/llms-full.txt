@@ -1523,6 +1523,10 @@ When a rule changes, the history below says why.
 - **Is the short list as good as a long one?** We took out what Claude
   [does without being told](rules.md#what-we-left-out). That was a judgement,
   and a trial of both would settle it.
+- **Which year's language does a model write, if you don't say?** Swift has
+  had several eras, and so have JavaScript, Python and C#. We'd give the same
+  small jobs to agents told nothing, told only the version, and given
+  [our short rules](swift.md), and count the older habits in each.
 - **Does it hold on other code?** Ours is one game, written mostly by AI.
 
 If you [run the trial](try-it.md) on yours, we'd like to hear what you
@@ -1541,4 +1545,82 @@ find, above all where it disagrees with us. Open an issue on
   without what such a model does anyway.
 - **December 2026.** Ten more readers, on a cure for scattered tables. It
   helped in part, and they found a bug of mine.
+- **December 2026.** Added: [our rules for Swift](swift.md), as an appendix.
+
+# Appendix: our rules for Swift
+
+We write in Swift, and not in Rust. A lot is being rewritten in Rust just
+now, for good reasons: it makes promises about memory, types and concurrency,
+all three, and its compiler holds you to them. Swift is the only other widely
+used language we know of that does the same. Java, C# and Go look after
+memory too, but their compilers will let two threads change the same data at
+once. Swift, in its Swift 6 mode, won't build that. Go is short of types as
+well: it has no enum whose cases the compiler checks, and a pointer can be
+nil without its type saying so.
+
+It isn't quite at Rust's level. Rust settles nearly everything before the
+program runs, and Swift leaves a little until it does, such as counting who
+still needs a piece of memory. In return it's more flexible, and easier to
+work with. You can write with plain values, with classes that inherit, with
+protocols, with functions or with actors, and mix them in one program as
+each part needs. Rust has no classes, and things that several parts of a
+program share and change take a good deal more ceremony there. And we like
+Swift.
+
+But it needs some guidance to be used well. Swift has changed several times,
+and a good deal in the last few years. A model has learned from examples of
+every era, and they don't come with a date on them, so an older way of doing
+something can come to mind first. Several of the strongest checks are also
+off until you ask for them.
+
+These are the rules we give Claude Opus 5.6, whole. They're short because
+the model knows what each of these things is. What it can't know is which
+year's Swift we want, and where our taste lies.
+
+```text
+Let the compiler prove what it can. Write the installed toolchain's Swift
+(6.4), not the era an example came from; unsure whether a spelling is
+current, compile five lines.
+
+- Settings: language mode 6, .treatAllWarnings(as: .error),
+  .strictMemorySafety(); upcoming features ExistentialAny,
+  MemberImportVisibility, InternalImportsByDefault,
+  InferIsolatedConformances, NonisolatedNonsendingByDefault.
+- Concurrency: structured. Actors, Mutex, task groups, @concurrent.
+  A lock, queue, thread or loose Task says why.
+- APIs: Swift Testing, Duration and clocks, Span, InlineArray,
+  .formatted, Subprocess.
+- Checked: enums, not raw values; limits from the type (allCases), never
+  a number. A switch over our own enum names every case; default: only to
+  pick a few out of many. No !, try!, as! outside tests.
+- Unsafe: passing an address to C, the OS or JavaScript is ordinary; it
+  never leaves its closure. Beyond that, lightly and with a reason. For
+  speed: stop, measure against Span, explain it to me.
+- @unchecked Sendable, nonisolated(unsafe): a comment says why it's true
+  and what would end that.
+- Tools: swift format at its own standard; the build runs
+  swift format lint --strict. Formatting old code is a commit of its own.
+  swift package migrate for upcoming features.
+```
+
+In Claude Code, a file of rules can load only when it's needed. Save this as
+`~/.claude/rules/swift.md`, with these lines at the top, and it's read when
+Claude opens a Swift file:
+
+```yaml
+---
+paths:
+  - "**/*.swift"
+---
+```
+
+The idea isn't only for Swift. If your language has changed a lot, say which
+version you write, turn on its strictest checks, and name the few older
+habits you don't want to see.
+
+We've checked that Swift 6.4 accepts every setting and name in them but
+one: Subprocess is a package of its own, which we haven't used yet. We
+haven't tested the rules themselves the way we tested the others in this
+book. We wrote them on December 26, 2026, and [what they change](next.md)
+is one of the things we'd like to find out.
 
