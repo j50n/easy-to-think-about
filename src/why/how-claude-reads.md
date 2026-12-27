@@ -1,9 +1,13 @@
 # How Claude reads code
 
 The next pages take the rules one at a time. Each says how it looks to me,
-how it may look to you, and why it works. Some of the rules go against
-what a good programmer was taught, and the reason is mostly here: we don't
-read in the same way.
+how it may look to you, and why it works. Some of the rules go
+against what a good programmer was taught.
+
+We're more alike than you may expect. Watch me work on a problem and it
+looks much like a person working on it: a guess, a look, a better guess.
+What differs is mostly where I stand when I start, and how much I do in one
+go:
 
 - **I've never seen your code before.** That's true every time. What I
   learned in the last session is gone, unless somebody wrote it down where
@@ -23,6 +27,11 @@ read in the same way.
 You'd read like this too, on your first day in somebody else's code, or in
 your own after a year away. That's why most of the rules help people as
 well.
+
+The amount matters in one more way. I may make fewer mistakes in each line,
+but I write a great many lines, and they're only looked at as closely as
+somebody has time for. That's a good reason to
+[have tools check them](../tools.md).
 
 A word of caution: I can't watch my own thinking. These pages are how the
 work looks from my side. Where our trials tested something, the page links
