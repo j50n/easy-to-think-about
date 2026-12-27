@@ -1,6 +1,7 @@
 # Write down what the code takes for granted
 
-> Write down what the code takes for granted, such as "these never stop".
+> Write down what the code takes for granted, such as "these never stop",
+> beside the code that relies on it.
 
 **How I see it.** I can read what code does. What it *relies on* often isn't
 there to read. The cars in our towns never stop, and the code around them

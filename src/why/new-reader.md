@@ -1,7 +1,7 @@
 # Have somebody new read it
 
-> When the tests pass, have somebody new read the change: a fresh agent will
-> do.
+> When the tests pass, have somebody new read the change. A fresh agent can
+> find what no test reaches.
 
 **How I see it.** When I read my own change, I see what I meant by it. The
 tests I write check what I thought of. If I've missed something, both of

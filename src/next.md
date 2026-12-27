@@ -29,6 +29,9 @@ When a rule changes, the history below says why.
   job with the checker and without it, counting the mistakes that are left
   and what it cost to mend the rest. We'd also like to know whether "search
   for every caller", as a rule, does as well.
+- **Is the short list as good as a long one?** We took out what Claude
+  [does without being told](rules.md#what-we-left-out). That was a judgement,
+  and a trial of both would settle it.
 - **Does it hold on other code?** Ours is one game, written mostly by AI.
 
 If you [run the trial](try-it.md) on yours, we'd like to hear what you
@@ -43,3 +46,5 @@ find, above all where it disagrees with us. Open an issue on
   a page for each rule.
 - **December 2026.** Added: [when a rule is a missing tool](tools.md), and two
   rules at the top of the list to go with it.
+- **December 2026.** The rules are shorter: written for Opus 5.6 and later,
+  without what such a model does anyway.

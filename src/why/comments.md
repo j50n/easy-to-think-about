@@ -1,7 +1,10 @@
 # Comments say why
 
 > A comment says what the code can't: why, in what units, what was tried and
-> failed. Don't write "everything about X is here" unless it will stay true.
+> failed.
+
+This one [isn't in the list to copy](../rules.md#what-we-left-out). Claude does
+it without being told, most of the time. It's here for you.
 
 **How I see it.** A comment that repeats the code tells me something I've
 just read, and I read code about as easily as I read English. Worse, it's a

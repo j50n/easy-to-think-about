@@ -1,7 +1,7 @@
 # After a rename, search for what's left
 
-> After you rename, move or delete something, search for what still points
-> to it: code, comments and documents.
+> After you rename, move or delete something, or change what a function
+> needs, search for what still relies on it: code, comments and documents.
 
 **How I see it.** I change the places I know about. Everything I've opened
 now agrees, so it looks finished to me. The place I missed is in a file I

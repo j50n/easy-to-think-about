@@ -1,8 +1,7 @@
 # One word for one idea
 
-> Search before you name something. If it's the same idea, use the word
-> that's there. If it's a different idea, pick another word, because readers
-> find their way by searching.
+> One word for one idea. Search before you name something. If the word
+> already means something else here, pick another.
 
 **How I see it.** To me a word works like an address. In our game,
 `traffic` was a class, a constant, a step of the simulation, and a

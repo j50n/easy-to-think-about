@@ -1,7 +1,8 @@
 # For agents: the book on one page
 
-This page stands alone. It assumes you know the field, and gives only what
-you couldn't have known: what we measured, and what to do about it. The
+This page stands alone. It's for Claude Opus 5.6 and later. It assumes you
+know the field and your own good habits, and gives what you couldn't have
+known, and what a model like you was seen to get wrong. The
 other chapters are the long form, for people and for checking.
 
 ## Standing
@@ -53,12 +54,8 @@ the code in front of you as better evidence.
 
 ## In any job
 
-- Run the project's compiler, type checker and linter before you say that
-  you're done. Mend what they find. Don't add an ignore, an `any`, an
-  `unsafe` or an unchecked cast to quiet one without saying so and why.
-- If there's no checker and one exists for the language, say so. Offer it,
-  and don't install it unasked.
-- Search before you write a constant, a rule or a name.
+- If the language has a type checker and the project doesn't use it, say so
+  and offer it.
 - Adding a variant: grep for an existing one to find every table and switch.
   Don't trust a comment to list them.
 - End your report with what cost you time, worst first, in a line or two.

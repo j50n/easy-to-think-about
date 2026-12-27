@@ -103,18 +103,26 @@ All 54 answers came from AI readers. A person holds less in mind at once,
 and may want a function in pieces that an agent reads happily whole. This
 section is j50n's advice. We haven't measured it.
 
-Length needn't trouble people much either, until a function gets really
-big. What makes one hard sooner is complicated data: many values, each
-depending on the others, so that you can't follow one without following
-them all. If that's the trouble, untangle the data first. Pieces that all
-reach into the same tangle are no easier.
+He has maintained code of his own for a decade, and some of its functions
+are long. They aren't harder to read, he says, until they get really big.
+What makes one hard sooner is complicated data: many values, each depending
+on the others, so that you can't follow one without following them all. If
+that's the trouble, untangle the data first. Pieces that all reach into the
+same tangle are no easier.
 
-If it's just big, break it where the ideas break: a few pieces, each of which makes sense by
-its name. Our short version had 33, which is a pile and not an outline.
-Then keep the pieces together, so that it's still plainly one thing. They
-can be private functions beside the one that uses them, or in a namespace
-of their own. Where they'd all pass the same six values around, use a small
-type that holds what they share:
+A limit on length can do harm here. Splitting often makes code better, when
+the function has pieces to find. When it hasn't, and a number forces the
+split anyway, the cuts fall in the middle of an idea. Then the reader has to
+put the function back together before they can begin to understand it. (Our
+agents managed about as well with 33 pieces as with one. A person might
+not.)
+
+If it's just big, break it where the ideas break: a few pieces, each of
+which makes sense by its name. Our short version had 33, which is a pile and
+not an outline. Then keep the pieces together, so that it's still plainly
+one thing. They can be private functions beside the one that uses them, or
+in a namespace of their own. Where they'd all pass the same six values
+around, use a small type that holds what they share:
 
 ```swift
 /// One wheel, for one step of the car.

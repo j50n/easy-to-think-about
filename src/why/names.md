@@ -2,6 +2,9 @@
 
 > A name covers what the thing does, all of it and nothing else.
 
+This one [isn't in the list to copy](../rules.md#what-we-left-out). Claude does
+it without being told, most of the time. It's here for you.
+
 **How I see it.** I see the names before I see anything else. From a list
 of 200 files I choose five to open, and I choose by name. You ask what can
 wreck a plane, and there's a file called `Crash.swift`, so of course I open
