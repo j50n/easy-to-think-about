@@ -41,6 +41,9 @@ When a rule changes, the history below says why.
   nothing to show for it yet. We'd write one small piece of the game with
   plain values, with classes and with a mix, and once more in Rust, and give
   each to new readers with the same questions.
+- **Do rules for a language change what a model writes?** [Ours](language.md)
+  are short, and we think they matter a lot. The first thing to count would
+  be how many ways round the checker turn up with them and without.
 - **Does it hold on other code?** Ours is one game, written mostly by AI.
 
 If you [run the trial](try-it.md) on yours, we'd like to hear what you
@@ -60,3 +63,6 @@ find, above all where it disagrees with us. Open an issue on
 - **December 2026.** Ten more readers, on a cure for scattered tables. It
   helped in part, and they found a bug of mine.
 - **December 2026.** Added: [our rules for Swift](swift.md), as an appendix.
+- **December 2026.** Added: [rules for the language you write in](language.md),
+  and [ours for JavaScript](typescript.md). One new rule on the list: a kind
+  or a state is a named type.

@@ -23,6 +23,8 @@ for a rule doesn't hold, neither does the rule.
 - For memory, types and races, use the strongest guarantee you can get: a
   language or a checker that refuses the mistake, at its strictest setting.
   Where it has to be told "trust me", say beside it why that's safe.
+- A kind or a state is a named type that the checker knows, never a bare
+  number or a word in quotes.
 - If a tool can keep a rule, let the tool keep it, and run it before every
   release.
 - A fact lives in one place, and has a name. Search for it before you write
@@ -90,6 +92,8 @@ the code in front of you as better evidence.
 
 - If the language has a type checker and the project doesn't use it, say so
   and offer it.
+- If the project has no rules for the language it's in, offer to draft them:
+  [what to cover](language.md). Your habits come from every year of it.
 - Adding a variant: grep for an existing one to find every table and switch,
   and for the enum's size written as a literal.
   Don't trust a comment to list them.

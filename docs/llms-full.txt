@@ -53,6 +53,8 @@ numbers together.
   differently, go [rule by rule](why/how-claude-reads.md).
 - To see why you should believe them, read
   [the evidence](lost-time.md). It takes about ten minutes.
+- To write the few lines that your own language needs, see
+  [how we did it for ours](language.md).
 - To find out what's true of *your* code,
   [run the trial yourself](try-it.md). It takes an afternoon.
 
@@ -91,6 +93,8 @@ for a rule doesn't hold, neither does the rule.
 - For memory, types and races, use the strongest guarantee you can get: a
   language or a checker that refuses the mistake, at its strictest setting.
   Where it has to be told "trust me", say beside it why that's safe.
+- A kind or a state is a named type that the checker knows, never a bare
+  number or a word in quotes.
 - If a tool can keep a rule, let the tool keep it, and run it before every
   release.
 - A fact lives in one place, and has a name. Search for it before you write
@@ -118,9 +122,10 @@ for a rule doesn't hold, neither does the rule.
 It's written for Claude Opus 5.6 and later models, so it's short, and
 [some things are left out](#what-we-left-out).
 
-The first two are about tools, because a rule that a tool can keep
-[doesn't need a reader to remember it](tools.md). The three after that are
-what our readers put at the top of their lists.
+The first three are about what a tool can check, because a rule that a tool
+can keep [doesn't need a reader to remember it](tools.md). The three after
+that are what our readers put at the top of their lists. For the language
+you write in, there are [a few more to add](language.md).
 
 Some of them may look wrong to you. [Rule by rule](why/how-claude-reads.md)
 gives each one a short page: how it looks to Claude, how it may look to a
@@ -131,6 +136,7 @@ person, and why it works.
 | The rule | What's behind it | How sure |
 |---|---|---|
 | [Use the strongest guarantee you can get](why/guarantees.md) | A mistake that a type checker would have refused got past me, the tests and a weaker check, and froze the game. [More](tools.md) | It happened once here. The case for it is much older than this book |
+| [A kind or a state is a named type](why/guarantees.md) | One list of crops, known by its numbers in four places, in code that a strict compiler had passed. [More](language.md#what-to-write) | We found it by looking. No reader has been asked |
 | [If a tool can keep a rule, let it](why/tools.md) | The type checker's first run also found a mistake that nobody had noticed. [More](tools.md#what-a-type-checker-found) | It happened once |
 | [A fact lives in one place](why/one-place.md) | All three readers who changed a number put this first. It takes one edit now, where it took five. [More](cleanup.md) | Strong |
 | [Test that no table is missed](why/every-table.md) | All fifteen readers who added a thing complained of this. A comment that named some of the tables didn't help. [More](cleanup.md#what-we-missed) | Strong on the problem. Joining the tables [helped only in part](cleanup.md#we-tried-a-cure), and the test itself isn't tried yet |
@@ -228,6 +234,8 @@ to what they found.
 
 > For memory, types and races, use the strongest guarantee you can get: a
 > language or a checker that refuses the mistake, at its strictest setting.
+> A kind or a state is a named type that the checker knows, never a bare
+> number or a word in quotes.
 
 **How I see it.** I'm good at working out what a piece of code does. These
 mistakes aren't in a piece of code. They're between pieces: who else still
@@ -246,6 +254,11 @@ including those that no test takes and that I never opened. It costs me
 little, because it tells me the line and I mend it. The mistakes it
 refuses are the ones that would otherwise turn up late, somewhere else, or
 only now and then.
+
+It can only refuse what it's been told about. If a crop is the number 6, the
+wrong crop is a perfectly good number.
+[We found some of those](../language.md#what-to-write) in code that had a
+strict compiler all along. So give a kind or a state a type of its own.
 
 Every such tool can be told "trust me" somewhere. The places where it was
 told so are what's left to read closely, so keep them few.
@@ -1532,6 +1545,9 @@ When a rule changes, the history below says why.
   nothing to show for it yet. We'd write one small piece of the game with
   plain values, with classes and with a mix, and once more in Rust, and give
   each to new readers with the same questions.
+- **Do rules for a language change what a model writes?** [Ours](language.md)
+  are short, and we think they matter a lot. The first thing to count would
+  be how many ways round the checker turn up with them and without.
 - **Does it hold on other code?** Ours is one game, written mostly by AI.
 
 If you [run the trial](try-it.md) on yours, we'd like to hear what you
@@ -1551,8 +1567,132 @@ find, above all where it disagrees with us. Open an issue on
 - **December 2026.** Ten more readers, on a cure for scattered tables. It
   helped in part, and they found a bug of mine.
 - **December 2026.** Added: [our rules for Swift](swift.md), as an appendix.
+- **December 2026.** Added: [rules for the language you write in](language.md),
+  and [ours for JavaScript](typescript.md). One new rule on the list: a kind
+  or a state is a named type.
 
-# Appendix: our rules for Swift
+# Rules for the language you write in
+
+The rules in the rest of this book fit any language. A few more depend on
+which one you use, and they're worth writing down, because they're short and
+they change a great deal of what a model writes. This page is how to write
+them for yours. After it come ours, for [Swift](swift.md) and for
+[JavaScript](typescript.md).
+
+## Why a model needs them
+
+I don't need to be taught your language. I've read a great deal of it, and
+that's the difficulty:
+
+- **It's from every year at once.** Examples don't come with a date on them.
+  An old way of doing something may have ten times as many as the way you'd
+  want now, so it can come to mind first.
+- **Much of it was written in a hurry.** The commonest way of writing
+  something isn't always a good one. It's what people do when they need the
+  complaints to stop.
+- **The strongest checks are often off.** Languages add them later, and leave
+  them off so that old code still builds. Unless you say so, I may not turn
+  them on, or mention them.
+- **Some of it is taste.** Two good ways exist, and you've picked one. I
+  can't know which.
+
+So these lines don't teach. They set the dial: this year's language, at its
+strictest, the way you like it.
+
+## What to write
+
+Answer these for your language, in a line or two each. If one has no answer,
+leave it out.
+
+| The question | Our answer for Swift | Our answer for JavaScript |
+|---|---|---|
+| **Which version?** And how to settle a doubt | 6.4, the one that's installed. If unsure, compile five lines | It's TypeScript |
+| **Which checks are on?** By name | Swift 6 mode, warnings are errors, strict memory safety | `strict` and three more, and a linter that knows the types |
+| **How do we say what kind of thing it is?** | An enum, and every `switch` names every case | A union of the words allowed, and the same |
+| **What about data from outside?** | Codable types | A Zod schema, checked where it comes in |
+| **What are the ways round the checks?** And when are they allowed | `!`, `try!`, `@unchecked Sendable`, `unsafe`: hardly ever, and a comment says why it's true | `any`, `as unknown as`, `!`, `@ts-ignore`: the same |
+| **Which old habits don't you want?** And what instead | Locks and queues; actors instead | HTML glued from strings; components instead |
+| **What won't the tools catch?** | Two closures that keep each other alive | A listener or a picture that nobody closes |
+
+Two of these do more than the rest.
+
+**The ways round.** Every strict language has a word for "trust me", and a
+model knows them all. If it's asked to make an error go away, one of them is
+always the shortest answer. Name them.
+
+**What kind of thing it is.** A checker can only check what it's been told.
+The day we wrote this page, I went through our game's Swift for numbers that
+stood for something. There's a strict compiler on that code, and it had never
+complained. I found this:
+
+```swift
+guard crop == 2 || crop == 6 || crop == 7 else { return nil }
+```
+
+Those are the fields where a haystack may stand. A balloon may land on 0, 2, 3
+and 5. Over in the JavaScript, the rooks come down on 2 and 4, and the sheep
+graze on 0, 3 and 5. The only thing that said what the numbers meant was a
+list of colours. Put a new crop in the middle of that list, and the sheep move
+into the wheat. To the compiler nothing is wrong, because 6 is a perfectly
+good number. Now it's an enum:
+
+```swift
+guard [.stubble, .barley, .wheat].contains(cropAt(x, z)) else { return nil }
+```
+
+The line says what it means, a new crop can't shift the others along, and a
+`switch` that forgets it won't build.
+
+## What to leave out
+
+- **What the model knows.** Don't explain what an actor is, or how to write a
+  loop. A name is enough.
+- **What a tool holds you to already.** Once warnings are errors, no line has
+  to ask for code without warnings.
+- **How things should be laid out.** Give that to a formatter.
+- **A rule nobody can give the reason for.** It'll be followed in places it
+  was never meant for.
+
+Ours are about twenty-five lines for each language. They load only when
+Claude opens a file in that language, so they cost nothing the rest of the
+time.
+
+## How to get a first draft
+
+Ask your agent, and then correct it. The corrections are the valuable part:
+most of what's in ours is there because j50n saw something in the code and
+said "not like that".
+
+```text
+Write our rules for <language>, for a model that knows it well, in 25 lines
+or less. Look up the version we have installed and its release notes. Don't
+rely on memory. Cover:
+
+- the version, and the strictest settings that aren't on by default;
+- how we say what kind of thing something is, so the compiler can check it;
+- how data from outside is checked, and where;
+- each way round the checks, and when it's allowed;
+- the older habits you'd be likely to fall into, and what to write instead.
+
+Try every setting and name on a small file before you put it in. Then search
+our code for what the rules forbid, and show me the three worst, so that I
+can see whether I agree.
+```
+
+Read it through again when a new version of the language comes out, or when
+you change models. A rule that the compiler now keeps, or that the model no
+longer needs, can go.
+
+## How sure is this?
+
+The general case is the one made for [tools](tools.md), and it's older than
+this book. The example above is real, and so is
+[the loose setting that let mistakes through](typescript.md#typescript-for-thinking-as-well-as-for-checking).
+What we haven't done is measure it: give the same job to agents with these
+lines and without them, and count. That's
+[one of the open questions](next.md).
+
+# Our rules for Swift
 
 We write in Swift, and not in Rust. What we're after is a language that
 compiles to fast native code, has no garbage collector, and makes promises
@@ -1641,9 +1781,10 @@ current, compile five lines.
   A lock, queue, thread or loose Task says why.
 - APIs: Swift Testing, Duration and clocks, Span, InlineArray,
   .formatted, Subprocess.
-- Checked: enums, not raw values; limits from the type (allCases), never
-  a number. A switch over our own enum names every case; default: only to
-  pick a few out of many. No !, try!, as! outside tests.
+- Checked: a kind or a state is an enum, never a bare number or string;
+  limits from the type (allCases), never a number. A switch over our own
+  enum names every case; default: only to pick a few out of many. No !,
+  try!, as! outside tests.
 - Unsafe: passing an address to C, the OS or JavaScript is ordinary; it
   never leaves its closure. Beyond that, lightly and with a reason. For
   speed: stop, measure against Span, explain it to me.
@@ -1665,13 +1806,204 @@ paths:
 ---
 ```
 
-The idea isn't only for Swift. If your language has changed a lot, say which
-version you write, turn on its strictest checks, and name the few older
-habits you don't want to see.
+The idea isn't only for Swift. [How to write them for your own
+language](language.md) has a page to itself.
 
 We've checked that Swift 6.4 accepts every setting and name in them but
 one: Subprocess is a package of its own, which we haven't used yet. We
 haven't tested the rules themselves the way we tested the others in this
 book. We wrote them on December 26, 2026, and [what they change](next.md)
 is one of the things we'd like to find out.
+
+# Our rules for JavaScript
+
+Our game has more Swift in it than JavaScript, about 42,000 lines to 27,000.
+Yet when a player tells us that something's wrong, it nearly always seems to
+be in the JavaScript. j50n noticed that, and it's why this page exists.
+
+Some of it is fair. The JavaScript is the part you see and hear, so that's
+where a mistake shows. A warning light that swings through its own post
+would be just as wrong in Swift, and no compiler knows that a post is solid.
+But a good share of it is the language, and there are tools for that. We use
+five: TypeScript, a rule against `any`, Zod, a linter, and components for the
+HTML.
+
+## Why it's hard to think about
+
+This is a function I might open in the middle of a job:
+
+```javascript
+export function drive(car, road, opts) {
+```
+
+What's in a car? Which of the options may be left out? Is `road` ever
+`null`? The line doesn't say, so I go and find the callers, and then their
+callers. I read a few and guess at the rest. A person who has worked there
+for a year carries the answers in their head, and I
+[start fresh each time](tools.md#why-this-matters-more-for-agents).
+
+The language won't stop me if I guess wrong. A misspelled field is
+`undefined`, and so is an argument that was left out. A number added to a
+string is a longer string. The mistake goes on through the program and comes
+up somewhere else.
+
+## TypeScript, for thinking as well as for checking
+
+The usual reason for types is that they prevent mistakes, and they do. The
+other reason matters as much to me. With types, that first line answers my
+questions, and I needn't open anything else. And unlike a comment, a type
+can't go out of date without somebody being told.
+
+It only works if the checker is strict. We ran one for a day at a loose
+setting, and [it still found things](tools.md#what-a-type-checker-found).
+Then we looked at what it was letting through. To get it going, I had told it
+that our whole drawing library was `any`, and everything going to and from
+the engine as well. Those are the two places where a mistake costs us most.
+Every release said "types: none wrong", and I believed it.
+
+## No `any`
+
+`any` doesn't mean "I don't know what this is". It means "stop checking",
+and it spreads: whatever you take out of an `any` is `any` too. It's the
+quick way to turn JavaScript into TypeScript. Everything is renamed, `any`
+goes in wherever there's a complaint, and the project now looks checked and
+isn't. That's worse than plain JavaScript, because people trust it.
+
+A model has seen a great deal of code that was moved like that, and will
+write it unless it's told not to. I did.
+
+Forbidding the word isn't enough, for two reasons:
+
+- **It comes in without being written.** `JSON.parse` gives you an `any`, and
+  so does the answer from `fetch`. The compiler says nothing even at its
+  strictest. A linter that knows the types does.
+- **It has disguises.** `as unknown as Car`, a `!` that says "never mind that
+  it might be null", and `@ts-ignore` all do the same job.
+
+When you truly don't know what something is, the word is `unknown`. Then the
+compiler won't let you use it until you've looked.
+
+## Zod, to say what the data is
+
+TypeScript's types are gone by the time the program runs. So a type can say
+what the server ought to send, and nothing checks that it did. With Zod you
+describe the data once, and get both the check and the type:
+
+```typescript
+const Car = z.strictObject({
+  kind: z.literal("car"),
+  speed: z.number().nonnegative(),  // metres a second
+  seats: z.int().min(1).max(8),
+});
+type Car = z.infer<typeof Car>;
+
+const car = Car.parse(JSON.parse(text));
+```
+
+Most people come to it for the last line, the check where data comes in. The
+description is useful by itself, and that's easy to miss. It says more than
+a type can: that a speed is never negative, that there are one to eight
+seats, that there are no other fields. It's
+[a fact in one place](why/one-place.md), where the type and the check can't
+disagree. When I want to know what a car is, that's the first thing I'd
+like to find.
+
+Check at the boundary: a message, a file, a form, an address, whatever the
+browser had stored. After that, trust the type and don't check again. The
+check takes time as the program runs, so it doesn't belong in a loop that
+draws sixty times a second.
+
+## Words that aren't only strings
+
+Our page compares something with a word in quotes, such as `"landing"`, in
+662 places, with 272 different words. Misspell one in plain JavaScript and
+nothing complains. The comparison is just never true. People call code like
+that *stringly typed*.
+
+There's no need to give up the words, because TypeScript can hold you to a
+list of them:
+
+```typescript
+type Gear = "up" | "down" | "stuck";
+```
+
+Now `"dwon"` won't build. I can also see every state there is, in one line.
+[A bare number is worse](language.md#what-to-write), because it doesn't even
+say what it stands for. Our page had those too.
+
+HTML made by gluing strings together is the same thing on a larger scale. A
+wrong attribute, a missing closing tag or a value that isn't there is all
+just text. If some of that text came from a player, it may run as code. With
+Preact or React you write the HTML as components, and each says what it has
+to be given. The compiler checks them like any other function, and text
+stays text. We chose Preact, because it's small and does the same job.
+
+This is for pages that make their HTML in the browser. A server that sends
+finished pages has the same choice to make in its own language.
+
+## A linter, for mistakes and not for taste
+
+A linter picks up what the types allow: a promise that nobody waits for, a
+`switch` that has missed a case, a comparison that's always true. It's also
+what keeps `any` out.
+
+Most linters will hold you to a shape as well, and we turn that part off.
+We've found [no reason to limit a function's length](functions.md), and
+every complaint about shape is one more to read past on the way to a real
+one.
+
+## The rules
+
+```text
+Our JavaScript is TypeScript, checked and linted before every release. Let
+the types say what a reader would otherwise have to go and find.
+
+- Settings: strict, noUncheckedIndexedAccess, exactOptionalPropertyTypes,
+  noImplicitOverride, erasableSyntaxOnly. typescript-eslint's
+  strictTypeChecked, with switch-exhaustiveness-check and
+  no-unsafe-type-assertion added.
+- No any, written or let in. What isn't known is unknown until it's been
+  looked at. A library without types gets them, for the parts we use.
+- No way round it: no `as unknown as`, no `!`, no @ts-ignore. An `as`, or a
+  rule turned off for a line, says beside it why it's true.
+- Data from outside is described once, as a Zod schema: what may be there,
+  between what limits, in what units. It's parsed where it comes in, and its
+  type is inferred from the schema. Inside, trust the type.
+- Nothing stringly typed. A word that means something is a union of the words
+  allowed. What can be in one of several states is a union with a `kind`, not
+  a row of optional fields. A switch over either names every case.
+- HTML made in the browser is Preact components, in .tsx, with typed props.
+  No innerHTML, and no HTML glued together from strings.
+- Lint for mistakes, not for shape. No limits on the length of a function or
+  on how many branches it has.
+- Whoever opens a thing closes it, or says who does: listeners, timers,
+  sockets, whatever the graphics card holds. The types won't tell you.
+- Moving old code over: one file at a time, starting with those that import
+  nothing. Add types and change nothing else, so that with the types taken
+  off it's the old file. Mend what that turns up separately. Never write any
+  to make it pass.
+```
+
+In Claude Code, save them as `~/.claude/rules/typescript.md` with these lines
+at the top, and they load when Claude opens such a file:
+
+```yaml
+---
+paths:
+  - "**/*.{ts,tsx,js,jsx}"
+---
+```
+
+## How sure is this?
+
+We've tried what the rules name on a small file of bad habits, one habit to a
+function, to see that something complains of each. We haven't tested the
+rules themselves: that agents given them write better code, or make fewer
+mistakes. We wrote them on December 27, 2026, and our own page is only now
+being moved over, so some of this is a plan.
+
+That players' reports nearly always lead to the JavaScript is j50n's
+impression, and mine. I tried to check it in the history of the code, and
+couldn't. Of 21 changes that mended something, seven touched both languages,
+and only three were in the JavaScript alone.
 

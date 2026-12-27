@@ -12,9 +12,10 @@ It's also a plain file, [rules.txt](rules.txt).
 It's written for Claude Opus 5.6 and later models, so it's short, and
 [some things are left out](#what-we-left-out).
 
-The first two are about tools, because a rule that a tool can keep
-[doesn't need a reader to remember it](tools.md). The three after that are
-what our readers put at the top of their lists.
+The first three are about what a tool can check, because a rule that a tool
+can keep [doesn't need a reader to remember it](tools.md). The three after
+that are what our readers put at the top of their lists. For the language
+you write in, there are [a few more to add](language.md).
 
 Some of them may look wrong to you. [Rule by rule](why/how-claude-reads.md)
 gives each one a short page: how it looks to Claude, how it may look to a
@@ -25,6 +26,7 @@ person, and why it works.
 | The rule | What's behind it | How sure |
 |---|---|---|
 | [Use the strongest guarantee you can get](why/guarantees.md) | A mistake that a type checker would have refused got past me, the tests and a weaker check, and froze the game. [More](tools.md) | It happened once here. The case for it is much older than this book |
+| [A kind or a state is a named type](why/guarantees.md) | One list of crops, known by its numbers in four places, in code that a strict compiler had passed. [More](language.md#what-to-write) | We found it by looking. No reader has been asked |
 | [If a tool can keep a rule, let it](why/tools.md) | The type checker's first run also found a mistake that nobody had noticed. [More](tools.md#what-a-type-checker-found) | It happened once |
 | [A fact lives in one place](why/one-place.md) | All three readers who changed a number put this first. It takes one edit now, where it took five. [More](cleanup.md) | Strong |
 | [Test that no table is missed](why/every-table.md) | All fifteen readers who added a thing complained of this. A comment that named some of the tables didn't help. [More](cleanup.md#what-we-missed) | Strong on the problem. Joining the tables [helped only in part](cleanup.md#we-tried-a-cure), and the test itself isn't tried yet |

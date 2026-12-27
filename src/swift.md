@@ -1,4 +1,4 @@
-# Appendix: our rules for Swift
+# Our rules for Swift
 
 We write in Swift, and not in Rust. What we're after is a language that
 compiles to fast native code, has no garbage collector, and makes promises
@@ -87,9 +87,10 @@ current, compile five lines.
   A lock, queue, thread or loose Task says why.
 - APIs: Swift Testing, Duration and clocks, Span, InlineArray,
   .formatted, Subprocess.
-- Checked: enums, not raw values; limits from the type (allCases), never
-  a number. A switch over our own enum names every case; default: only to
-  pick a few out of many. No !, try!, as! outside tests.
+- Checked: a kind or a state is an enum, never a bare number or string;
+  limits from the type (allCases), never a number. A switch over our own
+  enum names every case; default: only to pick a few out of many. No !,
+  try!, as! outside tests.
 - Unsafe: passing an address to C, the OS or JavaScript is ordinary; it
   never leaves its closure. Beyond that, lightly and with a reason. For
   speed: stop, measure against Span, explain it to me.
@@ -111,9 +112,8 @@ paths:
 ---
 ```
 
-The idea isn't only for Swift. If your language has changed a lot, say which
-version you write, turn on its strictest checks, and name the few older
-habits you don't want to see.
+The idea isn't only for Swift. [How to write them for your own
+language](language.md) has a page to itself.
 
 We've checked that Swift 6.4 accepts every setting and name in them but
 one: Subprocess is a package of its own, which we haven't used yet. We

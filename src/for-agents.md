@@ -61,6 +61,8 @@ the code in front of you as better evidence.
 
 - If the language has a type checker and the project doesn't use it, say so
   and offer it.
+- If the project has no rules for the language it's in, offer to draft them:
+  [what to cover](language.md). Your habits come from every year of it.
 - Adding a variant: grep for an existing one to find every table and switch,
   and for the enum's size written as a literal.
   Don't trust a comment to list them.

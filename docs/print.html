@@ -37,10 +37,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-12b96aa6.js";
+            window.path_to_searchindex_js = "searchindex-ff105d8f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-4a775f10.js"></script>
+        <script src="toc-67dffd7f.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -227,6 +227,8 @@ instructions.</li>
 differently, go <a href="#how-claude-reads-code">rule by rule</a>.</li>
 <li>To see why you should believe them, read
 <a href="#what-cost-readers-time">the evidence</a>. It takes about ten minutes.</li>
+<li>To write the few lines that your own language needs, see
+<a href="#rules-for-the-language-you-write-in">how we did it for ours</a>.</li>
 <li>To find out what’s true of <em>your</em> code,
 <a href="#try-it-on-your-own-code">run the trial yourself</a>. It takes an afternoon.</li>
 </ul>
@@ -257,6 +259,8 @@ for a rule doesn't hold, neither does the rule.
 - For memory, types and races, use the strongest guarantee you can get: a
   language or a checker that refuses the mistake, at its strictest setting.
   Where it has to be told "trust me", say beside it why that's safe.
+- A kind or a state is a named type that the checker knows, never a bare
+  number or a word in quotes.
 - If a tool can keep a rule, let the tool keep it, and run it before every
   release.
 - A fact lives in one place, and has a name. Search for it before you write
@@ -282,9 +286,10 @@ for a rule doesn't hold, neither does the rule.
 </code></pre>
 <p>It’s written for Claude Opus 5.6 and later models, so it’s short, and
 <a href="#what-we-left-out">some things are left out</a>.</p>
-<p>The first two are about tools, because a rule that a tool can keep
-<a href="#when-a-rule-is-a-missing-tool">doesn’t need a reader to remember it</a>. The three after that are
-what our readers put at the top of their lists.</p>
+<p>The first three are about what a tool can check, because a rule that a tool
+can keep <a href="#when-a-rule-is-a-missing-tool">doesn’t need a reader to remember it</a>. The three after
+that are what our readers put at the top of their lists. For the language
+you write in, there are <a href="#rules-for-the-language-you-write-in">a few more to add</a>.</p>
 <p>Some of them may look wrong to you. <a href="#how-claude-reads-code">Rule by rule</a>
 gives each one a short page: how it looks to Claude, how it may look to a
 person, and why it works.</p>
@@ -296,6 +301,7 @@ person, and why it works.</p>
 </thead>
 <tbody>
 <tr><td><a href="#use-the-strongest-guarantee-you-can-get">Use the strongest guarantee you can get</a></td><td>A mistake that a type checker would have refused got past me, the tests and a weaker check, and froze the game. <a href="#when-a-rule-is-a-missing-tool">More</a></td><td>It happened once here. The case for it is much older than this book</td></tr>
+<tr><td><a href="#use-the-strongest-guarantee-you-can-get">A kind or a state is a named type</a></td><td>One list of crops, known by its numbers in four places, in code that a strict compiler had passed. <a href="#what-to-write">More</a></td><td>We found it by looking. No reader has been asked</td></tr>
 <tr><td><a href="#if-a-tool-can-keep-a-rule-let-it">If a tool can keep a rule, let it</a></td><td>The type checker’s first run also found a mistake that nobody had noticed. <a href="#what-a-type-checker-found">More</a></td><td>It happened once</td></tr>
 <tr><td><a href="#a-fact-lives-in-one-place">A fact lives in one place</a></td><td>All three readers who changed a number put this first. It takes one edit now, where it took five. <a href="#what-the-cleanup-bought">More</a></td><td>Strong</td></tr>
 <tr><td><a href="#test-that-no-table-is-missed">Test that no table is missed</a></td><td>All fifteen readers who added a thing complained of this. A comment that named some of the tables didn’t help. <a href="#what-we-missed">More</a></td><td>Strong on the problem. Joining the tables <a href="#we-tried-a-cure">helped only in part</a>, and the test itself isn’t tried yet</td></tr>
@@ -386,7 +392,9 @@ to what they found.</p>
 <h1 id="use-the-strongest-guarantee-you-can-get"><a class="header" href="#use-the-strongest-guarantee-you-can-get">Use the strongest guarantee you can get</a></h1>
 <blockquote>
 <p>For memory, types and races, use the strongest guarantee you can get: a
-language or a checker that refuses the mistake, at its strictest setting.</p>
+language or a checker that refuses the mistake, at its strictest setting.
+A kind or a state is a named type that the checker knows, never a bare
+number or a word in quotes.</p>
 </blockquote>
 <p><strong>How I see it.</strong> I’m good at working out what a piece of code does. These
 mistakes aren’t in a piece of code. They’re between pieces: who else still
@@ -403,6 +411,10 @@ including those that no test takes and that I never opened. It costs me
 little, because it tells me the line and I mend it. The mistakes it
 refuses are the ones that would otherwise turn up late, somewhere else, or
 only now and then.</p>
+<p>It can only refuse what it’s been told about. If a crop is the number 6, the
+wrong crop is a perfectly good number.
+<a href="#what-to-write">We found some of those</a> in code that had a
+strict compiler all along. So give a kind or a state a type of its own.</p>
 <p>Every such tool can be told “trust me” somewhere. The places where it was
 told so are what’s left to read closely, so keep them few.
 <a href="#start-with-the-strongest-guarantee">The chapter on tools</a> says which tools promise what, and where the promises stop.</p>
@@ -1305,6 +1317,8 @@ for a rule doesn't hold, neither does the rule.
 - For memory, types and races, use the strongest guarantee you can get: a
   language or a checker that refuses the mistake, at its strictest setting.
   Where it has to be told "trust me", say beside it why that's safe.
+- A kind or a state is a named type that the checker knows, never a bare
+  number or a word in quotes.
 - If a tool can keep a rule, let the tool keep it, and run it before every
   release.
 - A fact lives in one place, and has a name. Search for it before you write
@@ -1370,6 +1384,8 @@ other codebases.</li>
 <ul>
 <li>If the language has a type checker and the project doesn’t use it, say so
 and offer it.</li>
+<li>If the project has no rules for the language it’s in, offer to draft them:
+<a href="#rules-for-the-language-you-write-in">what to cover</a>. Your habits come from every year of it.</li>
 <li>Adding a variant: grep for an existing one to find every table and switch,
 and for the enum’s size written as a literal.
 Don’t trust a comment to list them.</li>
@@ -1656,12 +1672,15 @@ and a trial of both would settle it.</li>
 <li><strong>Which year’s language does a model write, if you don’t say?</strong> Swift has
 had several eras, and so have JavaScript, Python and C#. We’d give the same
 small jobs to agents told nothing, told only the version, and given
-<a href="#appendix-our-rules-for-swift">our short rules</a>, and count the older habits in each.</li>
+<a href="#our-rules-for-swift">our short rules</a>, and count the older habits in each.</li>
 <li><strong>Is Swift easier to think about than Rust, and do its several styles
 help?</strong> <a href="#is-it-easier-to-think-about">We think so</a>, and have
 nothing to show for it yet. We’d write one small piece of the game with
 plain values, with classes and with a mix, and once more in Rust, and give
 each to new readers with the same questions.</li>
+<li><strong>Do rules for a language change what a model writes?</strong> <a href="#rules-for-the-language-you-write-in">Ours</a>
+are short, and we think they matter a lot. The first thing to count would
+be how many ways round the checker turn up with them and without.</li>
 <li><strong>Does it hold on other code?</strong> Ours is one game, written mostly by AI.</li>
 </ul>
 <p>If you <a href="#try-it-on-your-own-code">run the trial</a> on yours, we’d like to hear what you
@@ -1679,10 +1698,118 @@ rules at the top of the list to go with it.</li>
 without what such a model does anyway.</li>
 <li><strong>December 2026.</strong> Ten more readers, on a cure for scattered tables. It
 helped in part, and they found a bug of mine.</li>
-<li><strong>December 2026.</strong> Added: <a href="#appendix-our-rules-for-swift">our rules for Swift</a>, as an appendix.</li>
+<li><strong>December 2026.</strong> Added: <a href="#our-rules-for-swift">our rules for Swift</a>, as an appendix.</li>
+<li><strong>December 2026.</strong> Added: <a href="#rules-for-the-language-you-write-in">rules for the language you write in</a>,
+and <a href="#our-rules-for-javascript">ours for JavaScript</a>. One new rule on the list: a kind
+or a state is a named type.</li>
 </ul>
 <div style="break-before: page; page-break-before: always;"></div>
-<h1 id="appendix-our-rules-for-swift"><a class="header" href="#appendix-our-rules-for-swift">Appendix: our rules for Swift</a></h1>
+<h1 id="rules-for-the-language-you-write-in"><a class="header" href="#rules-for-the-language-you-write-in">Rules for the language you write in</a></h1>
+<p>The rules in the rest of this book fit any language. A few more depend on
+which one you use, and they’re worth writing down, because they’re short and
+they change a great deal of what a model writes. This page is how to write
+them for yours. After it come ours, for <a href="#our-rules-for-swift">Swift</a> and for
+<a href="#our-rules-for-javascript">JavaScript</a>.</p>
+<h2 id="why-a-model-needs-them"><a class="header" href="#why-a-model-needs-them">Why a model needs them</a></h2>
+<p>I don’t need to be taught your language. I’ve read a great deal of it, and
+that’s the difficulty:</p>
+<ul>
+<li><strong>It’s from every year at once.</strong> Examples don’t come with a date on them.
+An old way of doing something may have ten times as many as the way you’d
+want now, so it can come to mind first.</li>
+<li><strong>Much of it was written in a hurry.</strong> The commonest way of writing
+something isn’t always a good one. It’s what people do when they need the
+complaints to stop.</li>
+<li><strong>The strongest checks are often off.</strong> Languages add them later, and leave
+them off so that old code still builds. Unless you say so, I may not turn
+them on, or mention them.</li>
+<li><strong>Some of it is taste.</strong> Two good ways exist, and you’ve picked one. I
+can’t know which.</li>
+</ul>
+<p>So these lines don’t teach. They set the dial: this year’s language, at its
+strictest, the way you like it.</p>
+<h2 id="what-to-write"><a class="header" href="#what-to-write">What to write</a></h2>
+<p>Answer these for your language, in a line or two each. If one has no answer,
+leave it out.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>The question</th><th>Our answer for Swift</th><th>Our answer for JavaScript</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Which version?</strong> And how to settle a doubt</td><td>6.4, the one that’s installed. If unsure, compile five lines</td><td>It’s TypeScript</td></tr>
+<tr><td><strong>Which checks are on?</strong> By name</td><td>Swift 6 mode, warnings are errors, strict memory safety</td><td><code>strict</code> and three more, and a linter that knows the types</td></tr>
+<tr><td><strong>How do we say what kind of thing it is?</strong></td><td>An enum, and every <code>switch</code> names every case</td><td>A union of the words allowed, and the same</td></tr>
+<tr><td><strong>What about data from outside?</strong></td><td>Codable types</td><td>A Zod schema, checked where it comes in</td></tr>
+<tr><td><strong>What are the ways round the checks?</strong> And when are they allowed</td><td><code>!</code>, <code>try!</code>, <code>@unchecked Sendable</code>, <code>unsafe</code>: hardly ever, and a comment says why it’s true</td><td><code>any</code>, <code>as unknown as</code>, <code>!</code>, <code>@ts-ignore</code>: the same</td></tr>
+<tr><td><strong>Which old habits don’t you want?</strong> And what instead</td><td>Locks and queues; actors instead</td><td>HTML glued from strings; components instead</td></tr>
+<tr><td><strong>What won’t the tools catch?</strong></td><td>Two closures that keep each other alive</td><td>A listener or a picture that nobody closes</td></tr>
+</tbody>
+</table>
+</div>
+<p>Two of these do more than the rest.</p>
+<p><strong>The ways round.</strong> Every strict language has a word for “trust me”, and a
+model knows them all. If it’s asked to make an error go away, one of them is
+always the shortest answer. Name them.</p>
+<p><strong>What kind of thing it is.</strong> A checker can only check what it’s been told.
+The day we wrote this page, I went through our game’s Swift for numbers that
+stood for something. There’s a strict compiler on that code, and it had never
+complained. I found this:</p>
+<pre><code class="language-swift">guard crop == 2 || crop == 6 || crop == 7 else { return nil }
+</code></pre>
+<p>Those are the fields where a haystack may stand. A balloon may land on 0, 2, 3
+and 5. Over in the JavaScript, the rooks come down on 2 and 4, and the sheep
+graze on 0, 3 and 5. The only thing that said what the numbers meant was a
+list of colours. Put a new crop in the middle of that list, and the sheep move
+into the wheat. To the compiler nothing is wrong, because 6 is a perfectly
+good number. Now it’s an enum:</p>
+<pre><code class="language-swift">guard [.stubble, .barley, .wheat].contains(cropAt(x, z)) else { return nil }
+</code></pre>
+<p>The line says what it means, a new crop can’t shift the others along, and a
+<code>switch</code> that forgets it won’t build.</p>
+<h2 id="what-to-leave-out"><a class="header" href="#what-to-leave-out">What to leave out</a></h2>
+<ul>
+<li><strong>What the model knows.</strong> Don’t explain what an actor is, or how to write a
+loop. A name is enough.</li>
+<li><strong>What a tool holds you to already.</strong> Once warnings are errors, no line has
+to ask for code without warnings.</li>
+<li><strong>How things should be laid out.</strong> Give that to a formatter.</li>
+<li><strong>A rule nobody can give the reason for.</strong> It’ll be followed in places it
+was never meant for.</li>
+</ul>
+<p>Ours are about twenty-five lines for each language. They load only when
+Claude opens a file in that language, so they cost nothing the rest of the
+time.</p>
+<h2 id="how-to-get-a-first-draft"><a class="header" href="#how-to-get-a-first-draft">How to get a first draft</a></h2>
+<p>Ask your agent, and then correct it. The corrections are the valuable part:
+most of what’s in ours is there because j50n saw something in the code and
+said “not like that”.</p>
+<pre><code class="language-text">Write our rules for &lt;language&gt;, for a model that knows it well, in 25 lines
+or less. Look up the version we have installed and its release notes. Don't
+rely on memory. Cover:
+
+- the version, and the strictest settings that aren't on by default;
+- how we say what kind of thing something is, so the compiler can check it;
+- how data from outside is checked, and where;
+- each way round the checks, and when it's allowed;
+- the older habits you'd be likely to fall into, and what to write instead.
+
+Try every setting and name on a small file before you put it in. Then search
+our code for what the rules forbid, and show me the three worst, so that I
+can see whether I agree.
+</code></pre>
+<p>Read it through again when a new version of the language comes out, or when
+you change models. A rule that the compiler now keeps, or that the model no
+longer needs, can go.</p>
+<h2 id="how-sure-is-this-1"><a class="header" href="#how-sure-is-this-1">How sure is this?</a></h2>
+<p>The general case is the one made for <a href="#when-a-rule-is-a-missing-tool">tools</a>, and it’s older than
+this book. The example above is real, and so is
+<a href="#typescript-for-thinking-as-well-as-for-checking">the loose setting that let mistakes through</a>.
+What we haven’t done is measure it: give the same job to agents with these
+lines and without them, and count. That’s
+<a href="#what-wed-like-to-know-next">one of the open questions</a>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="our-rules-for-swift"><a class="header" href="#our-rules-for-swift">Our rules for Swift</a></h1>
 <p>We write in Swift, and not in Rust. What we’re after is a language that
 compiles to fast native code, has no garbage collector, and makes promises
 about memory, types and concurrency, all three, with a compiler that holds
@@ -1755,9 +1882,10 @@ current, compile five lines.
   A lock, queue, thread or loose Task says why.
 - APIs: Swift Testing, Duration and clocks, Span, InlineArray,
   .formatted, Subprocess.
-- Checked: enums, not raw values; limits from the type (allCases), never
-  a number. A switch over our own enum names every case; default: only to
-  pick a few out of many. No !, try!, as! outside tests.
+- Checked: a kind or a state is an enum, never a bare number or string;
+  limits from the type (allCases), never a number. A switch over our own
+  enum names every case; default: only to pick a few out of many. No !,
+  try!, as! outside tests.
 - Unsafe: passing an address to C, the OS or JavaScript is ordinary; it
   never leaves its closure. Beyond that, lightly and with a reason. For
   speed: stop, measure against Span, explain it to me.
@@ -1775,14 +1903,164 @@ paths:
   - "**/*.swift"
 ---
 </code></pre>
-<p>The idea isn’t only for Swift. If your language has changed a lot, say which
-version you write, turn on its strictest checks, and name the few older
-habits you don’t want to see.</p>
+<p>The idea isn’t only for Swift. <a href="#rules-for-the-language-you-write-in">How to write them for your own
+language</a> has a page to itself.</p>
 <p>We’ve checked that Swift 6.4 accepts every setting and name in them but
 one: Subprocess is a package of its own, which we haven’t used yet. We
 haven’t tested the rules themselves the way we tested the others in this
 book. We wrote them on December 26, 2026, and <a href="#what-wed-like-to-know-next">what they change</a>
 is one of the things we’d like to find out.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="our-rules-for-javascript"><a class="header" href="#our-rules-for-javascript">Our rules for JavaScript</a></h1>
+<p>Our game has more Swift in it than JavaScript, about 42,000 lines to 27,000.
+Yet when a player tells us that something’s wrong, it nearly always seems to
+be in the JavaScript. j50n noticed that, and it’s why this page exists.</p>
+<p>Some of it is fair. The JavaScript is the part you see and hear, so that’s
+where a mistake shows. A warning light that swings through its own post
+would be just as wrong in Swift, and no compiler knows that a post is solid.
+But a good share of it is the language, and there are tools for that. We use
+five: TypeScript, a rule against <code>any</code>, Zod, a linter, and components for the
+HTML.</p>
+<h2 id="why-its-hard-to-think-about"><a class="header" href="#why-its-hard-to-think-about">Why it’s hard to think about</a></h2>
+<p>This is a function I might open in the middle of a job:</p>
+<pre><code class="language-javascript">export function drive(car, road, opts) {
+</code></pre>
+<p>What’s in a car? Which of the options may be left out? Is <code>road</code> ever
+<code>null</code>? The line doesn’t say, so I go and find the callers, and then their
+callers. I read a few and guess at the rest. A person who has worked there
+for a year carries the answers in their head, and I
+<a href="#why-this-matters-more-for-agents">start fresh each time</a>.</p>
+<p>The language won’t stop me if I guess wrong. A misspelled field is
+<code>undefined</code>, and so is an argument that was left out. A number added to a
+string is a longer string. The mistake goes on through the program and comes
+up somewhere else.</p>
+<h2 id="typescript-for-thinking-as-well-as-for-checking"><a class="header" href="#typescript-for-thinking-as-well-as-for-checking">TypeScript, for thinking as well as for checking</a></h2>
+<p>The usual reason for types is that they prevent mistakes, and they do. The
+other reason matters as much to me. With types, that first line answers my
+questions, and I needn’t open anything else. And unlike a comment, a type
+can’t go out of date without somebody being told.</p>
+<p>It only works if the checker is strict. We ran one for a day at a loose
+setting, and <a href="#what-a-type-checker-found">it still found things</a>.
+Then we looked at what it was letting through. To get it going, I had told it
+that our whole drawing library was <code>any</code>, and everything going to and from
+the engine as well. Those are the two places where a mistake costs us most.
+Every release said “types: none wrong”, and I believed it.</p>
+<h2 id="no-any"><a class="header" href="#no-any">No <code>any</code></a></h2>
+<p><code>any</code> doesn’t mean “I don’t know what this is”. It means “stop checking”,
+and it spreads: whatever you take out of an <code>any</code> is <code>any</code> too. It’s the
+quick way to turn JavaScript into TypeScript. Everything is renamed, <code>any</code>
+goes in wherever there’s a complaint, and the project now looks checked and
+isn’t. That’s worse than plain JavaScript, because people trust it.</p>
+<p>A model has seen a great deal of code that was moved like that, and will
+write it unless it’s told not to. I did.</p>
+<p>Forbidding the word isn’t enough, for two reasons:</p>
+<ul>
+<li><strong>It comes in without being written.</strong> <code>JSON.parse</code> gives you an <code>any</code>, and
+so does the answer from <code>fetch</code>. The compiler says nothing even at its
+strictest. A linter that knows the types does.</li>
+<li><strong>It has disguises.</strong> <code>as unknown as Car</code>, a <code>!</code> that says “never mind that
+it might be null”, and <code>@ts-ignore</code> all do the same job.</li>
+</ul>
+<p>When you truly don’t know what something is, the word is <code>unknown</code>. Then the
+compiler won’t let you use it until you’ve looked.</p>
+<h2 id="zod-to-say-what-the-data-is"><a class="header" href="#zod-to-say-what-the-data-is">Zod, to say what the data is</a></h2>
+<p>TypeScript’s types are gone by the time the program runs. So a type can say
+what the server ought to send, and nothing checks that it did. With Zod you
+describe the data once, and get both the check and the type:</p>
+<pre><code class="language-typescript">const Car = z.strictObject({
+  kind: z.literal("car"),
+  speed: z.number().nonnegative(),  // metres a second
+  seats: z.int().min(1).max(8),
+});
+type Car = z.infer&lt;typeof Car&gt;;
+
+const car = Car.parse(JSON.parse(text));
+</code></pre>
+<p>Most people come to it for the last line, the check where data comes in. The
+description is useful by itself, and that’s easy to miss. It says more than
+a type can: that a speed is never negative, that there are one to eight
+seats, that there are no other fields. It’s
+<a href="#a-fact-lives-in-one-place">a fact in one place</a>, where the type and the check can’t
+disagree. When I want to know what a car is, that’s the first thing I’d
+like to find.</p>
+<p>Check at the boundary: a message, a file, a form, an address, whatever the
+browser had stored. After that, trust the type and don’t check again. The
+check takes time as the program runs, so it doesn’t belong in a loop that
+draws sixty times a second.</p>
+<h2 id="words-that-arent-only-strings"><a class="header" href="#words-that-arent-only-strings">Words that aren’t only strings</a></h2>
+<p>Our page compares something with a word in quotes, such as <code>"landing"</code>, in
+662 places, with 272 different words. Misspell one in plain JavaScript and
+nothing complains. The comparison is just never true. People call code like
+that <em>stringly typed</em>.</p>
+<p>There’s no need to give up the words, because TypeScript can hold you to a
+list of them:</p>
+<pre><code class="language-typescript">type Gear = "up" | "down" | "stuck";
+</code></pre>
+<p>Now <code>"dwon"</code> won’t build. I can also see every state there is, in one line.
+<a href="#what-to-write">A bare number is worse</a>, because it doesn’t even
+say what it stands for. Our page had those too.</p>
+<p>HTML made by gluing strings together is the same thing on a larger scale. A
+wrong attribute, a missing closing tag or a value that isn’t there is all
+just text. If some of that text came from a player, it may run as code. With
+Preact or React you write the HTML as components, and each says what it has
+to be given. The compiler checks them like any other function, and text
+stays text. We chose Preact, because it’s small and does the same job.</p>
+<p>This is for pages that make their HTML in the browser. A server that sends
+finished pages has the same choice to make in its own language.</p>
+<h2 id="a-linter-for-mistakes-and-not-for-taste"><a class="header" href="#a-linter-for-mistakes-and-not-for-taste">A linter, for mistakes and not for taste</a></h2>
+<p>A linter picks up what the types allow: a promise that nobody waits for, a
+<code>switch</code> that has missed a case, a comparison that’s always true. It’s also
+what keeps <code>any</code> out.</p>
+<p>Most linters will hold you to a shape as well, and we turn that part off.
+We’ve found <a href="#long-functions-or-short">no reason to limit a function’s length</a>, and
+every complaint about shape is one more to read past on the way to a real
+one.</p>
+<h2 id="the-rules-2"><a class="header" href="#the-rules-2">The rules</a></h2>
+<pre><code class="language-text">Our JavaScript is TypeScript, checked and linted before every release. Let
+the types say what a reader would otherwise have to go and find.
+
+- Settings: strict, noUncheckedIndexedAccess, exactOptionalPropertyTypes,
+  noImplicitOverride, erasableSyntaxOnly. typescript-eslint's
+  strictTypeChecked, with switch-exhaustiveness-check and
+  no-unsafe-type-assertion added.
+- No any, written or let in. What isn't known is unknown until it's been
+  looked at. A library without types gets them, for the parts we use.
+- No way round it: no `as unknown as`, no `!`, no @ts-ignore. An `as`, or a
+  rule turned off for a line, says beside it why it's true.
+- Data from outside is described once, as a Zod schema: what may be there,
+  between what limits, in what units. It's parsed where it comes in, and its
+  type is inferred from the schema. Inside, trust the type.
+- Nothing stringly typed. A word that means something is a union of the words
+  allowed. What can be in one of several states is a union with a `kind`, not
+  a row of optional fields. A switch over either names every case.
+- HTML made in the browser is Preact components, in .tsx, with typed props.
+  No innerHTML, and no HTML glued together from strings.
+- Lint for mistakes, not for shape. No limits on the length of a function or
+  on how many branches it has.
+- Whoever opens a thing closes it, or says who does: listeners, timers,
+  sockets, whatever the graphics card holds. The types won't tell you.
+- Moving old code over: one file at a time, starting with those that import
+  nothing. Add types and change nothing else, so that with the types taken
+  off it's the old file. Mend what that turns up separately. Never write any
+  to make it pass.
+</code></pre>
+<p>In Claude Code, save them as <code>~/.claude/rules/typescript.md</code> with these lines
+at the top, and they load when Claude opens such a file:</p>
+<pre><code class="language-yaml">---
+paths:
+  - "**/*.{ts,tsx,js,jsx}"
+---
+</code></pre>
+<h2 id="how-sure-is-this-2"><a class="header" href="#how-sure-is-this-2">How sure is this?</a></h2>
+<p>We’ve tried what the rules name on a small file of bad habits, one habit to a
+function, to see that something complains of each. We haven’t tested the
+rules themselves: that agents given them write better code, or make fewer
+mistakes. We wrote them on December 27, 2026, and our own page is only now
+being moved over, so some of this is a plan.</p>
+<p>That players’ reports nearly always lead to the JavaScript is j50n’s
+impression, and mine. I tried to check it in the history of the code, and
+couldn’t. Of 21 changes that mended something, seven touched both languages,
+and only three were in the JavaScript alone.</p>
 
                     </main>
 

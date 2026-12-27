@@ -53,6 +53,8 @@ numbers together.
   differently, go [rule by rule](why/how-claude-reads.md).
 - To see why you should believe them, read
   [the evidence](lost-time.md). It takes about ten minutes.
+- To write the few lines that your own language needs, see
+  [how we did it for ours](language.md).
 - To find out what's true of *your* code,
   [run the trial yourself](try-it.md). It takes an afternoon.
 

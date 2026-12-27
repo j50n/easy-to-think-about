@@ -2,6 +2,8 @@
 
 > For memory, types and races, use the strongest guarantee you can get: a
 > language or a checker that refuses the mistake, at its strictest setting.
+> A kind or a state is a named type that the checker knows, never a bare
+> number or a word in quotes.
 
 **How I see it.** I'm good at working out what a piece of code does. These
 mistakes aren't in a piece of code. They're between pieces: who else still
@@ -20,6 +22,11 @@ including those that no test takes and that I never opened. It costs me
 little, because it tells me the line and I mend it. The mistakes it
 refuses are the ones that would otherwise turn up late, somewhere else, or
 only now and then.
+
+It can only refuse what it's been told about. If a crop is the number 6, the
+wrong crop is a perfectly good number.
+[We found some of those](../language.md#what-to-write) in code that had a
+strict compiler all along. So give a kind or a state a type of its own.
 
 Every such tool can be told "trust me" somewhere. The places where it was
 told so are what's left to read closely, so keep them few.

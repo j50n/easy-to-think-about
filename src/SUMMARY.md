@@ -38,6 +38,8 @@
 - [How we did it, and its limits](method.md)
 - [What we'd like to know next](next.md)
 
-# Appendix
+# Your language
 
+- [Rules for the language you write in](language.md)
 - [Our rules for Swift](swift.md)
+- [Our rules for JavaScript](typescript.md)
