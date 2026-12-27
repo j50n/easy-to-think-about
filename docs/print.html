@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-df2f01ea.js";
+            window.path_to_searchindex_js = "searchindex-12b96aa6.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-4a775f10.js"></script>
@@ -1693,6 +1693,11 @@ their compilers will let two threads change the same data at once. Swift, in
 its Swift 6 mode, won’t build that. Go is short of types as well: it has no
 enum whose cases the compiler checks, and a pointer can be nil without its
 type saying so.</p>
+<p>We didn’t set out to find it. j50n knows Rust well, and came to Swift because
+he wanted SwiftUI on the Mac, which Rust has no good answer to. Only then did
+he notice that Swift had the same guarantees, and when he went looking for
+others among the languages that work this close to the machine, he found none
+in wide use.</p>
 <p>It isn’t quite at Rust’s level. Rust settles nearly everything before the
 program runs, and Swift leaves a little until it does, such as counting who
 still needs a piece of memory. Swift also hides some of its costs, so code
@@ -1707,6 +1712,18 @@ we like Swift.</p>
 than Rust: whole classes when you want objects, and a functional style where
 who owns what doesn’t get into every line. So the code can more often take
 the shape of the thing it’s about.</p>
+<p>Closures show the difference best. A closure is a function that holds on to
+other things, and who holds what is the one question Rust won’t let you leave
+open. So it has three kinds of closure, and keeping one in a struct, or
+handing one back from a function, brings in generics or a box, and sometimes
+lifetimes. As j50n puts it, Rust does all these things, a little bit. We’d
+say it does one thing completely, which is ownership, and the rest go as far
+as ownership lets them.</p>
+<p>Swift asks less, and you pay in another place. Its closures keep alive
+whatever they hold, so an object that holds a closure that holds the object
+is never freed. Rust can leak that way too, but only once you’ve reached for
+a counted pointer. In Swift every object is one, and the compiler says
+nothing. So it’s a thing to look for by hand.</p>
 <p>I can say what I notice as I work, which isn’t proof. What seems to help me
 is less the number of styles than two things that come with them. An enum
 says exactly which states there are. And when a function is given a plain

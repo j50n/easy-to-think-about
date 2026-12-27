@@ -12,6 +12,12 @@ its Swift 6 mode, won't build that. Go is short of types as well: it has no
 enum whose cases the compiler checks, and a pointer can be nil without its
 type saying so.
 
+We didn't set out to find it. j50n knows Rust well, and came to Swift because
+he wanted SwiftUI on the Mac, which Rust has no good answer to. Only then did
+he notice that Swift had the same guarantees, and when he went looking for
+others among the languages that work this close to the machine, he found none
+in wide use.
+
 It isn't quite at Rust's level. Rust settles nearly everything before the
 program runs, and Swift leaves a little until it does, such as counting who
 still needs a piece of memory. Swift also hides some of its costs, so code
@@ -28,6 +34,20 @@ We think it may be, and we haven't shown it. Swift has more of both worlds
 than Rust: whole classes when you want objects, and a functional style where
 who owns what doesn't get into every line. So the code can more often take
 the shape of the thing it's about.
+
+Closures show the difference best. A closure is a function that holds on to
+other things, and who holds what is the one question Rust won't let you leave
+open. So it has three kinds of closure, and keeping one in a struct, or
+handing one back from a function, brings in generics or a box, and sometimes
+lifetimes. As j50n puts it, Rust does all these things, a little bit. We'd
+say it does one thing completely, which is ownership, and the rest go as far
+as ownership lets them.
+
+Swift asks less, and you pay in another place. Its closures keep alive
+whatever they hold, so an object that holds a closure that holds the object
+is never freed. Rust can leak that way too, but only once you've reached for
+a counted pointer. In Swift every object is one, and the compiler says
+nothing. So it's a thing to look for by hand.
 
 I can say what I notice as I work, which isn't proof. What seems to help me
 is less the number of styles than two things that come with them. An enum
