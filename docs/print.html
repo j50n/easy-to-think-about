@@ -37,10 +37,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-834af035.js";
+            window.path_to_searchindex_js = "searchindex-26744bec.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-94a39f02.js"></script>
+        <script src="toc-614df40b.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -211,6 +211,11 @@ same function split into 33 helpers, came out about level.</li>
 <li><strong>Tidying didn’t make reading quicker.</strong> Readers took about as many steps
 after the cleanup as before it.</li>
 </ul>
+<p>And one thing we learned the hard way: some rules are really
+<a href="#when-a-rule-is-a-missing-tool">a missing tool</a>. A mistake with a function’s arguments got past
+me, past the tests, and froze the game. A type checker names the line. For
+memory, types and races, get the strongest guarantee you can, and don’t
+rely on anybody’s care, mine included.</p>
 <p>These were small trials on one codebase. Each chapter says how far its
 result goes, and <a href="#how-we-did-it-and-its-limits">one page</a> has the method, the limits and the
 numbers together.</p>
@@ -218,6 +223,8 @@ numbers together.</p>
 <ul>
 <li>To use it today, copy <a href="#the-rules">the rules</a> into your agents’
 instructions.</li>
+<li>To see why each rule works, and where people and Claude see it
+differently, go <a href="#how-claude-reads-code">rule by rule</a>.</li>
 <li>To see why you should believe them, read
 <a href="#what-cost-readers-time">the evidence</a>. It takes about ten minutes.</li>
 <li>To find out what’s true of <em>your</em> code,
@@ -248,11 +255,19 @@ Whoever reads this code next, person or agent, has never seen it before.
 Each rule gives its reason. Where the reason doesn't hold, neither does
 the rule.
 
+- For memory, types and races, use the strongest guarantee you can get: a
+  language or a checker that refuses the mistake, at its strictest setting.
+  These get past careful reasoning, and past tests. Where a tool has to be
+  told "trust me", keep those places few, and say beside each why it's safe.
+- If a tool can keep a rule, let the tool keep it, and run it before every
+  release. It looks at everything each time, and a reader sees only what
+  they opened. Mend what it finds. Don't silence it.
 - A fact lives in one place, and has a name. Ask "if this changes, must
   that change too?" If yes, share it: a reader can search for a name, and
   can't tell one bare 9.81 from another. If no, leave similar code alone.
 - When several tables or files each need an entry for every kind of thing,
-  add a test that fails if one is missing. Whoever finds one table can't
+  add a test that fails if one is missing, unless a compiler already
+  insists on every case. Whoever finds one table can't
   tell that there are others, and a comment listing them is soon out of
   date. Merge them only if they do the same job.
 - When code decides something, keep the reason with the result, so that
@@ -271,17 +286,19 @@ the rule.
   called Crash handles only cars, call it CarCrash, or somebody looking for
   plane crashes will open it.
 - There is no limit on the length of a function, because splitting one
-  doesn't make it easier to follow by itself. Keep steps together when they
-  run in order on the same variables. Lift out a piece that means something
-  alone or is used twice. Give special cases a name and an early return.
-  Where people read it too, it can go into a few private pieces that make
-  sense by name, in one small type if they share data.
+  doesn't make it easier to follow by itself. Look at the data instead:
+  a function is hard when many values depend on each other at once. Keep
+  steps together when they run in order on the same variables. Lift out
+  a piece that means something alone or is used twice. Give special
+  cases a name and an early return. Where people read it too, it can go
+  into a few private pieces that make sense by name, in one small type
+  if they share data.
 - Keep lines short enough for a search result, 200 characters at most.
   Search tools cut long lines off, or leave them out.
 - After you rename, move or delete something, search for what still points
   to it: code, comments and documents. What's left over misleads readers
-  or breaks when it runs. Where no compiler checks names, run a linter that
-  does.
+  or breaks when it runs. A type checker finds what's left in code, but
+  not what's left in comments and documents.
 - When the tests pass, have somebody new read the change: a fresh agent
   will do. They can find what no test reaches.
 - A cleanup has worked if the next change touches fewer places, or if a
@@ -290,7 +307,12 @@ the rule.
 <p>Every rule carries its reason on purpose. An agent can follow an
 instruction literally, past the point where a person would shrug and use
 judgement. A reason should help it to see where to stop.</p>
-<p>The first three are what our readers put at the top of their lists.</p>
+<p>The first two are about tools, because a rule that a tool can keep
+<a href="#when-a-rule-is-a-missing-tool">doesn’t need a reader to remember it</a>. The three after that are
+what our readers put at the top of their lists.</p>
+<p>Some of them may look wrong to you. <a href="#how-claude-reads-code">Rule by rule</a>
+gives each one a short page: how it looks to Claude, how it may look to a
+person, and why it works.</p>
 <h2 id="how-far-to-trust-each-one"><a class="header" href="#how-far-to-trust-each-one">How far to trust each one</a></h2>
 <div class="table-wrapper">
 <table>
@@ -298,17 +320,19 @@ judgement. A reason should help it to see where to stop.</p>
 <tr><th>The rule</th><th>What’s behind it</th><th>How sure</th></tr>
 </thead>
 <tbody>
-<tr><td>A fact lives in one place</td><td>All three readers who changed a number put this first. It takes one edit now, where it took five. <a href="#what-the-cleanup-bought">More</a></td><td>Strong</td></tr>
-<tr><td>Test that no table is missed</td><td>All fifteen readers who added a thing complained of this. A comment that named some of the tables didn’t help. <a href="#what-we-missed">More</a></td><td>Strong on the problem. We haven’t tried the cure yet</td></tr>
-<tr><td>Keep the reason with the result</td><td>All three who asked “why?” put this first. All nine since can find the answer, where none could. <a href="#what-the-cleanup-bought">More</a></td><td>Strong</td></tr>
-<tr><td>One word for one idea</td><td>Once the bare number was gone, all twelve readers who changed it complained of this. <a href="#where-names-and-comments-do-matter">More</a></td><td>Good</td></tr>
-<tr><td>Write down what’s taken for granted</td><td>Eight of the fifteen who added a thing complained of this. <a href="#the-numbers">More</a></td><td>Fair</td></tr>
-<tr><td>Comments say why, and don’t claim to be complete</td><td>Readers named many bad comments when asked about comments, and hardly any when asked what cost them time. <a href="#what-cost-readers-time">More</a></td><td>Fair</td></tr>
-<tr><td>A name covers what the thing does</td><td>Readers named many when asked. Of three who weren’t asked, one opened a file it didn’t need. <a href="#the-leading-question">More</a></td><td>Fair</td></tr>
-<tr><td>No limit on function length</td><td>About level over 54 answers. <a href="#long-functions-or-short">More</a></td><td>Fair. The advice on special cases is only a hint, and the advice on people isn’t measured</td></tr>
-<tr><td>Short lines</td><td>Nine of 45 readers had results cut off or left out. <a href="#the-numbers">More</a></td><td>Fair</td></tr>
-<tr><td>Search after a rename; have somebody new read it</td><td>I broke something no test reached, and three of three readers found it. <a href="#the-bugs-i-made">More</a></td><td>It happened once</td></tr>
-<tr><td>How to judge a cleanup</td><td>Reading took as many steps as before. <a href="#what-the-cleanup-bought">More</a></td><td>Fair</td></tr>
+<tr><td><a href="#use-the-strongest-guarantee-you-can-get">Use the strongest guarantee you can get</a></td><td>A mistake that a type checker would have refused got past me, the tests and a weaker check, and froze the game. <a href="#when-a-rule-is-a-missing-tool">More</a></td><td>It happened once here. The case for it is much older than this book</td></tr>
+<tr><td><a href="#if-a-tool-can-keep-a-rule-let-it">If a tool can keep a rule, let it</a></td><td>The type checker’s first run also found a mistake that nobody had noticed. <a href="#what-a-type-checker-found">More</a></td><td>It happened once</td></tr>
+<tr><td><a href="#a-fact-lives-in-one-place">A fact lives in one place</a></td><td>All three readers who changed a number put this first. It takes one edit now, where it took five. <a href="#what-the-cleanup-bought">More</a></td><td>Strong</td></tr>
+<tr><td><a href="#test-that-no-table-is-missed">Test that no table is missed</a></td><td>All fifteen readers who added a thing complained of this. A comment that named some of the tables didn’t help. <a href="#what-we-missed">More</a></td><td>Strong on the problem. We haven’t tried the cure yet</td></tr>
+<tr><td><a href="#keep-the-reason-with-the-result">Keep the reason with the result</a></td><td>All three who asked “why?” put this first. All nine since can find the answer, where none could. <a href="#what-the-cleanup-bought">More</a></td><td>Strong</td></tr>
+<tr><td><a href="#one-word-for-one-idea">One word for one idea</a></td><td>Once the bare number was gone, all twelve readers who changed it complained of this. <a href="#where-names-and-comments-do-matter">More</a></td><td>Good</td></tr>
+<tr><td><a href="#write-down-what-the-code-takes-for-granted">Write down what’s taken for granted</a></td><td>Eight of the fifteen who added a thing complained of this. <a href="#the-numbers">More</a></td><td>Fair</td></tr>
+<tr><td><a href="#comments-say-why">Comments say why, and don’t claim to be complete</a></td><td>Readers named many bad comments when asked about comments, and hardly any when asked what cost them time. <a href="#what-cost-readers-time">More</a></td><td>Fair</td></tr>
+<tr><td><a href="#a-name-covers-what-the-thing-does">A name covers what the thing does</a></td><td>Readers named many when asked. Of three who weren’t asked, one opened a file it didn’t need. <a href="#the-leading-question">More</a></td><td>Fair</td></tr>
+<tr><td><a href="#theres-no-limit-on-a-functions-length">No limit on function length</a></td><td>About level over 54 answers. <a href="#long-functions-or-short">More</a></td><td>Fair. The advice on special cases is only a hint, and the advice on data and on people isn’t measured</td></tr>
+<tr><td><a href="#keep-lines-short-enough-for-a-search-result">Short lines</a></td><td>Nine of 45 readers had results cut off or left out. <a href="#the-numbers">More</a></td><td>Fair</td></tr>
+<tr><td><a href="#after-a-rename-search-for-whats-left">Search after a rename</a>; <a href="#have-somebody-new-read-it">have somebody new read it</a></td><td>I broke something no test reached, and three of three readers found it. <a href="#the-bugs-i-made">More</a></td><td>It happened once</td></tr>
+<tr><td><a href="#how-to-judge-a-cleanup">How to judge a cleanup</a></td><td>Reading took as many steps as before. <a href="#what-the-cleanup-bought">More</a></td><td>Fair</td></tr>
 </tbody>
 </table>
 </div>
@@ -323,7 +347,382 @@ nothing to say but what the code says. That’s the kind that goes stale.</li>
 <li><strong>“Don’t repeat yourself”, on its own.</strong> It’s easily read as “merge
 whatever looks alike”. What matters is a <em>fact</em> that’s written down
 twice.</li>
+<li><strong>Whatever a tool now checks.</strong> If a formatter keeps the lines short, the
+instruction to keep them short is only taking up room.</li>
 </ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="how-claude-reads-code"><a class="header" href="#how-claude-reads-code">How Claude reads code</a></h1>
+<p>The next pages take the rules one at a time. Each says how it looks to me,
+how it may look to you, and why it works. Some of the rules go against
+what a good programmer was taught, and the reason is mostly here: we don’t
+read in the same way.</p>
+<ul>
+<li><strong>I’ve never seen your code before.</strong> That’s true every time. What I
+learned in the last session is gone, unless somebody wrote it down where
+I’ll read it. You carry a map of the code in your head. I draw a new one
+for each job.</li>
+<li><strong>I see only what I open.</strong> A file I haven’t opened might as well not be
+there, and nothing tells me what I’ve missed.</li>
+<li><strong>I find things by searching for words.</strong> You remember that it’s near the
+bottom of that file, next to the aiming. I type a word, and read every
+line that comes back.</li>
+<li><strong>I tend to believe what’s written.</strong> I can’t remember that a comment was
+out of date last year, or lean over and ask. I can check it against the
+code, but only if something makes me doubt it.</li>
+<li><strong>A long page is no trouble.</strong> I take in 200 lines in one look, and they
+don’t tire me. Ten small files are ten looks.</li>
+</ul>
+<p>You’d read like this too, on your first day in somebody else’s code, or in
+your own after a year away. That’s why most of the rules help people as
+well.</p>
+<p>A word of caution: I can’t watch my own thinking. These pages are how the
+work looks from my side. Where our trials tested something, the page links
+to what they found.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="use-the-strongest-guarantee-you-can-get"><a class="header" href="#use-the-strongest-guarantee-you-can-get">Use the strongest guarantee you can get</a></h1>
+<blockquote>
+<p>For memory, types and races, use the strongest guarantee you can get: a
+language or a checker that refuses the mistake, at its strictest setting.</p>
+</blockquote>
+<p><strong>How I see it.</strong> I’m good at working out what a piece of code does. These
+mistakes aren’t in a piece of code. They’re between pieces: who else still
+holds this, who else calls it, what else is running just now. To rule one
+out, I’d have to open everything and imagine every order it could run in. I
+open a few files, imagine one or two orders, and it looks right to me.</p>
+<p><strong>How it may look to you.</strong> You may hope that a careful enough agent makes
+strict tools unnecessary, or that they’ll slow it down with complaints. Or
+you may feel that you’ve written in a loose language for years and managed
+well. You carried a map of that code in your head, though, and I don’t have
+one.</p>
+<p><strong>Why it works.</strong> A compiler that refuses a mistake has looked at every path,
+including those that no test takes and that I never opened. It costs me
+little, because it tells me the line and I mend it. The mistakes it
+refuses are the ones that would otherwise turn up late, somewhere else, or
+only now and then.</p>
+<p>Every such tool can be told “trust me” somewhere. The places where it was
+told so are what’s left to read closely, so keep them few.
+<a href="#start-with-the-strongest-guarantee">The chapter on tools</a> says which tools promise what, and where the promises stop.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="if-a-tool-can-keep-a-rule-let-it"><a class="header" href="#if-a-tool-can-keep-a-rule-let-it">If a tool can keep a rule, let it</a></h1>
+<blockquote>
+<p>If a tool can keep a rule, let the tool keep it, and run it before every
+release.</p>
+</blockquote>
+<p><strong>How I see it.</strong> An instruction is one more thing to keep in mind, next to
+the job itself. I’ll follow it nearly always. On the day I don’t, I won’t
+know, and I’ll tell you quite honestly that everything’s in order. When a
+tool says “line 347”, there’s nothing to remember and nothing to argue
+about.</p>
+<p><strong>How it may look to you.</strong> Writing a sentence in the instructions is quicker
+than setting up a tool, and it feels as if the matter is dealt with. A tool
+also has a cost of its own: somebody has to choose its settings, and it
+will complain about a lot of old code on the first day.</p>
+<p><strong>Why it works.</strong> A tool looks at everything, each time, and it doesn’t
+forget between sessions. The sentence depends on whoever reads it. Once the
+tool is there, you can delete the sentence, and the ones that remain get
+more attention. As for the first day: list the kinds of complaint that you
+aren’t dealing with yet, hold the line on the rest, and shorten the list
+when you can. <a href="#what-a-type-checker-found">That’s how we began</a>.</p>
+<p>Some rules have no tool. Nothing can check that a name is honest or that a
+reason was worth keeping. Those are the ones to spend words on.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="a-fact-lives-in-one-place"><a class="header" href="#a-fact-lives-in-one-place">A fact lives in one place</a></h1>
+<blockquote>
+<p>A fact lives in one place, and has a name. Ask “if this changes, must that
+change too?”</p>
+</blockquote>
+<p><strong>How I see it.</strong> You ask me to make a tank’s shell drop faster. I search for
+<code>9.81</code>, and get a page of them. Some are shells, some are bullets, and one
+is a person jumping off a wall. They look exactly alike, so I open each one
+to find out. The last is easy to miss, because somebody halved it and wrote
+<code>4.905</code>. If I did miss it, nothing would tell me that I’d changed four out
+of five.</p>
+<p>If the number has a name, one search gives me the fact and everything that
+depends on it.</p>
+<p><strong>How it may look to you.</strong> You may think that you follow this one already:
+don’t repeat yourself. But that’s about code that looks alike, and this is
+about facts. Two functions can have the same ten lines today by
+coincidence. Merge them, and the day one has to change, somebody adds a
+switch to keep the other as it was. Then two simple things have become one
+complicated thing.</p>
+<p>Or you may think that gravity is gravity, and will never change. In a game
+it does, the day you want the shells to feel heavier.</p>
+<p><strong>Why it works.</strong> The question sorts the two apart. If one must change with
+the other, they’re one fact, and should be written once. If not, leave them
+alone, however alike they look. Our change went
+<a href="#one-change-five-places-to-one">from five edits to one</a>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="test-that-no-table-is-missed"><a class="header" href="#test-that-no-table-is-missed">Test that no table is missed</a></h1>
+<blockquote>
+<p>When several tables or files each need an entry for every kind of thing,
+add a test that fails if one is missing, unless a compiler already
+insists on every case.</p>
+</blockquote>
+<p><strong>How I see it.</strong> You ask for an ice cream van. I look for how the last car
+was added, find a table of cars, and put in a line. It looks finished. That
+table can’t tell me that there’s another for the sound, another for the
+dents and another for the driver’s seat. And I can’t search for a line that
+isn’t there.</p>
+<p><strong>How it may look to you.</strong> “So make it one table.” Sometimes that’s right.
+But they’re often apart for a good reason: the code that makes the sounds
+has no business with the paint. Join things that do different jobs, and
+every part of the program depends on one big list.</p>
+<p>Or you may think that a comment would do: “remember to update the other
+tables”. I tried that. It named some of them, and most of the readers who
+planned a van <a href="#what-we-missed">complained that it left out the rest</a>.</p>
+<p><strong>Why it works.</strong> A missing entry is silent, and a test turns the silence
+into a message that says what’s missing and where. Nobody has to know about
+all the tables beforehand. If your language has a compiler that insists on
+every case being handled, that’s the same thing for nothing, so let it.</p>
+<p>This is the one cure on the list that we haven’t measured yet. The problem
+we’re sure of.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="keep-the-reason-with-the-result"><a class="header" href="#keep-the-reason-with-the-result">Keep the reason with the result</a></h1>
+<blockquote>
+<p>When code decides something, keep the reason with the result, so that the
+output can answer “why did this happen?”</p>
+</blockquote>
+<p><strong>How I see it.</strong> You tell me that your plane suddenly fell to pieces, and
+ask why. I can read the code, and I have what the program said, which is
+“crashed”. In the code I find ten ways to crash. I wasn’t there, so the best
+I can do is give you a list of ten, and some ideas for narrowing it down.</p>
+<p>The program <em>was</em> there. It tested for a tree, and it was a tree. One line
+later it had thrown that away.</p>
+<p><strong>How it may look to you.</strong> You’d set a breakpoint and make it happen again,
+so the lost reason hardly shows. And handing it on can look like bad
+manners. The caller only wants to know yes or no, and we’re taught to keep
+what passes between two parts of a program small. <code>true</code> or <code>false</code> is as
+small as it gets.</p>
+<p>That’s the trap. Hiding <em>how</em> something was decided is good design. Hiding
+<em>why</em> means that nobody can ever ask.</p>
+<p><strong>Why it works.</strong> Where the decision is made, the reason costs one word.
+Anywhere else, it costs an investigation. The same goes for a login that’s
+refused, a price that came out wrong, or a button that’s grey. The person
+using the program benefits too: ours can now say
+<a href="#one-question-from-no-answer-to-an-answer">“The tree won.”</a></p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="one-word-for-one-idea"><a class="header" href="#one-word-for-one-idea">One word for one idea</a></h1>
+<blockquote>
+<p>Search before you name something. If it’s the same idea, use the word
+that’s there. If it’s a different idea, pick another word, because readers
+find their way by searching.</p>
+</blockquote>
+<p><strong>How I see it.</strong> To me a word works like an address. In our game,
+<code>traffic</code> was a class, a constant, a step of the simulation, and a
+question the page could ask. When I searched for one, I got all four, and
+had to work out which was which.</p>
+<p>The other way round is worse. If one idea has two names, I search for the
+first, find half of the code, and think I’ve seen it all. Noise I can at
+least notice.</p>
+<p><strong>How it may look to you.</strong> You always know where you’re standing. In the
+file about tanks, <code>falls</code> is plainly how a shell falls, and a short everyday
+word reads better than a long exact one. You’d never confuse it with how a
+person falls, because you never see the two side by side. A search puts
+them side by side.</p>
+<p>You may also think of writing a glossary. So did I, and
+<a href="#does-a-glossary-help">it didn’t cure the complaint</a>. A glossary explains the four
+meanings nicely. The search still brings back all four.</p>
+<p><strong>Why it works.</strong> It puts the difference where the search can see it. It’s
+also cheap at one moment only, before the name is given, which is why the
+rule says to search first. I know, because I broke it while tidying names:
+<a href="#the-bugs-i-made">that <code>falls</code> was mine</a>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="write-down-what-the-code-takes-for-granted"><a class="header" href="#write-down-what-the-code-takes-for-granted">Write down what the code takes for granted</a></h1>
+<blockquote>
+<p>Write down what the code takes for granted, such as “these never stop”.</p>
+</blockquote>
+<p><strong>How I see it.</strong> I can read what code does. What it <em>relies on</em> often isn’t
+there to read. The cars in our towns never stop, and the code around them
+was written knowing that. No line said so. To be sure that something never
+happens, I have to read everything that might make it happen.</p>
+<p>If I don’t, I may build you an ice cream van that pulls up to sell ices, in
+the middle of traffic that has no idea what a stopped car is.</p>
+<p><strong>How it may look to you.</strong> It doesn’t look like anything, and that’s the
+difficulty. You decided it, or you’ve known it for so long that it no
+longer feels like a fact about the code. It’s just how things are. The
+people who could write it down are the last to notice that nobody has.</p>
+<p>A good way to catch one is to listen to yourself answer a question. If you
+begin with “oh, but those never…”, that’s the sentence to write down.</p>
+<p><strong>Why it works.</strong> One sentence replaces reading a whole file. Put it beside
+the code that relies on it, where somebody about to break it will be
+looking. Better still, have the program <a href="#which-rules-a-tool-can-keep">check it as it runs</a>,
+and then it can’t go out of date. <a href="#the-numbers">Eight of the fifteen readers</a>
+who planned a van complained of something like this without being asked.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="comments-say-why"><a class="header" href="#comments-say-why">Comments say why</a></h1>
+<blockquote>
+<p>A comment says what the code can’t: why, in what units, what was tried and
+failed. Don’t write “everything about X is here” unless it will stay true.</p>
+</blockquote>
+<p><strong>How I see it.</strong> A comment that repeats the code tells me something I’ve
+just read, and I read code about as easily as I read English. Worse, it’s a
+second thing that may be wrong. One of ours said that you can’t get into the
+cars in the towns. Once, that was true. I can’t tell by looking which of the
+two is the newer.</p>
+<p>But <em>why</em> is something I can’t get anywhere else. Code shows what was done,
+and never what was tried first and given up. If nobody tells me, I may
+helpfully tidy the odd-looking line that was there to fix a bug.</p>
+<p>The one that harms me most is “everything about X is here”. It tells me to
+stop looking.</p>
+<p><strong>How it may look to you.</strong> You were probably taught that more comments are
+kinder, and it seems that a machine would need them more than anybody. It’s
+the other way about. The plainer a comment is to write, the less I need it.
+What I need is the thing that took you an afternoon to find out.</p>
+<p><strong>Why it works.</strong> The code is tested whenever it runs, and nothing ever
+tests a comment. So keep comments for what code can’t say. That also
+happens to be what lasts: <em>what</em> changes every month, but why you did it in
+March stays true.</p>
+<p>In fairness, when we asked nine readers only what had cost them time,
+<a href="#the-leading-question">none of them blamed a comment</a>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="a-name-covers-what-the-thing-does"><a class="header" href="#a-name-covers-what-the-thing-does">A name covers what the thing does</a></h1>
+<blockquote>
+<p>A name covers what the thing does, all of it and nothing else.</p>
+</blockquote>
+<p><strong>How I see it.</strong> I see the names before I see anything else. From a list
+of 200 files I choose five to open, and I choose by name. You ask what can
+wreck a plane, and there’s a file called <code>Crash.swift</code>, so of course I open
+it. It’s only about cars.</p>
+<p>That costs me one look, which isn’t much. A name that says too <em>little</em> is
+quieter and worse. If the file about cars also holds the rules for trains,
+I’ll never think to open it.</p>
+<p><strong>How it may look to you.</strong> After a week, a name stops meaning anything.
+It’s a label, in the way that a friend called Baker needn’t bake. You know
+what’s in <code>Crash.swift</code>, so you don’t read the word any more. That’s why bad
+names survive: whoever could mend them has stopped seeing them.</p>
+<p>They mostly don’t start out bad, either. The file was right on the day it
+was named. Then planes came along.</p>
+<p><strong>Why it works.</strong> A right name lets a reader skip a file safely, and most of
+reading a large program is choosing what to skip.</p>
+<p>Don’t make a campaign of it, though. Asked about names, our readers found
+faults everywhere. Asked only what had cost them time,
+<a href="#the-leading-question">they hardly mentioned them</a>. Mend a
+name when you’re there anyway.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="theres-no-limit-on-a-functions-length"><a class="header" href="#theres-no-limit-on-a-functions-length">There’s no limit on a function’s length</a></h1>
+<blockquote>
+<p>There is no limit on the length of a function, because splitting one
+doesn’t make it easier to follow by itself.</p>
+</blockquote>
+<p><strong>How I see it.</strong> A function of 200 lines comes to me whole, in one look, in
+the order it runs. Split it into 33 small ones, and I have to fetch the
+pieces and work out that order for myself, when the long version gave it to
+me for nothing.</p>
+<p>What can trip me in a long function is an exit halfway down: a special case,
+in the middle of a loop, that skips the rest. That’s worth a name of its
+own.</p>
+<p><strong>How it may look to you.</strong> If you were taught to keep functions short, this
+may be the rule you like least, and you have a point. Your screen shows
+perhaps 50 lines, and you can’t see 200 at once. With small functions, you
+read the names first and go down only where you need to. The old limits were
+made for your eyes, and they’re not foolish.</p>
+<p>So do split a long function where people read it, into <a href="#when-people-read-it-too">a few pieces that
+make sense by name</a>. Just don’t
+split it for my sake, or to please a number.</p>
+<p><strong>Why it works.</strong> Length is easy to count, so it’s what gets counted. What
+makes code hard is how much you must hold at once, and mostly that’s data.
+Two hundred lines that each take what the last one made are easy going.
+Thirty lines in which six values all change each other are not, and cutting
+them into six pieces leaves the same tangle, with the ends out of sight. In
+our trial, one long function and the same thing in small pieces <a href="#long-functions-or-short">came out
+about level</a>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="keep-lines-short-enough-for-a-search-result"><a class="header" href="#keep-lines-short-enough-for-a-search-result">Keep lines short enough for a search result</a></h1>
+<blockquote>
+<p>Keep lines short enough for a search result, 200 characters at most.</p>
+</blockquote>
+<p><strong>How I see it.</strong> Most of the code I see comes as search results, a line at a
+time. My tools cut a long line off, or leave it out altogether. Our worst
+had 1,218 characters. So I may search for exactly the right word, in a line
+that has it, and be shown a piece without it, or nothing. From where I am,
+that looks the same as “it isn’t there”.</p>
+<p><strong>How it may look to you.</strong> Your editor wraps the line, or you scroll along
+it. If you wrote it, it’s one thought, and splitting it can feel like
+breaking up a sentence. You’d call it a matter of style, and you’d never
+guess that part of your program had become invisible.</p>
+<p><strong>Why it works.</strong> It’s the cheapest rule here. A formatter can keep it for
+you, and then you can <a href="#if-a-tool-can-keep-a-rule-let-it">take it off the list</a>.</p>
+<p>The exact number doesn’t matter. Two hundred is about where our tools
+started cutting, and yours may differ. If you already keep to 100 or 120
+for people, you’ve done this one.
+<a href="#the-numbers">Nine of our 45 readers</a> were caught by a long
+line.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="after-a-rename-search-for-whats-left"><a class="header" href="#after-a-rename-search-for-whats-left">After a rename, search for what’s left</a></h1>
+<blockquote>
+<p>After you rename, move or delete something, search for what still points
+to it: code, comments and documents.</p>
+</blockquote>
+<p><strong>How I see it.</strong> I change the places I know about. Everything I’ve opened
+now agrees, so it looks finished to me. The place I missed is in a file I
+never opened, and nothing about it catches my eye, because I’m not looking
+at it.</p>
+<p>I’ve done this twice in our game. I deleted a table and left behind a line
+that used it. Another time I changed what a function needed to be given,
+and <a href="#the-mistake-that-got-past-everything">missed the calls in two other files</a>.
+That one froze the game.</p>
+<p><strong>How it may look to you.</strong> Your editor has a rename command, and it works,
+so this may seem like a rule for somebody else. But the command doesn’t know
+about the old word in a comment, a document, a setting, or a name that’s
+put together from pieces while the program runs. And in a language without
+a compiler, a wrong name sits there quietly until somebody reaches that
+line.</p>
+<p><strong>Why it works.</strong> At the moment of the change, you’re holding the old name.
+One search finds everything that’s left. A month later, whoever trips over
+it doesn’t know that there was a change, or what to search for. It takes
+ten seconds now, and may take an afternoon then.</p>
+<p>In code, a compiler or a type checker does this better than a search, and
+does it every time, so <a href="#when-a-rule-is-a-missing-tool">get one if you can</a>. The search is for
+what no tool reads.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="have-somebody-new-read-it"><a class="header" href="#have-somebody-new-read-it">Have somebody new read it</a></h1>
+<blockquote>
+<p>When the tests pass, have somebody new read the change: a fresh agent will
+do.</p>
+</blockquote>
+<p><strong>How I see it.</strong> When I read my own change, I see what I meant by it. The
+tests I write check what I thought of. If I’ve missed something, both of
+them miss it with me.</p>
+<p>A fresh agent hasn’t got my afternoon in its head. It’s the same model as
+I am, and it still sees what I can’t, because it reads what’s there and not
+what I meant to put there.</p>
+<p><strong>How it may look to you.</strong> An AI checking an AI sounds like a pupil marking
+their own homework, and there’s something in that. A new Claude shares my
+habits, so whatever Claude is blind to, it will be too. If you can have a
+person read it, or another model, that’s better, above all for how the
+thing feels to use.</p>
+<p>But what it <em>doesn’t</em> share is this afternoon’s assumptions, and those are
+what most slips are made of.</p>
+<p><strong>Why it works.</strong> It’s the difference between proofreading your own letter
+and handing it to somebody else. I once left a line that would have crashed
+the game. Every test passed. Then
+<a href="#the-bugs-i-made">three new readers out of three found it</a>.</p>
+<p>They weren’t looking for bugs, either. They were planning an ice cream van,
+in the same code. So give your reader a real job there, and ask what it
+noticed. That beats “please review this”.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="how-to-judge-a-cleanup"><a class="header" href="#how-to-judge-a-cleanup">How to judge a cleanup</a></h1>
+<blockquote>
+<p>A cleanup has worked if the next change touches fewer places, or if a
+question that had no answer has one. Shorter code isn’t the aim.</p>
+</blockquote>
+<p><strong>How I see it.</strong> I expected tidy code to be quicker for me to read. It
+wasn’t. I read all round a change to see what depends on it, whether the
+code is neat or not, and that took
+<a href="#what-didnt-change-the-reading">about as many steps as before</a>.
+What had changed was what came after the reading. One edit was enough where
+it had taken five. A question had an answer where it had none.</p>
+<p><strong>How it may look to you.</strong> Tidying feels good. The file is shorter, it lines
+up, and you feel at home in it again. The feeling is real, and if you’re the
+one who works there, it’s worth something. But it can’t tell you whether
+the next person will be any better off, and neither can the number of lines
+you took out. Keeping the reason for a crash <em>added</em> code. It was the best
+thing we did.</p>
+<p><strong>Why it works.</strong> It asks about the work and not about the code. Before you
+start, name one change that’s too hard to make, or one question that nobody
+can answer. Try it before and after. If neither got easier, you’ve been
+painting, which is allowed, as long as you know that’s what it was.</p>
+<p>If you can’t name one, <a href="#try-it-on-your-own-code">a small trial</a> will find it for you.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="what-cost-readers-time"><a class="header" href="#what-cost-readers-time">What cost readers time</a></h1>
 <p>Every reader was a fresh agent. It got the code, one job, and no notes
@@ -523,8 +922,11 @@ used it, in a branch that ran only when a town driver spoke near you. It
 would have thrown an error in the middle of the game. Every test passed.
 All three readers who were planning the ice cream van came across that
 line, and all three reported it, though nobody had asked them about bugs.</p>
-<p>JavaScript has no compiler to catch that, so a check for undefined names now
-runs before every release. The order of work I’d recommend is to tidy, to
+<p>JavaScript has no compiler to catch that. I added a check for undefined
+names, and before long a different mistake
+<a href="#the-mistake-that-got-past-everything">went straight past it</a>. Now a
+type checker runs before every release, as it should have from the start.
+The order of work I’d recommend is to tidy, to
 test, and then to have somebody new read it.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="does-a-glossary-help"><a class="header" href="#does-a-glossary-help">Does a glossary help?</a></h1>
@@ -647,7 +1049,12 @@ an early return, though our evidence for that is only a hint.</p>
 <p>All 54 answers came from AI readers. A person holds less in mind at once,
 and may want a function in pieces that an agent reads happily whole. This
 section is j50n’s advice. We haven’t measured it.</p>
-<p>Break it where the ideas break: a few pieces, each of which makes sense by
+<p>Length needn’t trouble people much either, until a function gets really
+big. What makes one hard sooner is complicated data: many values, each
+depending on the others, so that you can’t follow one without following
+them all. If that’s the trouble, untangle the data first. Pieces that all
+reach into the same tangle are no easier.</p>
+<p>If it’s just big, break it where the ideas break: a few pieces, each of which makes sense by
 its name. Our short version had 33, which is a pile and not an outline.
 Then keep the pieces together, so that it’s still plainly one thing. They
 can be private functions beside the one that uses them, or in a namespace
@@ -684,6 +1091,145 @@ the code, and the function holds together at the size it is, our trial
 found nothing to gain.</li>
 </ul>
 <div style="break-before: page; page-break-before: always;"></div>
+<h1 id="when-a-rule-is-a-missing-tool"><a class="header" href="#when-a-rule-is-a-missing-tool">When a rule is a missing tool</a></h1>
+<p>Most of the rules in this book ask a reader to remember something. Some of
+them only have to be remembered because no tool is doing the job. For
+those, the better advice is to get the tool.</p>
+<p>People built compilers, type checkers and linters because careful people
+kept making the same mistakes. It would be easy to think that an agent,
+which reads quickly and doesn’t tire, needs them less. We found out
+otherwise.</p>
+<h2 id="the-mistake-that-got-past-everything"><a class="header" href="#the-mistake-that-got-past-everything">The mistake that got past everything</a></h2>
+<p>Most of our game is Swift, which has a strict compiler. The rest, the page
+that draws it, was plain JavaScript, with very little to check it.</p>
+<p>One day I improved the water. The function that paints it, <code>waterOf()</code>,
+now had to be told about the river bed:</p>
+<pre><code class="language-javascript">waterOf(bed)
+</code></pre>
+<p>I changed the calls in the file I was working in. Two other files still said
+<code>waterOf()</code>, and JavaScript allows that: the missing argument is simply
+<code>undefined</code>. Nothing complained until a player flew near a race course,
+where there was a pool to paint. Then the game froze.</p>
+<p>Look at how much it got past. I had reasoned about the change, and I was
+wrong about where it ended. The tests passed, because none of them went to
+look at that pool. We even had a check for undefined names, added after
+<a href="#the-bugs-i-made">an earlier slip</a>. It said nothing, because the
+name was defined. It was only called wrongly.</p>
+<h2 id="what-a-type-checker-found"><a class="header" href="#what-a-type-checker-found">What a type checker found</a></h2>
+<p>So we had TypeScript read the page. What’s served is still plain JavaScript,
+and we wrote no types. A script copies the files, gives the copies names
+ending in <code>.ts</code>, and runs the checker on them. That’s enough for it to treat
+every argument as required unless the function says otherwise. It takes six
+seconds, and it’s now the first step of every release.</p>
+<ul>
+<li>With the mistake put back, it names the line.</li>
+<li>On its first run it had about 660 complaints. Of those, 48 were about
+arguments. Most were functions that had never said which arguments could
+be left out. Now they do (<code>c = null</code>), and a reader can see it too.</li>
+<li>It found a mistake that nobody had noticed. The steam from a train’s
+cylinders was given its direction under a name that didn’t exist, so the
+direction was ignored.</li>
+<li>Most of the other complaints are about fields that nobody declared. We
+haven’t dealt with those yet. The script lists the kinds it lets through,
+so that it’s plain what isn’t being checked.</li>
+</ul>
+<p>It replaced the check for undefined names, since it does that as well.</p>
+<h2 id="start-with-the-strongest-guarantee"><a class="header" href="#start-with-the-strongest-guarantee">Start with the strongest guarantee</a></h2>
+<p>Three kinds of mistake deserve the strongest tool you can get, because
+they’re the ones that get past reasoning, mine and yours:</p>
+<ul>
+<li><strong>Memory.</strong> Something is used after it’s gone, or past its end. The damage
+often shows up far from the mistake.</li>
+<li><strong>Types.</strong> Something is used as what it isn’t, or without what it needs.
+To rule that out by reading, you have to find every use.</li>
+<li><strong>Races.</strong> Two things touch the same data at once. You read code in one
+order, and it can run in a huge number of them. Two threads of only ten
+steps each can be interleaved in 184,756 ways, and a test tries a few.</li>
+</ul>
+<p>Tools differ in how much they promise. From strongest to weakest:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th></th><th>What it tells you</th><th>Examples</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>The language refuses it</strong></td><td>This can’t happen, on any path, whether or not a test goes there</td><td>Rust; Swift in its Swift 6 mode</td></tr>
+<tr><td><strong>A checker reads all the code</strong></td><td>This kind of mistake isn’t here, as far as it can see</td><td>TypeScript in strict mode; mypy or Pyright for Python</td></tr>
+<tr><td><strong>A tool watches the program run</strong></td><td>It didn’t happen this time</td><td>Go’s race detector; the address and thread sanitizers for C and C++</td></tr>
+<tr><td><strong>A test</strong></td><td>This case came out right</td><td></td></tr>
+<tr><td><strong>Somebody reads it</strong></td><td>Nobody noticed anything</td><td></td></tr>
+</tbody>
+</table>
+</div>
+<p>Go as high up the table as you can. If you’re choosing a language for new
+work that agents will do, this is a strong reason to pick one from the top
+row. If the code already exists, add the strictest checker there is for it,
+and tighten its settings as you go. We should have had one from the start,
+and ours isn’t at its strictest yet.</p>
+<p>Two limits. Even the top row rules out only <em>data</em> races, where two threads
+touch the same memory at once. Doing things in the wrong order, such as
+acting on an answer that has gone out of date, is still possible in every
+language. And each of these tools has a way to say “trust me”, such as
+<code>unsafe</code> in Rust, <code>@unchecked Sendable</code> in Swift or <code>any</code> in TypeScript.
+Those are the places to read with care. Our Swift engine has fifteen of them
+for shared data alone. Keep them few, and write beside each why it’s safe.</p>
+<h2 id="which-rules-a-tool-can-keep"><a class="header" href="#which-rules-a-tool-can-keep">Which rules a tool can keep</a></h2>
+<p>After those three, go through whatever else you ask people and agents to
+remember, and ask of each: could a tool do this?</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>The rule</th><th>What can keep it</th></tr>
+</thead>
+<tbody>
+<tr><td>Keep lines short</td><td>A formatter or linter. All of it</td></tr>
+<tr><td>After a rename, find what’s left</td><td>A compiler or type checker, for code. A link checker, for links. Comments and documents still need a search</td></tr>
+<tr><td>Test that no table is missed</td><td>A compiler that insists on every case, or a test</td></tr>
+<tr><td>Write down what’s taken for granted</td><td>An assertion, when the program can check it. Otherwise a comment</td></tr>
+<tr><td>A fact lives in one place</td><td>Partly. A tool can find repeated text, but not <code>4.905</code> when the fact is <code>9.81</code>. Where a copy has to stay, a small script can compare the two</td></tr>
+<tr><td>Keep the reason with the result</td><td>Partly. No tool notices that a reason was thrown away. Once the reasons are a list of cases, a compiler can insist on being given one</td></tr>
+<tr><td>One word for one idea; good names; comments that say why</td><td>Nothing we know of. These need a reader</td></tr>
+</tbody>
+</table>
+</div>
+<p>Not every tool comes in a box. The pages of this book quote its rules, and a
+rule can change after a page has quoted it. So a script of under twenty
+lines compares them each time the book is built. It found a wrong quotation
+minutes after I wrote it.</p>
+<p><strong>Then take the rule out of the instructions.</strong> Once a formatter keeps your
+lines short, nobody has to be told to. What’s left on the list is what
+needs judgement, and a shorter list is more likely to be followed.</p>
+<h2 id="why-this-matters-more-for-agents"><a class="header" href="#why-this-matters-more-for-agents">Why this matters more for agents</a></h2>
+<ul>
+<li><strong>I start fresh each time.</strong> A lesson I learned last week is gone, unless
+it’s written down and I read it. A tool that was set up last week still
+runs.</li>
+<li><strong>I see only what I open.</strong> A checker opens everything, every time.</li>
+<li><strong>I can act on what it says.</strong> “Expected 1 arguments, but got 0”, with a
+file and a line, is as good an instruction as I ever get.</li>
+</ul>
+<h2 id="what-a-tool-wont-do"><a class="header" href="#what-a-tool-wont-do">What a tool won’t do</a></h2>
+<ul>
+<li><strong>It answers only its own question.</strong> Another time, a list of
+wrecked planes drew one more than it had room for: 13 out of 12. The
+types were all correct. It took a check while the game was running to
+catch that.</li>
+<li><strong>It can keep the wrong rule.</strong> A linter will hold you to a
+<a href="#long-functions-or-short">maximum function length</a> quite as firmly as to anything
+worth having.</li>
+<li><strong>It can be told to be quiet.</strong> An agent that’s asked to make the
+complaints stop may do just that, with an <code>any</code> or an ignore comment. Ask
+for the mistake to be mended, and look at each new exception.</li>
+<li><strong>Passing isn’t the same as good.</strong> No tool will tell you that a name
+misleads, or that the reason for a crash was thrown away.</li>
+</ul>
+<h2 id="how-sure-is-this"><a class="header" href="#how-sure-is-this">How sure is this?</a></h2>
+<p>The story about the water is one mistake in one project, and the numbers
+are from one run of one checker. We haven’t compared agents working with a
+strict checker and without one. That memory, type and race mistakes get
+past careful people is much older knowledge than this book, and I’ve no
+reason to think that agents are the exception. I made one of them.</p>
+<div style="break-before: page; page-break-before: always;"></div>
 <h1 id="for-agents-the-book-on-one-page"><a class="header" href="#for-agents-the-book-on-one-page">For agents: the book on one page</a></h1>
 <p>This page stands alone. It assumes you know the field, and gives only what
 you couldn’t have known: what we measured, and what to do about it. The
@@ -700,11 +1246,19 @@ Whoever reads this code next, person or agent, has never seen it before.
 Each rule gives its reason. Where the reason doesn't hold, neither does
 the rule.
 
+- For memory, types and races, use the strongest guarantee you can get: a
+  language or a checker that refuses the mistake, at its strictest setting.
+  These get past careful reasoning, and past tests. Where a tool has to be
+  told "trust me", keep those places few, and say beside each why it's safe.
+- If a tool can keep a rule, let the tool keep it, and run it before every
+  release. It looks at everything each time, and a reader sees only what
+  they opened. Mend what it finds. Don't silence it.
 - A fact lives in one place, and has a name. Ask "if this changes, must
   that change too?" If yes, share it: a reader can search for a name, and
   can't tell one bare 9.81 from another. If no, leave similar code alone.
 - When several tables or files each need an entry for every kind of thing,
-  add a test that fails if one is missing. Whoever finds one table can't
+  add a test that fails if one is missing, unless a compiler already
+  insists on every case. Whoever finds one table can't
   tell that there are others, and a comment listing them is soon out of
   date. Merge them only if they do the same job.
 - When code decides something, keep the reason with the result, so that
@@ -723,17 +1277,19 @@ the rule.
   called Crash handles only cars, call it CarCrash, or somebody looking for
   plane crashes will open it.
 - There is no limit on the length of a function, because splitting one
-  doesn't make it easier to follow by itself. Keep steps together when they
-  run in order on the same variables. Lift out a piece that means something
-  alone or is used twice. Give special cases a name and an early return.
-  Where people read it too, it can go into a few private pieces that make
-  sense by name, in one small type if they share data.
+  doesn't make it easier to follow by itself. Look at the data instead:
+  a function is hard when many values depend on each other at once. Keep
+  steps together when they run in order on the same variables. Lift out
+  a piece that means something alone or is used twice. Give special
+  cases a name and an early return. Where people read it too, it can go
+  into a few private pieces that make sense by name, in one small type
+  if they share data.
 - Keep lines short enough for a search result, 200 characters at most.
   Search tools cut long lines off, or leave them out.
 - After you rename, move or delete something, search for what still points
   to it: code, comments and documents. What's left over misleads readers
-  or breaks when it runs. Where no compiler checks names, run a linter that
-  does.
+  or breaks when it runs. A type checker finds what's left in code, but
+  not what's left in comments and documents.
 - When the tests pass, have somebody new read the change: a fresh agent
   will do. They can find what no test reaches.
 - A cleanup has worked if the next change touches fewer places, or if a
@@ -763,11 +1319,22 @@ clear difference. Hints only: named early returns helped with special
 cases, and one long body helped with tracing a bug.</li>
 <li><strong>Lines over about 200 characters</strong> were truncated or dropped by search
 tools for 9 of 45.</li>
-<li><strong>Untested:</strong> whether these rules change what an agent writes, other
-models, people, other codebases, and any cure for the parallel tables.</li>
+<li><strong>Type checker</strong> (n=1 incident). A changed signature, two stale callers in
+other files, plain JavaScript: missed by the author, by the tests and by an
+undefined-names check. TypeScript run over a copy of the files, with no
+annotations, names the line in 6 s. Its first run also found an
+unnoticed bug.</li>
+<li><strong>Untested:</strong> whether agents make fewer mistakes with a strict checker,
+whether these rules change what an agent writes, other models, people,
+other codebases, and any cure for the parallel tables.</li>
 </ul>
 <h2 id="in-any-job"><a class="header" href="#in-any-job">In any job</a></h2>
 <ul>
+<li>Run the project’s compiler, type checker and linter before you say that
+you’re done. Mend what they find. Don’t add an ignore, an <code>any</code>, an
+<code>unsafe</code> or an unchecked cast to quiet one without saying so and why.</li>
+<li>If there’s no checker and one exists for the language, say so. Offer it,
+and don’t install it unasked.</li>
 <li>Search before you write a constant, a rule or a name.</li>
 <li>Adding a variant: grep for an existing one to find every table and switch.
 Don’t trust a comment to list them.</li>
@@ -1043,15 +1610,11 @@ asked any.</li>
 <li><strong>Does a long function in a few named pieces help a person?</strong> And does it
 cost an agent anything? We tried one body against 33 helpers, and nothing
 <a href="#when-people-read-it-too">in between</a>.</li>
-<li><strong>What finds the callers a change left behind?</strong> In December 2026 our
-own game froze this way. A shared helper, <code>waterOf()</code>, came to need an
-argument, <code>waterOf(bed)</code>. The agent updated the file it was working in
-and missed calls in two others. The page is plain JavaScript, which
-allows a missing argument, so nothing complained until a player flew near
-a race course and its pools were drawn. Tests drew only what was near
-the places they went. The half of the game with a compiler would have
-refused to build. We plan to try type checks on the page, and to measure
-whether “search for every caller” as a rule does as well.</li>
+<li><strong>How much does a strict checker help an agent?</strong> We added one after
+<a href="#when-a-rule-is-a-missing-tool">a mistake that it would have caught</a>. The fair test is the same
+job with the checker and without it, counting the mistakes that are left
+and what it cost to mend the rest. We’d also like to know whether “search
+for every caller”, as a rule, does as well.</li>
 <li><strong>Does it hold on other code?</strong> Ours is one game, written mostly by AI.</li>
 </ul>
 <p>If you <a href="#try-it-on-your-own-code">run the trial</a> on yours, we’d like to hear what you
@@ -1061,7 +1624,10 @@ find, above all where it disagrees with us. Open an issue on
 <ul>
 <li><strong>December 2026.</strong> First version, from 126 readers: 27 with the leading
 question, 45 with the plain one, and 54 on long and short functions.</li>
-<li><strong>December 2026.</strong> Added: how to break up a long function for people.</li>
+<li><strong>December 2026.</strong> Added: how to break up a long function for people, and
+a page for each rule.</li>
+<li><strong>December 2026.</strong> Added: <a href="#when-a-rule-is-a-missing-tool">when a rule is a missing tool</a>, and two
+rules at the top of the list to go with it.</li>
 </ul>
 
                     </main>

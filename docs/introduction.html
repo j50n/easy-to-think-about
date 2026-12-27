@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-834af035.js";
+            window.path_to_searchindex_js = "searchindex-26744bec.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-94a39f02.js"></script>
+        <script src="toc-614df40b.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -210,6 +210,11 @@ same function split into 33 helpers, came out about level.</li>
 <li><strong>Tidying didn’t make reading quicker.</strong> Readers took about as many steps
 after the cleanup as before it.</li>
 </ul>
+<p>And one thing we learned the hard way: some rules are really
+<a href="tools.html">a missing tool</a>. A mistake with a function’s arguments got past
+me, past the tests, and froze the game. A type checker names the line. For
+memory, types and races, get the strongest guarantee you can, and don’t
+rely on anybody’s care, mine included.</p>
 <p>These were small trials on one codebase. Each chapter says how far its
 result goes, and <a href="method.html">one page</a> has the method, the limits and the
 numbers together.</p>
@@ -217,6 +222,8 @@ numbers together.</p>
 <ul>
 <li>To use it today, copy <a href="rules.html">the rules</a> into your agents’
 instructions.</li>
+<li>To see why each rule works, and where people and Claude see it
+differently, go <a href="why/how-claude-reads.html">rule by rule</a>.</li>
 <li>To see why you should believe them, read
 <a href="lost-time.html">the evidence</a>. It takes about ten minutes.</li>
 <li>To find out what’s true of <em>your</em> code,

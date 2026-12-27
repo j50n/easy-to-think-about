@@ -4,11 +4,19 @@ Whoever reads this code next, person or agent, has never seen it before.
 Each rule gives its reason. Where the reason doesn't hold, neither does
 the rule.
 
+- For memory, types and races, use the strongest guarantee you can get: a
+  language or a checker that refuses the mistake, at its strictest setting.
+  These get past careful reasoning, and past tests. Where a tool has to be
+  told "trust me", keep those places few, and say beside each why it's safe.
+- If a tool can keep a rule, let the tool keep it, and run it before every
+  release. It looks at everything each time, and a reader sees only what
+  they opened. Mend what it finds. Don't silence it.
 - A fact lives in one place, and has a name. Ask "if this changes, must
   that change too?" If yes, share it: a reader can search for a name, and
   can't tell one bare 9.81 from another. If no, leave similar code alone.
 - When several tables or files each need an entry for every kind of thing,
-  add a test that fails if one is missing. Whoever finds one table can't
+  add a test that fails if one is missing, unless a compiler already
+  insists on every case. Whoever finds one table can't
   tell that there are others, and a comment listing them is soon out of
   date. Merge them only if they do the same job.
 - When code decides something, keep the reason with the result, so that
@@ -27,17 +35,19 @@ the rule.
   called Crash handles only cars, call it CarCrash, or somebody looking for
   plane crashes will open it.
 - There is no limit on the length of a function, because splitting one
-  doesn't make it easier to follow by itself. Keep steps together when they
-  run in order on the same variables. Lift out a piece that means something
-  alone or is used twice. Give special cases a name and an early return.
-  Where people read it too, it can go into a few private pieces that make
-  sense by name, in one small type if they share data.
+  doesn't make it easier to follow by itself. Look at the data instead:
+  a function is hard when many values depend on each other at once. Keep
+  steps together when they run in order on the same variables. Lift out
+  a piece that means something alone or is used twice. Give special
+  cases a name and an early return. Where people read it too, it can go
+  into a few private pieces that make sense by name, in one small type
+  if they share data.
 - Keep lines short enough for a search result, 200 characters at most.
   Search tools cut long lines off, or leave them out.
 - After you rename, move or delete something, search for what still points
   to it: code, comments and documents. What's left over misleads readers
-  or breaks when it runs. Where no compiler checks names, run a linter that
-  does.
+  or breaks when it runs. A type checker finds what's left in code, but
+  not what's left in comments and documents.
 - When the tests pass, have somebody new read the change: a fresh agent
   will do. They can find what no test reaches.
 - A cleanup has worked if the next change touches fewer places, or if a

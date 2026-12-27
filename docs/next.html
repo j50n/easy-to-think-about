@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-834af035.js";
+            window.path_to_searchindex_js = "searchindex-26744bec.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-94a39f02.js"></script>
+        <script src="toc-614df40b.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -202,15 +202,11 @@ asked any.</li>
 <li><strong>Does a long function in a few named pieces help a person?</strong> And does it
 cost an agent anything? We tried one body against 33 helpers, and nothing
 <a href="functions.html#when-people-read-it-too">in between</a>.</li>
-<li><strong>What finds the callers a change left behind?</strong> In December 2026 our
-own game froze this way. A shared helper, <code>waterOf()</code>, came to need an
-argument, <code>waterOf(bed)</code>. The agent updated the file it was working in
-and missed calls in two others. The page is plain JavaScript, which
-allows a missing argument, so nothing complained until a player flew near
-a race course and its pools were drawn. Tests drew only what was near
-the places they went. The half of the game with a compiler would have
-refused to build. We plan to try type checks on the page, and to measure
-whether “search for every caller” as a rule does as well.</li>
+<li><strong>How much does a strict checker help an agent?</strong> We added one after
+<a href="tools.html">a mistake that it would have caught</a>. The fair test is the same
+job with the checker and without it, counting the mistakes that are left
+and what it cost to mend the rest. We’d also like to know whether “search
+for every caller”, as a rule, does as well.</li>
 <li><strong>Does it hold on other code?</strong> Ours is one game, written mostly by AI.</li>
 </ul>
 <p>If you <a href="try-it.html">run the trial</a> on yours, we’d like to hear what you
@@ -220,7 +216,10 @@ find, above all where it disagrees with us. Open an issue on
 <ul>
 <li><strong>December 2026.</strong> First version, from 126 readers: 27 with the leading
 question, 45 with the plain one, and 54 on long and short functions.</li>
-<li><strong>December 2026.</strong> Added: how to break up a long function for people.</li>
+<li><strong>December 2026.</strong> Added: how to break up a long function for people, and
+a page for each rule.</li>
+<li><strong>December 2026.</strong> Added: <a href="tools.html">when a rule is a missing tool</a>, and two
+rules at the top of the list to go with it.</li>
 </ul>
 
                     </main>

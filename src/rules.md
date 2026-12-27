@@ -13,23 +13,31 @@ Every rule carries its reason on purpose. An agent can follow an
 instruction literally, past the point where a person would shrug and use
 judgement. A reason should help it to see where to stop.
 
-The first three are what our readers put at the top of their lists.
+The first two are about tools, because a rule that a tool can keep
+[doesn't need a reader to remember it](tools.md). The three after that are
+what our readers put at the top of their lists.
+
+Some of them may look wrong to you. [Rule by rule](why/how-claude-reads.md)
+gives each one a short page: how it looks to Claude, how it may look to a
+person, and why it works.
 
 ## How far to trust each one
 
 | The rule | What's behind it | How sure |
 |---|---|---|
-| A fact lives in one place | All three readers who changed a number put this first. It takes one edit now, where it took five. [More](cleanup.md) | Strong |
-| Test that no table is missed | All fifteen readers who added a thing complained of this. A comment that named some of the tables didn't help. [More](cleanup.md#what-we-missed) | Strong on the problem. We haven't tried the cure yet |
-| Keep the reason with the result | All three who asked "why?" put this first. All nine since can find the answer, where none could. [More](cleanup.md) | Strong |
-| One word for one idea | Once the bare number was gone, all twelve readers who changed it complained of this. [More](lost-time.md#where-names-and-comments-do-matter) | Good |
-| Write down what's taken for granted | Eight of the fifteen who added a thing complained of this. [More](method.md#the-numbers) | Fair |
-| Comments say why, and don't claim to be complete | Readers named many bad comments when asked about comments, and hardly any when asked what cost them time. [More](lost-time.md) | Fair |
-| A name covers what the thing does | Readers named many when asked. Of three who weren't asked, one opened a file it didn't need. [More](lost-time.md#the-leading-question) | Fair |
-| No limit on function length | About level over 54 answers. [More](functions.md) | Fair. The advice on special cases is only a hint, and the advice on people isn't measured |
-| Short lines | Nine of 45 readers had results cut off or left out. [More](method.md#the-numbers) | Fair |
-| Search after a rename; have somebody new read it | I broke something no test reached, and three of three readers found it. [More](cleanup.md#the-bugs-i-made) | It happened once |
-| How to judge a cleanup | Reading took as many steps as before. [More](cleanup.md) | Fair |
+| [Use the strongest guarantee you can get](why/guarantees.md) | A mistake that a type checker would have refused got past me, the tests and a weaker check, and froze the game. [More](tools.md) | It happened once here. The case for it is much older than this book |
+| [If a tool can keep a rule, let it](why/tools.md) | The type checker's first run also found a mistake that nobody had noticed. [More](tools.md#what-a-type-checker-found) | It happened once |
+| [A fact lives in one place](why/one-place.md) | All three readers who changed a number put this first. It takes one edit now, where it took five. [More](cleanup.md) | Strong |
+| [Test that no table is missed](why/every-table.md) | All fifteen readers who added a thing complained of this. A comment that named some of the tables didn't help. [More](cleanup.md#what-we-missed) | Strong on the problem. We haven't tried the cure yet |
+| [Keep the reason with the result](why/reasons.md) | All three who asked "why?" put this first. All nine since can find the answer, where none could. [More](cleanup.md) | Strong |
+| [One word for one idea](why/one-word.md) | Once the bare number was gone, all twelve readers who changed it complained of this. [More](lost-time.md#where-names-and-comments-do-matter) | Good |
+| [Write down what's taken for granted](why/granted.md) | Eight of the fifteen who added a thing complained of this. [More](method.md#the-numbers) | Fair |
+| [Comments say why, and don't claim to be complete](why/comments.md) | Readers named many bad comments when asked about comments, and hardly any when asked what cost them time. [More](lost-time.md) | Fair |
+| [A name covers what the thing does](why/names.md) | Readers named many when asked. Of three who weren't asked, one opened a file it didn't need. [More](lost-time.md#the-leading-question) | Fair |
+| [No limit on function length](why/length.md) | About level over 54 answers. [More](functions.md) | Fair. The advice on special cases is only a hint, and the advice on data and on people isn't measured |
+| [Short lines](why/lines.md) | Nine of 45 readers had results cut off or left out. [More](method.md#the-numbers) | Fair |
+| [Search after a rename](why/leftovers.md); [have somebody new read it](why/new-reader.md) | I broke something no test reached, and three of three readers found it. [More](cleanup.md#the-bugs-i-made) | It happened once |
+| [How to judge a cleanup](why/judging.md) | Reading took as many steps as before. [More](cleanup.md) | Fair |
 
 All of this is from [one codebase, in small trials](method.md).
 
@@ -44,3 +52,5 @@ If your instructions have any of these, consider taking them out.
 - **"Don't repeat yourself", on its own.** It's easily read as "merge
   whatever looks alike". What matters is a *fact* that's written down
   twice.
+- **Whatever a tool now checks.** If a formatter keeps the lines short, the
+  instruction to keep them short is only taking up room.

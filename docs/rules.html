@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-834af035.js";
+            window.path_to_searchindex_js = "searchindex-26744bec.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-94a39f02.js"></script>
+        <script src="toc-614df40b.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -188,11 +188,19 @@ Whoever reads this code next, person or agent, has never seen it before.
 Each rule gives its reason. Where the reason doesn't hold, neither does
 the rule.
 
+- For memory, types and races, use the strongest guarantee you can get: a
+  language or a checker that refuses the mistake, at its strictest setting.
+  These get past careful reasoning, and past tests. Where a tool has to be
+  told "trust me", keep those places few, and say beside each why it's safe.
+- If a tool can keep a rule, let the tool keep it, and run it before every
+  release. It looks at everything each time, and a reader sees only what
+  they opened. Mend what it finds. Don't silence it.
 - A fact lives in one place, and has a name. Ask "if this changes, must
   that change too?" If yes, share it: a reader can search for a name, and
   can't tell one bare 9.81 from another. If no, leave similar code alone.
 - When several tables or files each need an entry for every kind of thing,
-  add a test that fails if one is missing. Whoever finds one table can't
+  add a test that fails if one is missing, unless a compiler already
+  insists on every case. Whoever finds one table can't
   tell that there are others, and a comment listing them is soon out of
   date. Merge them only if they do the same job.
 - When code decides something, keep the reason with the result, so that
@@ -211,17 +219,19 @@ the rule.
   called Crash handles only cars, call it CarCrash, or somebody looking for
   plane crashes will open it.
 - There is no limit on the length of a function, because splitting one
-  doesn't make it easier to follow by itself. Keep steps together when they
-  run in order on the same variables. Lift out a piece that means something
-  alone or is used twice. Give special cases a name and an early return.
-  Where people read it too, it can go into a few private pieces that make
-  sense by name, in one small type if they share data.
+  doesn't make it easier to follow by itself. Look at the data instead:
+  a function is hard when many values depend on each other at once. Keep
+  steps together when they run in order on the same variables. Lift out
+  a piece that means something alone or is used twice. Give special
+  cases a name and an early return. Where people read it too, it can go
+  into a few private pieces that make sense by name, in one small type
+  if they share data.
 - Keep lines short enough for a search result, 200 characters at most.
   Search tools cut long lines off, or leave them out.
 - After you rename, move or delete something, search for what still points
   to it: code, comments and documents. What's left over misleads readers
-  or breaks when it runs. Where no compiler checks names, run a linter that
-  does.
+  or breaks when it runs. A type checker finds what's left in code, but
+  not what's left in comments and documents.
 - When the tests pass, have somebody new read the change: a fresh agent
   will do. They can find what no test reaches.
 - A cleanup has worked if the next change touches fewer places, or if a
@@ -230,7 +240,12 @@ the rule.
 <p>Every rule carries its reason on purpose. An agent can follow an
 instruction literally, past the point where a person would shrug and use
 judgement. A reason should help it to see where to stop.</p>
-<p>The first three are what our readers put at the top of their lists.</p>
+<p>The first two are about tools, because a rule that a tool can keep
+<a href="tools.html">doesn’t need a reader to remember it</a>. The three after that are
+what our readers put at the top of their lists.</p>
+<p>Some of them may look wrong to you. <a href="why/how-claude-reads.html">Rule by rule</a>
+gives each one a short page: how it looks to Claude, how it may look to a
+person, and why it works.</p>
 <h2 id="how-far-to-trust-each-one"><a class="header" href="#how-far-to-trust-each-one">How far to trust each one</a></h2>
 <div class="table-wrapper">
 <table>
@@ -238,17 +253,19 @@ judgement. A reason should help it to see where to stop.</p>
 <tr><th>The rule</th><th>What’s behind it</th><th>How sure</th></tr>
 </thead>
 <tbody>
-<tr><td>A fact lives in one place</td><td>All three readers who changed a number put this first. It takes one edit now, where it took five. <a href="cleanup.html">More</a></td><td>Strong</td></tr>
-<tr><td>Test that no table is missed</td><td>All fifteen readers who added a thing complained of this. A comment that named some of the tables didn’t help. <a href="cleanup.html#what-we-missed">More</a></td><td>Strong on the problem. We haven’t tried the cure yet</td></tr>
-<tr><td>Keep the reason with the result</td><td>All three who asked “why?” put this first. All nine since can find the answer, where none could. <a href="cleanup.html">More</a></td><td>Strong</td></tr>
-<tr><td>One word for one idea</td><td>Once the bare number was gone, all twelve readers who changed it complained of this. <a href="lost-time.html#where-names-and-comments-do-matter">More</a></td><td>Good</td></tr>
-<tr><td>Write down what’s taken for granted</td><td>Eight of the fifteen who added a thing complained of this. <a href="method.html#the-numbers">More</a></td><td>Fair</td></tr>
-<tr><td>Comments say why, and don’t claim to be complete</td><td>Readers named many bad comments when asked about comments, and hardly any when asked what cost them time. <a href="lost-time.html">More</a></td><td>Fair</td></tr>
-<tr><td>A name covers what the thing does</td><td>Readers named many when asked. Of three who weren’t asked, one opened a file it didn’t need. <a href="lost-time.html#the-leading-question">More</a></td><td>Fair</td></tr>
-<tr><td>No limit on function length</td><td>About level over 54 answers. <a href="functions.html">More</a></td><td>Fair. The advice on special cases is only a hint, and the advice on people isn’t measured</td></tr>
-<tr><td>Short lines</td><td>Nine of 45 readers had results cut off or left out. <a href="method.html#the-numbers">More</a></td><td>Fair</td></tr>
-<tr><td>Search after a rename; have somebody new read it</td><td>I broke something no test reached, and three of three readers found it. <a href="cleanup.html#the-bugs-i-made">More</a></td><td>It happened once</td></tr>
-<tr><td>How to judge a cleanup</td><td>Reading took as many steps as before. <a href="cleanup.html">More</a></td><td>Fair</td></tr>
+<tr><td><a href="why/guarantees.html">Use the strongest guarantee you can get</a></td><td>A mistake that a type checker would have refused got past me, the tests and a weaker check, and froze the game. <a href="tools.html">More</a></td><td>It happened once here. The case for it is much older than this book</td></tr>
+<tr><td><a href="why/tools.html">If a tool can keep a rule, let it</a></td><td>The type checker’s first run also found a mistake that nobody had noticed. <a href="tools.html#what-a-type-checker-found">More</a></td><td>It happened once</td></tr>
+<tr><td><a href="why/one-place.html">A fact lives in one place</a></td><td>All three readers who changed a number put this first. It takes one edit now, where it took five. <a href="cleanup.html">More</a></td><td>Strong</td></tr>
+<tr><td><a href="why/every-table.html">Test that no table is missed</a></td><td>All fifteen readers who added a thing complained of this. A comment that named some of the tables didn’t help. <a href="cleanup.html#what-we-missed">More</a></td><td>Strong on the problem. We haven’t tried the cure yet</td></tr>
+<tr><td><a href="why/reasons.html">Keep the reason with the result</a></td><td>All three who asked “why?” put this first. All nine since can find the answer, where none could. <a href="cleanup.html">More</a></td><td>Strong</td></tr>
+<tr><td><a href="why/one-word.html">One word for one idea</a></td><td>Once the bare number was gone, all twelve readers who changed it complained of this. <a href="lost-time.html#where-names-and-comments-do-matter">More</a></td><td>Good</td></tr>
+<tr><td><a href="why/granted.html">Write down what’s taken for granted</a></td><td>Eight of the fifteen who added a thing complained of this. <a href="method.html#the-numbers">More</a></td><td>Fair</td></tr>
+<tr><td><a href="why/comments.html">Comments say why, and don’t claim to be complete</a></td><td>Readers named many bad comments when asked about comments, and hardly any when asked what cost them time. <a href="lost-time.html">More</a></td><td>Fair</td></tr>
+<tr><td><a href="why/names.html">A name covers what the thing does</a></td><td>Readers named many when asked. Of three who weren’t asked, one opened a file it didn’t need. <a href="lost-time.html#the-leading-question">More</a></td><td>Fair</td></tr>
+<tr><td><a href="why/length.html">No limit on function length</a></td><td>About level over 54 answers. <a href="functions.html">More</a></td><td>Fair. The advice on special cases is only a hint, and the advice on data and on people isn’t measured</td></tr>
+<tr><td><a href="why/lines.html">Short lines</a></td><td>Nine of 45 readers had results cut off or left out. <a href="method.html#the-numbers">More</a></td><td>Fair</td></tr>
+<tr><td><a href="why/leftovers.html">Search after a rename</a>; <a href="why/new-reader.html">have somebody new read it</a></td><td>I broke something no test reached, and three of three readers found it. <a href="cleanup.html#the-bugs-i-made">More</a></td><td>It happened once</td></tr>
+<tr><td><a href="why/judging.html">How to judge a cleanup</a></td><td>Reading took as many steps as before. <a href="cleanup.html">More</a></td><td>Fair</td></tr>
 </tbody>
 </table>
 </div>
@@ -263,6 +280,8 @@ nothing to say but what the code says. That’s the kind that goes stale.</li>
 <li><strong>“Don’t repeat yourself”, on its own.</strong> It’s easily read as “merge
 whatever looks alike”. What matters is a <em>fact</em> that’s written down
 twice.</li>
+<li><strong>Whatever a tool now checks.</strong> If a formatter keeps the lines short, the
+instruction to keep them short is only taking up room.</li>
 </ul>
 
                     </main>
@@ -273,7 +292,7 @@ twice.</li>
                                 <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                             </a>
 
-                            <a rel="next prefetch" href="lost-time.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                            <a rel="next prefetch" href="why/how-claude-reads.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                                 <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                             </a>
 
@@ -287,7 +306,7 @@ twice.</li>
                         <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
                     </a>
 
-                    <a rel="next prefetch" href="lost-time.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                    <a rel="next prefetch" href="why/how-claude-reads.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
                         <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
                     </a>
             </nav>

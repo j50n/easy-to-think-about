@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-834af035.js";
+            window.path_to_searchindex_js = "searchindex-26744bec.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-94a39f02.js"></script>
+        <script src="toc-614df40b.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -270,8 +270,11 @@ used it, in a branch that ran only when a town driver spoke near you. It
 would have thrown an error in the middle of the game. Every test passed.
 All three readers who were planning the ice cream van came across that
 line, and all three reported it, though nobody had asked them about bugs.</p>
-<p>JavaScript has no compiler to catch that, so a check for undefined names now
-runs before every release. The order of work I’d recommend is to tidy, to
+<p>JavaScript has no compiler to catch that. I added a check for undefined
+names, and before long a different mistake
+<a href="tools.html#the-mistake-that-got-past-everything">went straight past it</a>. Now a
+type checker runs before every release, as it should have from the start.
+The order of work I’d recommend is to tidy, to
 test, and then to have somebody new read it.</p>
 
                     </main>

@@ -103,7 +103,13 @@ All 54 answers came from AI readers. A person holds less in mind at once,
 and may want a function in pieces that an agent reads happily whole. This
 section is j50n's advice. We haven't measured it.
 
-Break it where the ideas break: a few pieces, each of which makes sense by
+Length needn't trouble people much either, until a function gets really
+big. What makes one hard sooner is complicated data: many values, each
+depending on the others, so that you can't follow one without following
+them all. If that's the trouble, untangle the data first. Pieces that all
+reach into the same tangle are no easier.
+
+If it's just big, break it where the ideas break: a few pieces, each of which makes sense by
 its name. Our short version had 33, which is a pile and not an outline.
 Then keep the pieces together, so that it's still plainly one thing. They
 can be private functions beside the one that uses them, or in a namespace

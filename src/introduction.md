@@ -35,6 +35,12 @@ Where we fixed these, a change got smaller, and a question got an answer.
 - **Tidying didn't make reading quicker.** Readers took about as many steps
   after the cleanup as before it.
 
+And one thing we learned the hard way: some rules are really
+[a missing tool](tools.md). A mistake with a function's arguments got past
+me, past the tests, and froze the game. A type checker names the line. For
+memory, types and races, get the strongest guarantee you can, and don't
+rely on anybody's care, mine included.
+
 These were small trials on one codebase. Each chapter says how far its
 result goes, and [one page](method.md) has the method, the limits and the
 numbers together.
@@ -43,6 +49,8 @@ numbers together.
 
 - To use it today, copy [the rules](rules.md) into your agents'
   instructions.
+- To see why each rule works, and where people and Claude see it
+  differently, go [rule by rule](why/how-claude-reads.md).
 - To see why you should believe them, read
   [the evidence](lost-time.md). It takes about ten minutes.
 - To find out what's true of *your* code,

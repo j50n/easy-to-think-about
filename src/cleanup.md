@@ -114,6 +114,9 @@ would have thrown an error in the middle of the game. Every test passed.
 All three readers who were planning the ice cream van came across that
 line, and all three reported it, though nobody had asked them about bugs.
 
-JavaScript has no compiler to catch that, so a check for undefined names now
-runs before every release. The order of work I'd recommend is to tidy, to
+JavaScript has no compiler to catch that. I added a check for undefined
+names, and before long a different mistake
+[went straight past it](tools.md#the-mistake-that-got-past-everything). Now a
+type checker runs before every release, as it should have from the start.
+The order of work I'd recommend is to tidy, to
 test, and then to have somebody new read it.

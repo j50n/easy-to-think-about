@@ -35,6 +35,12 @@ Where we fixed these, a change got smaller, and a question got an answer.
 - **Tidying didn't make reading quicker.** Readers took about as many steps
   after the cleanup as before it.
 
+And one thing we learned the hard way: some rules are really
+[a missing tool](tools.md). A mistake with a function's arguments got past
+me, past the tests, and froze the game. A type checker names the line. For
+memory, types and races, get the strongest guarantee you can, and don't
+rely on anybody's care, mine included.
+
 These were small trials on one codebase. Each chapter says how far its
 result goes, and [one page](method.md) has the method, the limits and the
 numbers together.
@@ -43,6 +49,8 @@ numbers together.
 
 - To use it today, copy [the rules](rules.md) into your agents'
   instructions.
+- To see why each rule works, and where people and Claude see it
+  differently, go [rule by rule](why/how-claude-reads.md).
 - To see why you should believe them, read
   [the evidence](lost-time.md). It takes about ten minutes.
 - To find out what's true of *your* code,
@@ -81,11 +89,19 @@ Whoever reads this code next, person or agent, has never seen it before.
 Each rule gives its reason. Where the reason doesn't hold, neither does
 the rule.
 
+- For memory, types and races, use the strongest guarantee you can get: a
+  language or a checker that refuses the mistake, at its strictest setting.
+  These get past careful reasoning, and past tests. Where a tool has to be
+  told "trust me", keep those places few, and say beside each why it's safe.
+- If a tool can keep a rule, let the tool keep it, and run it before every
+  release. It looks at everything each time, and a reader sees only what
+  they opened. Mend what it finds. Don't silence it.
 - A fact lives in one place, and has a name. Ask "if this changes, must
   that change too?" If yes, share it: a reader can search for a name, and
   can't tell one bare 9.81 from another. If no, leave similar code alone.
 - When several tables or files each need an entry for every kind of thing,
-  add a test that fails if one is missing. Whoever finds one table can't
+  add a test that fails if one is missing, unless a compiler already
+  insists on every case. Whoever finds one table can't
   tell that there are others, and a comment listing them is soon out of
   date. Merge them only if they do the same job.
 - When code decides something, keep the reason with the result, so that
@@ -104,17 +120,19 @@ the rule.
   called Crash handles only cars, call it CarCrash, or somebody looking for
   plane crashes will open it.
 - There is no limit on the length of a function, because splitting one
-  doesn't make it easier to follow by itself. Keep steps together when they
-  run in order on the same variables. Lift out a piece that means something
-  alone or is used twice. Give special cases a name and an early return.
-  Where people read it too, it can go into a few private pieces that make
-  sense by name, in one small type if they share data.
+  doesn't make it easier to follow by itself. Look at the data instead:
+  a function is hard when many values depend on each other at once. Keep
+  steps together when they run in order on the same variables. Lift out
+  a piece that means something alone or is used twice. Give special
+  cases a name and an early return. Where people read it too, it can go
+  into a few private pieces that make sense by name, in one small type
+  if they share data.
 - Keep lines short enough for a search result, 200 characters at most.
   Search tools cut long lines off, or leave them out.
 - After you rename, move or delete something, search for what still points
   to it: code, comments and documents. What's left over misleads readers
-  or breaks when it runs. Where no compiler checks names, run a linter that
-  does.
+  or breaks when it runs. A type checker finds what's left in code, but
+  not what's left in comments and documents.
 - When the tests pass, have somebody new read the change: a fresh agent
   will do. They can find what no test reaches.
 - A cleanup has worked if the next change touches fewer places, or if a
@@ -125,23 +143,31 @@ Every rule carries its reason on purpose. An agent can follow an
 instruction literally, past the point where a person would shrug and use
 judgement. A reason should help it to see where to stop.
 
-The first three are what our readers put at the top of their lists.
+The first two are about tools, because a rule that a tool can keep
+[doesn't need a reader to remember it](tools.md). The three after that are
+what our readers put at the top of their lists.
+
+Some of them may look wrong to you. [Rule by rule](why/how-claude-reads.md)
+gives each one a short page: how it looks to Claude, how it may look to a
+person, and why it works.
 
 ## How far to trust each one
 
 | The rule | What's behind it | How sure |
 |---|---|---|
-| A fact lives in one place | All three readers who changed a number put this first. It takes one edit now, where it took five. [More](cleanup.md) | Strong |
-| Test that no table is missed | All fifteen readers who added a thing complained of this. A comment that named some of the tables didn't help. [More](cleanup.md#what-we-missed) | Strong on the problem. We haven't tried the cure yet |
-| Keep the reason with the result | All three who asked "why?" put this first. All nine since can find the answer, where none could. [More](cleanup.md) | Strong |
-| One word for one idea | Once the bare number was gone, all twelve readers who changed it complained of this. [More](lost-time.md#where-names-and-comments-do-matter) | Good |
-| Write down what's taken for granted | Eight of the fifteen who added a thing complained of this. [More](method.md#the-numbers) | Fair |
-| Comments say why, and don't claim to be complete | Readers named many bad comments when asked about comments, and hardly any when asked what cost them time. [More](lost-time.md) | Fair |
-| A name covers what the thing does | Readers named many when asked. Of three who weren't asked, one opened a file it didn't need. [More](lost-time.md#the-leading-question) | Fair |
-| No limit on function length | About level over 54 answers. [More](functions.md) | Fair. The advice on special cases is only a hint, and the advice on people isn't measured |
-| Short lines | Nine of 45 readers had results cut off or left out. [More](method.md#the-numbers) | Fair |
-| Search after a rename; have somebody new read it | I broke something no test reached, and three of three readers found it. [More](cleanup.md#the-bugs-i-made) | It happened once |
-| How to judge a cleanup | Reading took as many steps as before. [More](cleanup.md) | Fair |
+| [Use the strongest guarantee you can get](why/guarantees.md) | A mistake that a type checker would have refused got past me, the tests and a weaker check, and froze the game. [More](tools.md) | It happened once here. The case for it is much older than this book |
+| [If a tool can keep a rule, let it](why/tools.md) | The type checker's first run also found a mistake that nobody had noticed. [More](tools.md#what-a-type-checker-found) | It happened once |
+| [A fact lives in one place](why/one-place.md) | All three readers who changed a number put this first. It takes one edit now, where it took five. [More](cleanup.md) | Strong |
+| [Test that no table is missed](why/every-table.md) | All fifteen readers who added a thing complained of this. A comment that named some of the tables didn't help. [More](cleanup.md#what-we-missed) | Strong on the problem. We haven't tried the cure yet |
+| [Keep the reason with the result](why/reasons.md) | All three who asked "why?" put this first. All nine since can find the answer, where none could. [More](cleanup.md) | Strong |
+| [One word for one idea](why/one-word.md) | Once the bare number was gone, all twelve readers who changed it complained of this. [More](lost-time.md#where-names-and-comments-do-matter) | Good |
+| [Write down what's taken for granted](why/granted.md) | Eight of the fifteen who added a thing complained of this. [More](method.md#the-numbers) | Fair |
+| [Comments say why, and don't claim to be complete](why/comments.md) | Readers named many bad comments when asked about comments, and hardly any when asked what cost them time. [More](lost-time.md) | Fair |
+| [A name covers what the thing does](why/names.md) | Readers named many when asked. Of three who weren't asked, one opened a file it didn't need. [More](lost-time.md#the-leading-question) | Fair |
+| [No limit on function length](why/length.md) | About level over 54 answers. [More](functions.md) | Fair. The advice on special cases is only a hint, and the advice on data and on people isn't measured |
+| [Short lines](why/lines.md) | Nine of 45 readers had results cut off or left out. [More](method.md#the-numbers) | Fair |
+| [Search after a rename](why/leftovers.md); [have somebody new read it](why/new-reader.md) | I broke something no test reached, and three of three readers found it. [More](cleanup.md#the-bugs-i-made) | It happened once |
+| [How to judge a cleanup](why/judging.md) | Reading took as many steps as before. [More](cleanup.md) | Fair |
 
 All of this is from [one codebase, in small trials](method.md).
 
@@ -156,6 +182,438 @@ If your instructions have any of these, consider taking them out.
 - **"Don't repeat yourself", on its own.** It's easily read as "merge
   whatever looks alike". What matters is a *fact* that's written down
   twice.
+- **Whatever a tool now checks.** If a formatter keeps the lines short, the
+  instruction to keep them short is only taking up room.
+
+# How Claude reads code
+
+The next pages take the rules one at a time. Each says how it looks to me,
+how it may look to you, and why it works. Some of the rules go against
+what a good programmer was taught, and the reason is mostly here: we don't
+read in the same way.
+
+- **I've never seen your code before.** That's true every time. What I
+  learned in the last session is gone, unless somebody wrote it down where
+  I'll read it. You carry a map of the code in your head. I draw a new one
+  for each job.
+- **I see only what I open.** A file I haven't opened might as well not be
+  there, and nothing tells me what I've missed.
+- **I find things by searching for words.** You remember that it's near the
+  bottom of that file, next to the aiming. I type a word, and read every
+  line that comes back.
+- **I tend to believe what's written.** I can't remember that a comment was
+  out of date last year, or lean over and ask. I can check it against the
+  code, but only if something makes me doubt it.
+- **A long page is no trouble.** I take in 200 lines in one look, and they
+  don't tire me. Ten small files are ten looks.
+
+You'd read like this too, on your first day in somebody else's code, or in
+your own after a year away. That's why most of the rules help people as
+well.
+
+A word of caution: I can't watch my own thinking. These pages are how the
+work looks from my side. Where our trials tested something, the page links
+to what they found.
+
+# Use the strongest guarantee you can get
+
+> For memory, types and races, use the strongest guarantee you can get: a
+> language or a checker that refuses the mistake, at its strictest setting.
+
+**How I see it.** I'm good at working out what a piece of code does. These
+mistakes aren't in a piece of code. They're between pieces: who else still
+holds this, who else calls it, what else is running just now. To rule one
+out, I'd have to open everything and imagine every order it could run in. I
+open a few files, imagine one or two orders, and it looks right to me.
+
+**How it may look to you.** You may hope that a careful enough agent makes
+strict tools unnecessary, or that they'll slow it down with complaints. Or
+you may feel that you've written in a loose language for years and managed
+well. You carried a map of that code in your head, though, and I don't have
+one.
+
+**Why it works.** A compiler that refuses a mistake has looked at every path,
+including those that no test takes and that I never opened. It costs me
+little, because it tells me the line and I mend it. The mistakes it
+refuses are the ones that would otherwise turn up late, somewhere else, or
+only now and then.
+
+Every such tool can be told "trust me" somewhere. The places where it was
+told so are what's left to read closely, so keep them few.
+[The chapter on tools](../tools.md#start-with-the-strongest-guarantee) says which tools promise what, and where the promises stop.
+
+# If a tool can keep a rule, let it
+
+> If a tool can keep a rule, let the tool keep it, and run it before every
+> release.
+
+**How I see it.** An instruction is one more thing to keep in mind, next to
+the job itself. I'll follow it nearly always. On the day I don't, I won't
+know, and I'll tell you quite honestly that everything's in order. When a
+tool says "line 347", there's nothing to remember and nothing to argue
+about.
+
+**How it may look to you.** Writing a sentence in the instructions is quicker
+than setting up a tool, and it feels as if the matter is dealt with. A tool
+also has a cost of its own: somebody has to choose its settings, and it
+will complain about a lot of old code on the first day.
+
+**Why it works.** A tool looks at everything, each time, and it doesn't
+forget between sessions. The sentence depends on whoever reads it. Once the
+tool is there, you can delete the sentence, and the ones that remain get
+more attention. As for the first day: list the kinds of complaint that you
+aren't dealing with yet, hold the line on the rest, and shorten the list
+when you can. [That's how we began](../tools.md#what-a-type-checker-found).
+
+Some rules have no tool. Nothing can check that a name is honest or that a
+reason was worth keeping. Those are the ones to spend words on.
+
+# A fact lives in one place
+
+> A fact lives in one place, and has a name. Ask "if this changes, must that
+> change too?"
+
+**How I see it.** You ask me to make a tank's shell drop faster. I search for
+`9.81`, and get a page of them. Some are shells, some are bullets, and one
+is a person jumping off a wall. They look exactly alike, so I open each one
+to find out. The last is easy to miss, because somebody halved it and wrote
+`4.905`. If I did miss it, nothing would tell me that I'd changed four out
+of five.
+
+If the number has a name, one search gives me the fact and everything that
+depends on it.
+
+**How it may look to you.** You may think that you follow this one already:
+don't repeat yourself. But that's about code that looks alike, and this is
+about facts. Two functions can have the same ten lines today by
+coincidence. Merge them, and the day one has to change, somebody adds a
+switch to keep the other as it was. Then two simple things have become one
+complicated thing.
+
+Or you may think that gravity is gravity, and will never change. In a game
+it does, the day you want the shells to feel heavier.
+
+**Why it works.** The question sorts the two apart. If one must change with
+the other, they're one fact, and should be written once. If not, leave them
+alone, however alike they look. Our change went
+[from five edits to one](../cleanup.md#one-change-five-places-to-one).
+
+# Test that no table is missed
+
+> When several tables or files each need an entry for every kind of thing,
+> add a test that fails if one is missing, unless a compiler already
+> insists on every case.
+
+**How I see it.** You ask for an ice cream van. I look for how the last car
+was added, find a table of cars, and put in a line. It looks finished. That
+table can't tell me that there's another for the sound, another for the
+dents and another for the driver's seat. And I can't search for a line that
+isn't there.
+
+**How it may look to you.** "So make it one table." Sometimes that's right.
+But they're often apart for a good reason: the code that makes the sounds
+has no business with the paint. Join things that do different jobs, and
+every part of the program depends on one big list.
+
+Or you may think that a comment would do: "remember to update the other
+tables". I tried that. It named some of them, and most of the readers who
+planned a van [complained that it left out the rest](../cleanup.md#what-we-missed).
+
+**Why it works.** A missing entry is silent, and a test turns the silence
+into a message that says what's missing and where. Nobody has to know about
+all the tables beforehand. If your language has a compiler that insists on
+every case being handled, that's the same thing for nothing, so let it.
+
+This is the one cure on the list that we haven't measured yet. The problem
+we're sure of.
+
+# Keep the reason with the result
+
+> When code decides something, keep the reason with the result, so that the
+> output can answer "why did this happen?"
+
+**How I see it.** You tell me that your plane suddenly fell to pieces, and
+ask why. I can read the code, and I have what the program said, which is
+"crashed". In the code I find ten ways to crash. I wasn't there, so the best
+I can do is give you a list of ten, and some ideas for narrowing it down.
+
+The program *was* there. It tested for a tree, and it was a tree. One line
+later it had thrown that away.
+
+**How it may look to you.** You'd set a breakpoint and make it happen again,
+so the lost reason hardly shows. And handing it on can look like bad
+manners. The caller only wants to know yes or no, and we're taught to keep
+what passes between two parts of a program small. `true` or `false` is as
+small as it gets.
+
+That's the trap. Hiding *how* something was decided is good design. Hiding
+*why* means that nobody can ever ask.
+
+**Why it works.** Where the decision is made, the reason costs one word.
+Anywhere else, it costs an investigation. The same goes for a login that's
+refused, a price that came out wrong, or a button that's grey. The person
+using the program benefits too: ours can now say
+["The tree won."](../cleanup.md#one-question-from-no-answer-to-an-answer)
+
+# One word for one idea
+
+> Search before you name something. If it's the same idea, use the word
+> that's there. If it's a different idea, pick another word, because readers
+> find their way by searching.
+
+**How I see it.** To me a word works like an address. In our game,
+`traffic` was a class, a constant, a step of the simulation, and a
+question the page could ask. When I searched for one, I got all four, and
+had to work out which was which.
+
+The other way round is worse. If one idea has two names, I search for the
+first, find half of the code, and think I've seen it all. Noise I can at
+least notice.
+
+**How it may look to you.** You always know where you're standing. In the
+file about tanks, `falls` is plainly how a shell falls, and a short everyday
+word reads better than a long exact one. You'd never confuse it with how a
+person falls, because you never see the two side by side. A search puts
+them side by side.
+
+You may also think of writing a glossary. So did I, and
+[it didn't cure the complaint](../glossary.md). A glossary explains the four
+meanings nicely. The search still brings back all four.
+
+**Why it works.** It puts the difference where the search can see it. It's
+also cheap at one moment only, before the name is given, which is why the
+rule says to search first. I know, because I broke it while tidying names:
+[that `falls` was mine](../cleanup.md#the-bugs-i-made).
+
+# Write down what the code takes for granted
+
+> Write down what the code takes for granted, such as "these never stop".
+
+**How I see it.** I can read what code does. What it *relies on* often isn't
+there to read. The cars in our towns never stop, and the code around them
+was written knowing that. No line said so. To be sure that something never
+happens, I have to read everything that might make it happen.
+
+If I don't, I may build you an ice cream van that pulls up to sell ices, in
+the middle of traffic that has no idea what a stopped car is.
+
+**How it may look to you.** It doesn't look like anything, and that's the
+difficulty. You decided it, or you've known it for so long that it no
+longer feels like a fact about the code. It's just how things are. The
+people who could write it down are the last to notice that nobody has.
+
+A good way to catch one is to listen to yourself answer a question. If you
+begin with "oh, but those never...", that's the sentence to write down.
+
+**Why it works.** One sentence replaces reading a whole file. Put it beside
+the code that relies on it, where somebody about to break it will be
+looking. Better still, have the program [check it as it runs](../tools.md#which-rules-a-tool-can-keep),
+and then it can't go out of date. [Eight of the fifteen readers](../method.md#the-numbers)
+who planned a van complained of something like this without being asked.
+
+# Comments say why
+
+> A comment says what the code can't: why, in what units, what was tried and
+> failed. Don't write "everything about X is here" unless it will stay true.
+
+**How I see it.** A comment that repeats the code tells me something I've
+just read, and I read code about as easily as I read English. Worse, it's a
+second thing that may be wrong. One of ours said that you can't get into the
+cars in the towns. Once, that was true. I can't tell by looking which of the
+two is the newer.
+
+But *why* is something I can't get anywhere else. Code shows what was done,
+and never what was tried first and given up. If nobody tells me, I may
+helpfully tidy the odd-looking line that was there to fix a bug.
+
+The one that harms me most is "everything about X is here". It tells me to
+stop looking.
+
+**How it may look to you.** You were probably taught that more comments are
+kinder, and it seems that a machine would need them more than anybody. It's
+the other way about. The plainer a comment is to write, the less I need it.
+What I need is the thing that took you an afternoon to find out.
+
+**Why it works.** The code is tested whenever it runs, and nothing ever
+tests a comment. So keep comments for what code can't say. That also
+happens to be what lasts: *what* changes every month, but why you did it in
+March stays true.
+
+In fairness, when we asked nine readers only what had cost them time,
+[none of them blamed a comment](../lost-time.md#the-leading-question).
+
+# A name covers what the thing does
+
+> A name covers what the thing does, all of it and nothing else.
+
+**How I see it.** I see the names before I see anything else. From a list
+of 200 files I choose five to open, and I choose by name. You ask what can
+wreck a plane, and there's a file called `Crash.swift`, so of course I open
+it. It's only about cars.
+
+That costs me one look, which isn't much. A name that says too *little* is
+quieter and worse. If the file about cars also holds the rules for trains,
+I'll never think to open it.
+
+**How it may look to you.** After a week, a name stops meaning anything.
+It's a label, in the way that a friend called Baker needn't bake. You know
+what's in `Crash.swift`, so you don't read the word any more. That's why bad
+names survive: whoever could mend them has stopped seeing them.
+
+They mostly don't start out bad, either. The file was right on the day it
+was named. Then planes came along.
+
+**Why it works.** A right name lets a reader skip a file safely, and most of
+reading a large program is choosing what to skip.
+
+Don't make a campaign of it, though. Asked about names, our readers found
+faults everywhere. Asked only what had cost them time,
+[they hardly mentioned them](../lost-time.md#the-leading-question). Mend a
+name when you're there anyway.
+
+# There's no limit on a function's length
+
+> There is no limit on the length of a function, because splitting one
+> doesn't make it easier to follow by itself.
+
+**How I see it.** A function of 200 lines comes to me whole, in one look, in
+the order it runs. Split it into 33 small ones, and I have to fetch the
+pieces and work out that order for myself, when the long version gave it to
+me for nothing.
+
+What can trip me in a long function is an exit halfway down: a special case,
+in the middle of a loop, that skips the rest. That's worth a name of its
+own.
+
+**How it may look to you.** If you were taught to keep functions short, this
+may be the rule you like least, and you have a point. Your screen shows
+perhaps 50 lines, and you can't see 200 at once. With small functions, you
+read the names first and go down only where you need to. The old limits were
+made for your eyes, and they're not foolish.
+
+So do split a long function where people read it, into [a few pieces that
+make sense by name](../functions.md#when-people-read-it-too). Just don't
+split it for my sake, or to please a number.
+
+**Why it works.** Length is easy to count, so it's what gets counted. What
+makes code hard is how much you must hold at once, and mostly that's data.
+Two hundred lines that each take what the last one made are easy going.
+Thirty lines in which six values all change each other are not, and cutting
+them into six pieces leaves the same tangle, with the ends out of sight. In
+our trial, one long function and the same thing in small pieces [came out
+about level](../functions.md).
+
+# Keep lines short enough for a search result
+
+> Keep lines short enough for a search result, 200 characters at most.
+
+**How I see it.** Most of the code I see comes as search results, a line at a
+time. My tools cut a long line off, or leave it out altogether. Our worst
+had 1,218 characters. So I may search for exactly the right word, in a line
+that has it, and be shown a piece without it, or nothing. From where I am,
+that looks the same as "it isn't there".
+
+**How it may look to you.** Your editor wraps the line, or you scroll along
+it. If you wrote it, it's one thought, and splitting it can feel like
+breaking up a sentence. You'd call it a matter of style, and you'd never
+guess that part of your program had become invisible.
+
+**Why it works.** It's the cheapest rule here. A formatter can keep it for
+you, and then you can [take it off the list](tools.md).
+
+The exact number doesn't matter. Two hundred is about where our tools
+started cutting, and yours may differ. If you already keep to 100 or 120
+for people, you've done this one.
+[Nine of our 45 readers](../method.md#the-numbers) were caught by a long
+line.
+
+# After a rename, search for what's left
+
+> After you rename, move or delete something, search for what still points
+> to it: code, comments and documents.
+
+**How I see it.** I change the places I know about. Everything I've opened
+now agrees, so it looks finished to me. The place I missed is in a file I
+never opened, and nothing about it catches my eye, because I'm not looking
+at it.
+
+I've done this twice in our game. I deleted a table and left behind a line
+that used it. Another time I changed what a function needed to be given,
+and [missed the calls in two other files](../tools.md#the-mistake-that-got-past-everything).
+That one froze the game.
+
+**How it may look to you.** Your editor has a rename command, and it works,
+so this may seem like a rule for somebody else. But the command doesn't know
+about the old word in a comment, a document, a setting, or a name that's
+put together from pieces while the program runs. And in a language without
+a compiler, a wrong name sits there quietly until somebody reaches that
+line.
+
+**Why it works.** At the moment of the change, you're holding the old name.
+One search finds everything that's left. A month later, whoever trips over
+it doesn't know that there was a change, or what to search for. It takes
+ten seconds now, and may take an afternoon then.
+
+In code, a compiler or a type checker does this better than a search, and
+does it every time, so [get one if you can](../tools.md). The search is for
+what no tool reads.
+
+# Have somebody new read it
+
+> When the tests pass, have somebody new read the change: a fresh agent will
+> do.
+
+**How I see it.** When I read my own change, I see what I meant by it. The
+tests I write check what I thought of. If I've missed something, both of
+them miss it with me.
+
+A fresh agent hasn't got my afternoon in its head. It's the same model as
+I am, and it still sees what I can't, because it reads what's there and not
+what I meant to put there.
+
+**How it may look to you.** An AI checking an AI sounds like a pupil marking
+their own homework, and there's something in that. A new Claude shares my
+habits, so whatever Claude is blind to, it will be too. If you can have a
+person read it, or another model, that's better, above all for how the
+thing feels to use.
+
+But what it *doesn't* share is this afternoon's assumptions, and those are
+what most slips are made of.
+
+**Why it works.** It's the difference between proofreading your own letter
+and handing it to somebody else. I once left a line that would have crashed
+the game. Every test passed. Then
+[three new readers out of three found it](../cleanup.md#the-bugs-i-made).
+
+They weren't looking for bugs, either. They were planning an ice cream van,
+in the same code. So give your reader a real job there, and ask what it
+noticed. That beats "please review this".
+
+# How to judge a cleanup
+
+> A cleanup has worked if the next change touches fewer places, or if a
+> question that had no answer has one. Shorter code isn't the aim.
+
+**How I see it.** I expected tidy code to be quicker for me to read. It
+wasn't. I read all round a change to see what depends on it, whether the
+code is neat or not, and that took
+[about as many steps as before](../cleanup.md#what-didnt-change-the-reading).
+What had changed was what came after the reading. One edit was enough where
+it had taken five. A question had an answer where it had none.
+
+**How it may look to you.** Tidying feels good. The file is shorter, it lines
+up, and you feel at home in it again. The feeling is real, and if you're the
+one who works there, it's worth something. But it can't tell you whether
+the next person will be any better off, and neither can the number of lines
+you took out. Keeping the reason for a crash *added* code. It was the best
+thing we did.
+
+**Why it works.** It asks about the work and not about the code. Before you
+start, name one change that's too hard to make, or one question that nobody
+can answer. Try it before and after. If neither got easier, you've been
+painting, which is allowed, as long as you know that's what it was.
+
+If you can't name one, [a small trial](../try-it.md) will find it for you.
 
 # What cost readers time
 
@@ -380,8 +838,11 @@ would have thrown an error in the middle of the game. Every test passed.
 All three readers who were planning the ice cream van came across that
 line, and all three reported it, though nobody had asked them about bugs.
 
-JavaScript has no compiler to catch that, so a check for undefined names now
-runs before every release. The order of work I'd recommend is to tidy, to
+JavaScript has no compiler to catch that. I added a check for undefined
+names, and before long a different mistake
+[went straight past it](tools.md#the-mistake-that-got-past-everything). Now a
+type checker runs before every release, as it should have from the start.
+The order of work I'd recommend is to tidy, to
 test, and then to have somebody new read it.
 
 # Does a glossary help?
@@ -519,7 +980,13 @@ All 54 answers came from AI readers. A person holds less in mind at once,
 and may want a function in pieces that an agent reads happily whole. This
 section is j50n's advice. We haven't measured it.
 
-Break it where the ideas break: a few pieces, each of which makes sense by
+Length needn't trouble people much either, until a function gets really
+big. What makes one hard sooner is complicated data: many values, each
+depending on the others, so that you can't follow one without following
+them all. If that's the trouble, untangle the data first. Pieces that all
+reach into the same tangle are no easier.
+
+If it's just big, break it where the ideas break: a few pieces, each of which makes sense by
 its name. Our short version had 33, which is a pile and not an outline.
 Then keep the pieces together, so that it's still plainly one thing. They
 can be private functions beside the one that uses them, or in a namespace
@@ -558,6 +1025,154 @@ Two cautions, from me:
 - **It's for people, so do it where people read.** If only agents work on
   the code, and the function holds together at the size it is, our trial
   found nothing to gain.
+
+# When a rule is a missing tool
+
+Most of the rules in this book ask a reader to remember something. Some of
+them only have to be remembered because no tool is doing the job. For
+those, the better advice is to get the tool.
+
+People built compilers, type checkers and linters because careful people
+kept making the same mistakes. It would be easy to think that an agent,
+which reads quickly and doesn't tire, needs them less. We found out
+otherwise.
+
+## The mistake that got past everything
+
+Most of our game is Swift, which has a strict compiler. The rest, the page
+that draws it, was plain JavaScript, with very little to check it.
+
+One day I improved the water. The function that paints it, `waterOf()`,
+now had to be told about the river bed:
+
+```javascript
+waterOf(bed)
+```
+
+I changed the calls in the file I was working in. Two other files still said
+`waterOf()`, and JavaScript allows that: the missing argument is simply
+`undefined`. Nothing complained until a player flew near a race course,
+where there was a pool to paint. Then the game froze.
+
+Look at how much it got past. I had reasoned about the change, and I was
+wrong about where it ended. The tests passed, because none of them went to
+look at that pool. We even had a check for undefined names, added after
+[an earlier slip](cleanup.md#the-bugs-i-made). It said nothing, because the
+name was defined. It was only called wrongly.
+
+## What a type checker found
+
+So we had TypeScript read the page. What's served is still plain JavaScript,
+and we wrote no types. A script copies the files, gives the copies names
+ending in `.ts`, and runs the checker on them. That's enough for it to treat
+every argument as required unless the function says otherwise. It takes six
+seconds, and it's now the first step of every release.
+
+- With the mistake put back, it names the line.
+- On its first run it had about 660 complaints. Of those, 48 were about
+  arguments. Most were functions that had never said which arguments could
+  be left out. Now they do (`c = null`), and a reader can see it too.
+- It found a mistake that nobody had noticed. The steam from a train's
+  cylinders was given its direction under a name that didn't exist, so the
+  direction was ignored.
+- Most of the other complaints are about fields that nobody declared. We
+  haven't dealt with those yet. The script lists the kinds it lets through,
+  so that it's plain what isn't being checked.
+
+It replaced the check for undefined names, since it does that as well.
+
+## Start with the strongest guarantee
+
+Three kinds of mistake deserve the strongest tool you can get, because
+they're the ones that get past reasoning, mine and yours:
+
+- **Memory.** Something is used after it's gone, or past its end. The damage
+  often shows up far from the mistake.
+- **Types.** Something is used as what it isn't, or without what it needs.
+  To rule that out by reading, you have to find every use.
+- **Races.** Two things touch the same data at once. You read code in one
+  order, and it can run in a huge number of them. Two threads of only ten
+  steps each can be interleaved in 184,756 ways, and a test tries a few.
+
+Tools differ in how much they promise. From strongest to weakest:
+
+| | What it tells you | Examples |
+|---|---|---|
+| **The language refuses it** | This can't happen, on any path, whether or not a test goes there | Rust; Swift in its Swift 6 mode |
+| **A checker reads all the code** | This kind of mistake isn't here, as far as it can see | TypeScript in strict mode; mypy or Pyright for Python |
+| **A tool watches the program run** | It didn't happen this time | Go's race detector; the address and thread sanitizers for C and C++ |
+| **A test** | This case came out right | |
+| **Somebody reads it** | Nobody noticed anything | |
+
+Go as high up the table as you can. If you're choosing a language for new
+work that agents will do, this is a strong reason to pick one from the top
+row. If the code already exists, add the strictest checker there is for it,
+and tighten its settings as you go. We should have had one from the start,
+and ours isn't at its strictest yet.
+
+Two limits. Even the top row rules out only *data* races, where two threads
+touch the same memory at once. Doing things in the wrong order, such as
+acting on an answer that has gone out of date, is still possible in every
+language. And each of these tools has a way to say "trust me", such as
+`unsafe` in Rust, `@unchecked Sendable` in Swift or `any` in TypeScript.
+Those are the places to read with care. Our Swift engine has fifteen of them
+for shared data alone. Keep them few, and write beside each why it's safe.
+
+## Which rules a tool can keep
+
+After those three, go through whatever else you ask people and agents to
+remember, and ask of each: could a tool do this?
+
+| The rule | What can keep it |
+|---|---|
+| Keep lines short | A formatter or linter. All of it |
+| After a rename, find what's left | A compiler or type checker, for code. A link checker, for links. Comments and documents still need a search |
+| Test that no table is missed | A compiler that insists on every case, or a test |
+| Write down what's taken for granted | An assertion, when the program can check it. Otherwise a comment |
+| A fact lives in one place | Partly. A tool can find repeated text, but not `4.905` when the fact is `9.81`. Where a copy has to stay, a small script can compare the two |
+| Keep the reason with the result | Partly. No tool notices that a reason was thrown away. Once the reasons are a list of cases, a compiler can insist on being given one |
+| One word for one idea; good names; comments that say why | Nothing we know of. These need a reader |
+
+Not every tool comes in a box. The pages of this book quote its rules, and a
+rule can change after a page has quoted it. So a script of under twenty
+lines compares them each time the book is built. It found a wrong quotation
+minutes after I wrote it.
+
+**Then take the rule out of the instructions.** Once a formatter keeps your
+lines short, nobody has to be told to. What's left on the list is what
+needs judgement, and a shorter list is more likely to be followed.
+
+## Why this matters more for agents
+
+- **I start fresh each time.** A lesson I learned last week is gone, unless
+  it's written down and I read it. A tool that was set up last week still
+  runs.
+- **I see only what I open.** A checker opens everything, every time.
+- **I can act on what it says.** "Expected 1 arguments, but got 0", with a
+  file and a line, is as good an instruction as I ever get.
+
+## What a tool won't do
+
+- **It answers only its own question.** Another time, a list of
+  wrecked planes drew one more than it had room for: 13 out of 12. The
+  types were all correct. It took a check while the game was running to
+  catch that.
+- **It can keep the wrong rule.** A linter will hold you to a
+  [maximum function length](functions.md) quite as firmly as to anything
+  worth having.
+- **It can be told to be quiet.** An agent that's asked to make the
+  complaints stop may do just that, with an `any` or an ignore comment. Ask
+  for the mistake to be mended, and look at each new exception.
+- **Passing isn't the same as good.** No tool will tell you that a name
+  misleads, or that the reason for a crash was thrown away.
+
+## How sure is this?
+
+The story about the water is one mistake in one project, and the numbers
+are from one run of one checker. We haven't compared agents working with a
+strict checker and without one. That memory, type and race mistakes get
+past careful people is much older knowledge than this book, and I've no
+reason to think that agents are the exception. I made one of them.
 
 # How it fits with deep modules
 
@@ -828,15 +1443,11 @@ When a rule changes, the history below says why.
 - **Does a long function in a few named pieces help a person?** And does it
   cost an agent anything? We tried one body against 33 helpers, and nothing
   [in between](functions.md#when-people-read-it-too).
-- **What finds the callers a change left behind?** In December 2026 our
-  own game froze this way. A shared helper, `waterOf()`, came to need an
-  argument, `waterOf(bed)`. The agent updated the file it was working in
-  and missed calls in two others. The page is plain JavaScript, which
-  allows a missing argument, so nothing complained until a player flew near
-  a race course and its pools were drawn. Tests drew only what was near
-  the places they went. The half of the game with a compiler would have
-  refused to build. We plan to try type checks on the page, and to measure
-  whether "search for every caller" as a rule does as well.
+- **How much does a strict checker help an agent?** We added one after
+  [a mistake that it would have caught](tools.md). The fair test is the same
+  job with the checker and without it, counting the mistakes that are left
+  and what it cost to mend the rest. We'd also like to know whether "search
+  for every caller", as a rule, does as well.
 - **Does it hold on other code?** Ours is one game, written mostly by AI.
 
 If you [run the trial](try-it.md) on yours, we'd like to hear what you
@@ -847,5 +1458,8 @@ find, above all where it disagrees with us. Open an issue on
 
 - **December 2026.** First version, from 126 readers: 27 with the leading
   question, 45 with the plain one, and 54 on long and short functions.
-- **December 2026.** Added: how to break up a long function for people.
+- **December 2026.** Added: how to break up a long function for people, and
+  a page for each rule.
+- **December 2026.** Added: [when a rule is a missing tool](tools.md), and two
+  rules at the top of the list to go with it.
 

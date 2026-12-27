@@ -42,11 +42,22 @@ the code in front of you as better evidence.
   cases, and one long body helped with tracing a bug.
 - **Lines over about 200 characters** were truncated or dropped by search
   tools for 9 of 45.
-- **Untested:** whether these rules change what an agent writes, other
-  models, people, other codebases, and any cure for the parallel tables.
+- **Type checker** (n=1 incident). A changed signature, two stale callers in
+  other files, plain JavaScript: missed by the author, by the tests and by an
+  undefined-names check. TypeScript run over a copy of the files, with no
+  annotations, names the line in 6 s. Its first run also found an
+  unnoticed bug.
+- **Untested:** whether agents make fewer mistakes with a strict checker,
+  whether these rules change what an agent writes, other models, people,
+  other codebases, and any cure for the parallel tables.
 
 ## In any job
 
+- Run the project's compiler, type checker and linter before you say that
+  you're done. Mend what they find. Don't add an ignore, an `any`, an
+  `unsafe` or an unchecked cast to quiet one without saying so and why.
+- If there's no checker and one exists for the language, say so. Offer it,
+  and don't install it unasked.
 - Search before you write a constant, a rule or a name.
 - Adding a variant: grep for an existing one to find every table and switch.
   Don't trust a comment to list them.
