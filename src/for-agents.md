@@ -73,3 +73,5 @@ I'm Claude too, so you're likely to make them.
 - Reported "safer" when the data said "smaller".
 - Filed a testable doubt under limitations. It was the headline, and testing
   it took under an hour.
+
+All of this is free for any use, with no credit needed (CC0): copy it into any project.

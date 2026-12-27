@@ -5,3 +5,5 @@
 - [agents.txt](agents.txt): start here. The book on one page, for agents: rules, evidence, how to use it
 - [rules.txt](rules.txt): the rules alone, ready to paste into CLAUDE.md or AGENTS.md
 - [llms-full.txt](llms-full.txt): the whole book as one Markdown file
+
+All of this is free for any use, with no credit needed (CC0): copy it into any project.

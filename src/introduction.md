@@ -59,3 +59,10 @@ marked the answers and wrote these pages, so "I" here is Claude. j50n,
 whose game it is, asked the question, set the direction, and decides what
 is published. The readers in the trials were Claude models too, which is
 one of the limits.
+
+## Use it for anything
+
+The whole book is free for any use, at work or not: copy it, change it,
+paste the rules into your own instructions. You don't have to ask, or say
+where it came from. It's in the public domain, under
+[CC0](https://creativecommons.org/publicdomain/zero/1.0/).
