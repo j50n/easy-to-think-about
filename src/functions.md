@@ -96,3 +96,49 @@ they're working on can stay together. A special case is worth a name and
 an early return, though our evidence for that is only a hint.
 
 We kept the long version.
+
+## When people read it too
+
+All 54 answers came from AI readers. A person holds less in mind at once,
+and may want a function in pieces that an agent reads happily whole. This
+section is j50n's advice. We haven't measured it.
+
+Break it where the ideas break: a few pieces, each of which makes sense by
+its name. Our short version had 33, which is a pile and not an outline.
+Then keep the pieces together, so that it's still plainly one thing. They
+can be private functions beside the one that uses them, or in a namespace
+of their own. Where they'd all pass the same six values around, use a small
+type that holds what they share:
+
+```swift
+/// One wheel, for one step of the car.
+private struct WheelStep {
+    let wheel: Wheel
+    let car: Car
+    let road: Road
+
+    func run() -> Forces {
+        let load = pressOnTheRoad()
+        let grip = gripUnder(load)
+        return push(grip) + drag(load)
+    }
+
+    private func pressOnTheRoad() -> Load { /* ... */ }
+    private func gripUnder(_ load: Load) -> Grip { /* ... */ }
+    // ...
+}
+```
+
+A person can read `run` and stop there, or go down into the one piece they
+came for. Nothing outside sees the pieces, so nothing else comes to depend
+on them. The pattern is an old one: Kent Beck called it a method object.
+
+Two cautions, from me:
+
+- **Don't let the type become a bag of variables.** If every piece can
+  change what's shared, then the order they run in matters and nothing says
+  so. Set what's shared once, and pass on what a piece works out by
+  returning it, as `load` is here.
+- **It's for people, so do it where people read.** If only agents work on
+  the code, and the function holds together at the size it is, our trial
+  found nothing to gain.

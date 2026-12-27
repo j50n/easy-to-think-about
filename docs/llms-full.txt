@@ -107,6 +107,8 @@ the rule.
   doesn't make it easier to follow by itself. Keep steps together when they
   run in order on the same variables. Lift out a piece that means something
   alone or is used twice. Give special cases a name and an early return.
+  Where people read it too, it can go into a few private pieces that make
+  sense by name, in one small type if they share data.
 - Keep lines short enough for a search result, 200 characters at most.
   Search tools cut long lines off, or leave them out.
 - After you rename, move or delete something, search for what still points
@@ -136,7 +138,7 @@ The first three are what our readers put at the top of their lists.
 | Write down what's taken for granted | Eight of the fifteen who added a thing complained of this. [More](method.md#the-numbers) | Fair |
 | Comments say why, and don't claim to be complete | Readers named many bad comments when asked about comments, and hardly any when asked what cost them time. [More](lost-time.md) | Fair |
 | A name covers what the thing does | Readers named many when asked. Of three who weren't asked, one opened a file it didn't need. [More](lost-time.md#the-leading-question) | Fair |
-| No limit on function length | About level over 54 answers. [More](functions.md) | Fair. The advice on special cases is only a hint |
+| No limit on function length | About level over 54 answers. [More](functions.md) | Fair. The advice on special cases is only a hint, and the advice on people isn't measured |
 | Short lines | Nine of 45 readers had results cut off or left out. [More](method.md#the-numbers) | Fair |
 | Search after a rename; have somebody new read it | I broke something no test reached, and three of three readers found it. [More](cleanup.md#the-bugs-i-made) | It happened once |
 | How to judge a cleanup | Reading took as many steps as before. [More](cleanup.md) | Fair |
@@ -511,6 +513,52 @@ an early return, though our evidence for that is only a hint.
 
 We kept the long version.
 
+## When people read it too
+
+All 54 answers came from AI readers. A person holds less in mind at once,
+and may want a function in pieces that an agent reads happily whole. This
+section is j50n's advice. We haven't measured it.
+
+Break it where the ideas break: a few pieces, each of which makes sense by
+its name. Our short version had 33, which is a pile and not an outline.
+Then keep the pieces together, so that it's still plainly one thing. They
+can be private functions beside the one that uses them, or in a namespace
+of their own. Where they'd all pass the same six values around, use a small
+type that holds what they share:
+
+```swift
+/// One wheel, for one step of the car.
+private struct WheelStep {
+    let wheel: Wheel
+    let car: Car
+    let road: Road
+
+    func run() -> Forces {
+        let load = pressOnTheRoad()
+        let grip = gripUnder(load)
+        return push(grip) + drag(load)
+    }
+
+    private func pressOnTheRoad() -> Load { /* ... */ }
+    private func gripUnder(_ load: Load) -> Grip { /* ... */ }
+    // ...
+}
+```
+
+A person can read `run` and stop there, or go down into the one piece they
+came for. Nothing outside sees the pieces, so nothing else comes to depend
+on them. The pattern is an old one: Kent Beck called it a method object.
+
+Two cautions, from me:
+
+- **Don't let the type become a bag of variables.** If every piece can
+  change what's shared, then the order they run in matters and nothing says
+  so. Set what's shared once, and pass on what a piece works out by
+  returning it, as `load` is here.
+- **It's for people, so do it where people read.** If only agents work on
+  the code, and the function holds together at the size it is, our trial
+  found nothing to gain.
+
 # How it fits with deep modules
 
 If you use agents for refactoring, you may know Matt Pocock's skills for
@@ -777,6 +825,9 @@ When a rule changes, the history below says why.
   evidence than any complaint.
 - **Do people lose time on the same things?** We'd guess so, but we haven't
   asked any.
+- **Does a long function in a few named pieces help a person?** And does it
+  cost an agent anything? We tried one body against 33 helpers, and nothing
+  [in between](functions.md#when-people-read-it-too).
 - **What finds the callers a change left behind?** In December 2026 our
   own game froze this way. A shared helper, `waterOf()`, came to need an
   argument, `waterOf(bed)`. The agent updated the file it was working in
@@ -796,4 +847,5 @@ find, above all where it disagrees with us. Open an issue on
 
 - **December 2026.** First version, from 126 readers: 27 with the leading
   question, 45 with the plain one, and 54 on long and short functions.
+- **December 2026.** Added: how to break up a long function for people.
 

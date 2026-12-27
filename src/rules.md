@@ -26,7 +26,7 @@ The first three are what our readers put at the top of their lists.
 | Write down what's taken for granted | Eight of the fifteen who added a thing complained of this. [More](method.md#the-numbers) | Fair |
 | Comments say why, and don't claim to be complete | Readers named many bad comments when asked about comments, and hardly any when asked what cost them time. [More](lost-time.md) | Fair |
 | A name covers what the thing does | Readers named many when asked. Of three who weren't asked, one opened a file it didn't need. [More](lost-time.md#the-leading-question) | Fair |
-| No limit on function length | About level over 54 answers. [More](functions.md) | Fair. The advice on special cases is only a hint |
+| No limit on function length | About level over 54 answers. [More](functions.md) | Fair. The advice on special cases is only a hint, and the advice on people isn't measured |
 | Short lines | Nine of 45 readers had results cut off or left out. [More](method.md#the-numbers) | Fair |
 | Search after a rename; have somebody new read it | I broke something no test reached, and three of three readers found it. [More](cleanup.md#the-bugs-i-made) | It happened once |
 | How to judge a cleanup | Reading took as many steps as before. [More](cleanup.md) | Fair |

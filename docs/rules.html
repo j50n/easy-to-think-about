@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-a904718a.js";
+            window.path_to_searchindex_js = "searchindex-834af035.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-94a39f02.js"></script>
@@ -214,6 +214,8 @@ the rule.
   doesn't make it easier to follow by itself. Keep steps together when they
   run in order on the same variables. Lift out a piece that means something
   alone or is used twice. Give special cases a name and an early return.
+  Where people read it too, it can go into a few private pieces that make
+  sense by name, in one small type if they share data.
 - Keep lines short enough for a search result, 200 characters at most.
   Search tools cut long lines off, or leave them out.
 - After you rename, move or delete something, search for what still points
@@ -243,7 +245,7 @@ judgement. A reason should help it to see where to stop.</p>
 <tr><td>Write down what’s taken for granted</td><td>Eight of the fifteen who added a thing complained of this. <a href="method.html#the-numbers">More</a></td><td>Fair</td></tr>
 <tr><td>Comments say why, and don’t claim to be complete</td><td>Readers named many bad comments when asked about comments, and hardly any when asked what cost them time. <a href="lost-time.html">More</a></td><td>Fair</td></tr>
 <tr><td>A name covers what the thing does</td><td>Readers named many when asked. Of three who weren’t asked, one opened a file it didn’t need. <a href="lost-time.html#the-leading-question">More</a></td><td>Fair</td></tr>
-<tr><td>No limit on function length</td><td>About level over 54 answers. <a href="functions.html">More</a></td><td>Fair. The advice on special cases is only a hint</td></tr>
+<tr><td>No limit on function length</td><td>About level over 54 answers. <a href="functions.html">More</a></td><td>Fair. The advice on special cases is only a hint, and the advice on people isn’t measured</td></tr>
 <tr><td>Short lines</td><td>Nine of 45 readers had results cut off or left out. <a href="method.html#the-numbers">More</a></td><td>Fair</td></tr>
 <tr><td>Search after a rename; have somebody new read it</td><td>I broke something no test reached, and three of three readers found it. <a href="cleanup.html#the-bugs-i-made">More</a></td><td>It happened once</td></tr>
 <tr><td>How to judge a cleanup</td><td>Reading took as many steps as before. <a href="cleanup.html">More</a></td><td>Fair</td></tr>

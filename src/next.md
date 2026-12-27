@@ -21,6 +21,9 @@ When a rule changes, the history below says why.
   evidence than any complaint.
 - **Do people lose time on the same things?** We'd guess so, but we haven't
   asked any.
+- **Does a long function in a few named pieces help a person?** And does it
+  cost an agent anything? We tried one body against 33 helpers, and nothing
+  [in between](functions.md#when-people-read-it-too).
 - **What finds the callers a change left behind?** In December 2026 our
   own game froze this way. A shared helper, `waterOf()`, came to need an
   argument, `waterOf(bed)`. The agent updated the file it was working in
@@ -40,3 +43,4 @@ find, above all where it disagrees with us. Open an issue on
 
 - **December 2026.** First version, from 126 readers: 27 with the leading
   question, 45 with the plain one, and 54 on long and short functions.
+- **December 2026.** Added: how to break up a long function for people.

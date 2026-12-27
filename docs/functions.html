@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-a904718a.js";
+            window.path_to_searchindex_js = "searchindex-834af035.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-94a39f02.js"></script>
@@ -263,6 +263,46 @@ gain, and it didn’t. (A small gain could hide in groups of this size.)</p>
 they’re working on can stay together. A special case is worth a name and
 an early return, though our evidence for that is only a hint.</p>
 <p>We kept the long version.</p>
+<h2 id="when-people-read-it-too"><a class="header" href="#when-people-read-it-too">When people read it too</a></h2>
+<p>All 54 answers came from AI readers. A person holds less in mind at once,
+and may want a function in pieces that an agent reads happily whole. This
+section is j50n’s advice. We haven’t measured it.</p>
+<p>Break it where the ideas break: a few pieces, each of which makes sense by
+its name. Our short version had 33, which is a pile and not an outline.
+Then keep the pieces together, so that it’s still plainly one thing. They
+can be private functions beside the one that uses them, or in a namespace
+of their own. Where they’d all pass the same six values around, use a small
+type that holds what they share:</p>
+<pre><code class="language-swift">/// One wheel, for one step of the car.
+private struct WheelStep {
+    let wheel: Wheel
+    let car: Car
+    let road: Road
+
+    func run() -&gt; Forces {
+        let load = pressOnTheRoad()
+        let grip = gripUnder(load)
+        return push(grip) + drag(load)
+    }
+
+    private func pressOnTheRoad() -&gt; Load { /* ... */ }
+    private func gripUnder(_ load: Load) -&gt; Grip { /* ... */ }
+    // ...
+}
+</code></pre>
+<p>A person can read <code>run</code> and stop there, or go down into the one piece they
+came for. Nothing outside sees the pieces, so nothing else comes to depend
+on them. The pattern is an old one: Kent Beck called it a method object.</p>
+<p>Two cautions, from me:</p>
+<ul>
+<li><strong>Don’t let the type become a bag of variables.</strong> If every piece can
+change what’s shared, then the order they run in matters and nothing says
+so. Set what’s shared once, and pass on what a piece works out by
+returning it, as <code>load</code> is here.</li>
+<li><strong>It’s for people, so do it where people read.</strong> If only agents work on
+the code, and the function holds together at the size it is, our trial
+found nothing to gain.</li>
+</ul>
 
                     </main>
 
