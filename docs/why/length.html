@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-26744bec.js";
+            window.path_to_searchindex_js = "../searchindex-29030dd1.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-614df40b.js"></script>
@@ -180,8 +180,8 @@
                     <main>
                         <h1 id="theres-no-limit-on-a-functions-length"><a class="header" href="#theres-no-limit-on-a-functions-length">There’s no limit on a function’s length</a></h1>
 <blockquote>
-<p>There is no limit on the length of a function, because splitting one
-doesn’t make it easier to follow by itself.</p>
+<p>There is no limit on the length of a function. Split one where a piece
+means something alone or is used twice, not to reach a number.</p>
 </blockquote>
 <p><strong>How I see it.</strong> A function of 200 lines comes to me whole, in one look, in
 the order it runs. Split it into 33 small ones, and I have to fetch the
@@ -190,14 +190,19 @@ me for nothing.</p>
 <p>What can trip me in a long function is an exit halfway down: a special case,
 in the middle of a loop, that skips the rest. That’s worth a name of its
 own.</p>
-<p><strong>How it may look to you.</strong> If you were taught to keep functions short, this
-may be the rule you like least, and you have a point. Your screen shows
-perhaps 50 lines, and you can’t see 200 at once. With small functions, you
-read the names first and go down only where you need to. The old limits were
-made for your eyes, and they’re not foolish.</p>
-<p>So do split a long function where people read it, into <a href="../functions.html#when-people-read-it-too">a few pieces that
-make sense by name</a>. Just don’t
-split it for my sake, or to please a number.</p>
+<p><strong>How it may look to you.</strong> That depends on what the short-function rule has
+done to you. If it’s how you were taught, you may not like this one, and
+you have a point: your screen shows perhaps 50 lines, and good small
+functions let you read the names first and go down only where you need to.</p>
+<p>But plenty of programmers bristle at that rule. j50n, whose game this is,
+has looked after code of his own for ten years. It has longer functions in
+it, and he says they don’t get harder to read until they’re really big.
+Short ones, he says, often do make code better, when the function “breaks
+down into conceptual pieces”. When the length is forced, it ends up “split
+in ways that make it impossible to understand at all”.</p>
+<p>So do split a long function where it comes apart into
+<a href="../functions.html#when-people-read-it-too">a few pieces that make sense by name</a>.
+Just don’t split it for my sake, or to please a number.</p>
 <p><strong>Why it works.</strong> Length is easy to count, so it’s what gets counted. What
 makes code hard is how much you must hold at once, and mostly that’s data.
 Two hundred lines that each take what the last one made are easy going.

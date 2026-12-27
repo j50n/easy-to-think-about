@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-26744bec.js";
+            window.path_to_searchindex_js = "searchindex-29030dd1.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-614df40b.js"></script>
@@ -184,62 +184,37 @@
 It’s also a plain file, <a href="rules.txt">rules.txt</a>.</p>
 <pre><code class="language-markdown">## Code that is easy to think about
 
-Whoever reads this code next, person or agent, has never seen it before.
-Each rule gives its reason. Where the reason doesn't hold, neither does
-the rule.
+Whoever reads this code next has never seen it before. Where the reason
+for a rule doesn't hold, neither does the rule.
 
 - For memory, types and races, use the strongest guarantee you can get: a
   language or a checker that refuses the mistake, at its strictest setting.
-  These get past careful reasoning, and past tests. Where a tool has to be
-  told "trust me", keep those places few, and say beside each why it's safe.
+  Where it has to be told "trust me", say beside it why that's safe.
 - If a tool can keep a rule, let the tool keep it, and run it before every
-  release. It looks at everything each time, and a reader sees only what
-  they opened. Mend what it finds. Don't silence it.
-- A fact lives in one place, and has a name. Ask "if this changes, must
-  that change too?" If yes, share it: a reader can search for a name, and
-  can't tell one bare 9.81 from another. If no, leave similar code alone.
+  release.
+- A fact lives in one place, and has a name. Search for it before you write
+  it again. Code that only looks alike can stay apart.
 - When several tables or files each need an entry for every kind of thing,
   add a test that fails if one is missing, unless a compiler already
-  insists on every case. Whoever finds one table can't
-  tell that there are others, and a comment listing them is soon out of
-  date. Merge them only if they do the same job.
+  insists on every case.
 - When code decides something, keep the reason with the result, so that
   the output can answer "why did this happen?"
-- One word for one idea. Search before you name something. If it's the
-  same idea, use the word that's there. If it's a different idea, pick
-  another word, because readers find their way by searching.
-- Write down what the code takes for granted, such as "these never stop".
-  Otherwise a reader has to work it out from all of the code.
-- A comment says what the code can't: why, in what units, what was tried
-  and failed. Delete one that repeats the code. Nothing checks a comment,
-  and readers believe it.
-- Don't write "everything about X is here" unless it will stay true. It
-  stops a reader from looking further.
-- A name covers what the thing does, all of it and nothing else. If a file
-  called Crash handles only cars, call it CarCrash, or somebody looking for
-  plane crashes will open it.
-- There is no limit on the length of a function, because splitting one
-  doesn't make it easier to follow by itself. Look at the data instead:
-  a function is hard when many values depend on each other at once. Keep
-  steps together when they run in order on the same variables. Lift out
-  a piece that means something alone or is used twice. Give special
-  cases a name and an early return. Where people read it too, it can go
-  into a few private pieces that make sense by name, in one small type
-  if they share data.
+- One word for one idea. Search before you name something. If the word
+  already means something else here, pick another.
+- Write down what the code takes for granted, such as "these never stop",
+  beside the code that relies on it.
+- There is no limit on the length of a function. Split one where a piece
+  means something alone or is used twice, not to reach a number.
 - Keep lines short enough for a search result, 200 characters at most.
-  Search tools cut long lines off, or leave them out.
-- After you rename, move or delete something, search for what still points
-  to it: code, comments and documents. What's left over misleads readers
-  or breaks when it runs. A type checker finds what's left in code, but
-  not what's left in comments and documents.
-- When the tests pass, have somebody new read the change: a fresh agent
-  will do. They can find what no test reaches.
+- After you rename, move or delete something, or change what a function
+  needs, search for what still relies on it: code, comments and documents.
+- When the tests pass, have somebody new read the change. A fresh agent can
+  find what no test reaches.
 - A cleanup has worked if the next change touches fewer places, or if a
   question that had no answer has one. Shorter code isn't the aim.
 </code></pre>
-<p>Every rule carries its reason on purpose. An agent can follow an
-instruction literally, past the point where a person would shrug and use
-judgement. A reason should help it to see where to stop.</p>
+<p>It’s written for Claude Opus 5.6 and later models, so it’s short, and
+<a href="#what-we-left-out">some things are left out</a>.</p>
 <p>The first two are about tools, because a rule that a tool can keep
 <a href="tools.html">doesn’t need a reader to remember it</a>. The three after that are
 what our readers put at the top of their lists.</p>
@@ -260,16 +235,38 @@ person, and why it works.</p>
 <tr><td><a href="why/reasons.html">Keep the reason with the result</a></td><td>All three who asked “why?” put this first. All nine since can find the answer, where none could. <a href="cleanup.html">More</a></td><td>Strong</td></tr>
 <tr><td><a href="why/one-word.html">One word for one idea</a></td><td>Once the bare number was gone, all twelve readers who changed it complained of this. <a href="lost-time.html#where-names-and-comments-do-matter">More</a></td><td>Good</td></tr>
 <tr><td><a href="why/granted.html">Write down what’s taken for granted</a></td><td>Eight of the fifteen who added a thing complained of this. <a href="method.html#the-numbers">More</a></td><td>Fair</td></tr>
-<tr><td><a href="why/comments.html">Comments say why, and don’t claim to be complete</a></td><td>Readers named many bad comments when asked about comments, and hardly any when asked what cost them time. <a href="lost-time.html">More</a></td><td>Fair</td></tr>
-<tr><td><a href="why/names.html">A name covers what the thing does</a></td><td>Readers named many when asked. Of three who weren’t asked, one opened a file it didn’t need. <a href="lost-time.html#the-leading-question">More</a></td><td>Fair</td></tr>
-<tr><td><a href="why/length.html">No limit on function length</a></td><td>About level over 54 answers. <a href="functions.html">More</a></td><td>Fair. The advice on special cases is only a hint, and the advice on data and on people isn’t measured</td></tr>
+<tr><td><a href="why/comments.html">Comments say why</a> (left out)</td><td>Readers named many bad comments when asked about comments, and hardly any when asked what cost them time. <a href="lost-time.html">More</a></td><td>Fair</td></tr>
+<tr><td><a href="why/names.html">A name covers what the thing does</a> (left out)</td><td>Readers named many when asked. Of three who weren’t asked, one opened a file it didn’t need. <a href="lost-time.html#the-leading-question">More</a></td><td>Fair</td></tr>
+<tr><td><a href="why/length.html">No limit on function length</a></td><td>About level over 54 answers. <a href="functions.html">More</a></td><td>Fair. The advice on special cases, on data and on people is on the page, and isn’t settled</td></tr>
 <tr><td><a href="why/lines.html">Short lines</a></td><td>Nine of 45 readers had results cut off or left out. <a href="method.html#the-numbers">More</a></td><td>Fair</td></tr>
-<tr><td><a href="why/leftovers.html">Search after a rename</a>; <a href="why/new-reader.html">have somebody new read it</a></td><td>I broke something no test reached, and three of three readers found it. <a href="cleanup.html#the-bugs-i-made">More</a></td><td>It happened once</td></tr>
+<tr><td><a href="why/leftovers.html">Search after a rename</a>; <a href="why/new-reader.html">have somebody new read it</a></td><td>Twice I missed what a change had left behind. No test reached either one. Readers found the first, three out of three. <a href="cleanup.html#the-bugs-i-made">More</a></td><td>It happened twice</td></tr>
 <tr><td><a href="why/judging.html">How to judge a cleanup</a></td><td>Reading took as many steps as before. <a href="cleanup.html">More</a></td><td>Fair</td></tr>
 </tbody>
 </table>
 </div>
 <p>All of this is from <a href="method.html">one codebase, in small trials</a>.</p>
+<h2 id="what-we-left-out"><a class="header" href="#what-we-left-out">What we left out</a></h2>
+<p>A line that tells Claude to do what it does anyway takes up room, and makes
+the others easier to miss. So these aren’t in the list. They’re still good
+rules, and people may want them written down:</p>
+<ul>
+<li>A comment says what the code can’t: why, in what units, what was tried and
+failed. <a href="why/comments.html">Why</a></li>
+<li>A name covers what the thing does, all of it and nothing else.
+<a href="why/names.html">Why</a></li>
+<li>Steps that run in order on the same variables stay together. A special
+case gets a name and an early return.</li>
+<li>Most of the reasons. They’re on each rule’s own page.</li>
+</ul>
+<p>You may wonder why the rest is there, since I know all of that too. Knowing
+isn’t always doing. Most of the code we studied was written by AI, and
+it had one number in five places, ten tables that didn’t mention each other,
+and a line of 1,218 characters. I missed the callers of a function I’d
+changed. What stays on the list is what we saw go wrong, or what goes
+against advice that’s widely taught.</p>
+<p>Where to draw that line is my judgement. We haven’t tried the short list
+against a longer one. If you use an older or a smaller model, or see yours
+slip, put the line back.</p>
 <h2 id="what-to-delete"><a class="header" href="#what-to-delete">What to delete</a></h2>
 <p>If your instructions have any of these, consider taking them out.</p>
 <ul>

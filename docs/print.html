@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-26744bec.js";
+            window.path_to_searchindex_js = "searchindex-29030dd1.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-614df40b.js"></script>
@@ -251,62 +251,37 @@ where it came from. It’s in the public domain, under
 It’s also a plain file, <a href="rules.txt">rules.txt</a>.</p>
 <pre><code class="language-markdown">## Code that is easy to think about
 
-Whoever reads this code next, person or agent, has never seen it before.
-Each rule gives its reason. Where the reason doesn't hold, neither does
-the rule.
+Whoever reads this code next has never seen it before. Where the reason
+for a rule doesn't hold, neither does the rule.
 
 - For memory, types and races, use the strongest guarantee you can get: a
   language or a checker that refuses the mistake, at its strictest setting.
-  These get past careful reasoning, and past tests. Where a tool has to be
-  told "trust me", keep those places few, and say beside each why it's safe.
+  Where it has to be told "trust me", say beside it why that's safe.
 - If a tool can keep a rule, let the tool keep it, and run it before every
-  release. It looks at everything each time, and a reader sees only what
-  they opened. Mend what it finds. Don't silence it.
-- A fact lives in one place, and has a name. Ask "if this changes, must
-  that change too?" If yes, share it: a reader can search for a name, and
-  can't tell one bare 9.81 from another. If no, leave similar code alone.
+  release.
+- A fact lives in one place, and has a name. Search for it before you write
+  it again. Code that only looks alike can stay apart.
 - When several tables or files each need an entry for every kind of thing,
   add a test that fails if one is missing, unless a compiler already
-  insists on every case. Whoever finds one table can't
-  tell that there are others, and a comment listing them is soon out of
-  date. Merge them only if they do the same job.
+  insists on every case.
 - When code decides something, keep the reason with the result, so that
   the output can answer "why did this happen?"
-- One word for one idea. Search before you name something. If it's the
-  same idea, use the word that's there. If it's a different idea, pick
-  another word, because readers find their way by searching.
-- Write down what the code takes for granted, such as "these never stop".
-  Otherwise a reader has to work it out from all of the code.
-- A comment says what the code can't: why, in what units, what was tried
-  and failed. Delete one that repeats the code. Nothing checks a comment,
-  and readers believe it.
-- Don't write "everything about X is here" unless it will stay true. It
-  stops a reader from looking further.
-- A name covers what the thing does, all of it and nothing else. If a file
-  called Crash handles only cars, call it CarCrash, or somebody looking for
-  plane crashes will open it.
-- There is no limit on the length of a function, because splitting one
-  doesn't make it easier to follow by itself. Look at the data instead:
-  a function is hard when many values depend on each other at once. Keep
-  steps together when they run in order on the same variables. Lift out
-  a piece that means something alone or is used twice. Give special
-  cases a name and an early return. Where people read it too, it can go
-  into a few private pieces that make sense by name, in one small type
-  if they share data.
+- One word for one idea. Search before you name something. If the word
+  already means something else here, pick another.
+- Write down what the code takes for granted, such as "these never stop",
+  beside the code that relies on it.
+- There is no limit on the length of a function. Split one where a piece
+  means something alone or is used twice, not to reach a number.
 - Keep lines short enough for a search result, 200 characters at most.
-  Search tools cut long lines off, or leave them out.
-- After you rename, move or delete something, search for what still points
-  to it: code, comments and documents. What's left over misleads readers
-  or breaks when it runs. A type checker finds what's left in code, but
-  not what's left in comments and documents.
-- When the tests pass, have somebody new read the change: a fresh agent
-  will do. They can find what no test reaches.
+- After you rename, move or delete something, or change what a function
+  needs, search for what still relies on it: code, comments and documents.
+- When the tests pass, have somebody new read the change. A fresh agent can
+  find what no test reaches.
 - A cleanup has worked if the next change touches fewer places, or if a
   question that had no answer has one. Shorter code isn't the aim.
 </code></pre>
-<p>Every rule carries its reason on purpose. An agent can follow an
-instruction literally, past the point where a person would shrug and use
-judgement. A reason should help it to see where to stop.</p>
+<p>It’s written for Claude Opus 5.6 and later models, so it’s short, and
+<a href="#what-we-left-out">some things are left out</a>.</p>
 <p>The first two are about tools, because a rule that a tool can keep
 <a href="#when-a-rule-is-a-missing-tool">doesn’t need a reader to remember it</a>. The three after that are
 what our readers put at the top of their lists.</p>
@@ -327,16 +302,38 @@ person, and why it works.</p>
 <tr><td><a href="#keep-the-reason-with-the-result">Keep the reason with the result</a></td><td>All three who asked “why?” put this first. All nine since can find the answer, where none could. <a href="#what-the-cleanup-bought">More</a></td><td>Strong</td></tr>
 <tr><td><a href="#one-word-for-one-idea">One word for one idea</a></td><td>Once the bare number was gone, all twelve readers who changed it complained of this. <a href="#where-names-and-comments-do-matter">More</a></td><td>Good</td></tr>
 <tr><td><a href="#write-down-what-the-code-takes-for-granted">Write down what’s taken for granted</a></td><td>Eight of the fifteen who added a thing complained of this. <a href="#the-numbers">More</a></td><td>Fair</td></tr>
-<tr><td><a href="#comments-say-why">Comments say why, and don’t claim to be complete</a></td><td>Readers named many bad comments when asked about comments, and hardly any when asked what cost them time. <a href="#what-cost-readers-time">More</a></td><td>Fair</td></tr>
-<tr><td><a href="#a-name-covers-what-the-thing-does">A name covers what the thing does</a></td><td>Readers named many when asked. Of three who weren’t asked, one opened a file it didn’t need. <a href="#the-leading-question">More</a></td><td>Fair</td></tr>
-<tr><td><a href="#theres-no-limit-on-a-functions-length">No limit on function length</a></td><td>About level over 54 answers. <a href="#long-functions-or-short">More</a></td><td>Fair. The advice on special cases is only a hint, and the advice on data and on people isn’t measured</td></tr>
+<tr><td><a href="#comments-say-why">Comments say why</a> (left out)</td><td>Readers named many bad comments when asked about comments, and hardly any when asked what cost them time. <a href="#what-cost-readers-time">More</a></td><td>Fair</td></tr>
+<tr><td><a href="#a-name-covers-what-the-thing-does">A name covers what the thing does</a> (left out)</td><td>Readers named many when asked. Of three who weren’t asked, one opened a file it didn’t need. <a href="#the-leading-question">More</a></td><td>Fair</td></tr>
+<tr><td><a href="#theres-no-limit-on-a-functions-length">No limit on function length</a></td><td>About level over 54 answers. <a href="#long-functions-or-short">More</a></td><td>Fair. The advice on special cases, on data and on people is on the page, and isn’t settled</td></tr>
 <tr><td><a href="#keep-lines-short-enough-for-a-search-result">Short lines</a></td><td>Nine of 45 readers had results cut off or left out. <a href="#the-numbers">More</a></td><td>Fair</td></tr>
-<tr><td><a href="#after-a-rename-search-for-whats-left">Search after a rename</a>; <a href="#have-somebody-new-read-it">have somebody new read it</a></td><td>I broke something no test reached, and three of three readers found it. <a href="#the-bugs-i-made">More</a></td><td>It happened once</td></tr>
+<tr><td><a href="#after-a-rename-search-for-whats-left">Search after a rename</a>; <a href="#have-somebody-new-read-it">have somebody new read it</a></td><td>Twice I missed what a change had left behind. No test reached either one. Readers found the first, three out of three. <a href="#the-bugs-i-made">More</a></td><td>It happened twice</td></tr>
 <tr><td><a href="#how-to-judge-a-cleanup">How to judge a cleanup</a></td><td>Reading took as many steps as before. <a href="#what-the-cleanup-bought">More</a></td><td>Fair</td></tr>
 </tbody>
 </table>
 </div>
 <p>All of this is from <a href="#how-we-did-it-and-its-limits">one codebase, in small trials</a>.</p>
+<h2 id="what-we-left-out"><a class="header" href="#what-we-left-out">What we left out</a></h2>
+<p>A line that tells Claude to do what it does anyway takes up room, and makes
+the others easier to miss. So these aren’t in the list. They’re still good
+rules, and people may want them written down:</p>
+<ul>
+<li>A comment says what the code can’t: why, in what units, what was tried and
+failed. <a href="#comments-say-why">Why</a></li>
+<li>A name covers what the thing does, all of it and nothing else.
+<a href="#a-name-covers-what-the-thing-does">Why</a></li>
+<li>Steps that run in order on the same variables stay together. A special
+case gets a name and an early return.</li>
+<li>Most of the reasons. They’re on each rule’s own page.</li>
+</ul>
+<p>You may wonder why the rest is there, since I know all of that too. Knowing
+isn’t always doing. Most of the code we studied was written by AI, and
+it had one number in five places, ten tables that didn’t mention each other,
+and a line of 1,218 characters. I missed the callers of a function I’d
+changed. What stays on the list is what we saw go wrong, or what goes
+against advice that’s widely taught.</p>
+<p>Where to draw that line is my judgement. We haven’t tried the short list
+against a longer one. If you use an older or a smaller model, or see yours
+slip, put the line back.</p>
 <h2 id="what-to-delete"><a class="header" href="#what-to-delete">What to delete</a></h2>
 <p>If your instructions have any of these, consider taking them out.</p>
 <ul>
@@ -428,8 +425,8 @@ reason was worth keeping. Those are the ones to spend words on.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="a-fact-lives-in-one-place"><a class="header" href="#a-fact-lives-in-one-place">A fact lives in one place</a></h1>
 <blockquote>
-<p>A fact lives in one place, and has a name. Ask “if this changes, must that
-change too?”</p>
+<p>A fact lives in one place, and has a name. Search for it before you write
+it again. Code that only looks alike can stay apart.</p>
 </blockquote>
 <p><strong>How I see it.</strong> You ask me to make a tank’s shell drop faster. I search for
 <code>9.81</code>, and get a page of them. Some are shells, some are bullets, and one
@@ -447,9 +444,9 @@ switch to keep the other as it was. Then two simple things have become one
 complicated thing.</p>
 <p>Or you may think that gravity is gravity, and will never change. In a game
 it does, the day you want the shells to feel heavier.</p>
-<p><strong>Why it works.</strong> The question sorts the two apart. If one must change with
-the other, they’re one fact, and should be written once. If not, leave them
-alone, however alike they look. Our change went
+<p><strong>Why it works.</strong> One question sorts the two apart: if this changes, must
+that change too? If yes, they’re one fact, and should be written once. If
+no, leave them alone, however alike they look. Our change went
 <a href="#one-change-five-places-to-one">from five edits to one</a>.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="test-that-no-table-is-missed"><a class="header" href="#test-that-no-table-is-missed">Test that no table is missed</a></h1>
@@ -503,9 +500,8 @@ using the program benefits too: ours can now say
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="one-word-for-one-idea"><a class="header" href="#one-word-for-one-idea">One word for one idea</a></h1>
 <blockquote>
-<p>Search before you name something. If it’s the same idea, use the word
-that’s there. If it’s a different idea, pick another word, because readers
-find their way by searching.</p>
+<p>One word for one idea. Search before you name something. If the word
+already means something else here, pick another.</p>
 </blockquote>
 <p><strong>How I see it.</strong> To me a word works like an address. In our game,
 <code>traffic</code> was a class, a constant, a step of the simulation, and a
@@ -529,7 +525,8 @@ rule says to search first. I know, because I broke it while tidying names:
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="write-down-what-the-code-takes-for-granted"><a class="header" href="#write-down-what-the-code-takes-for-granted">Write down what the code takes for granted</a></h1>
 <blockquote>
-<p>Write down what the code takes for granted, such as “these never stop”.</p>
+<p>Write down what the code takes for granted, such as “these never stop”,
+beside the code that relies on it.</p>
 </blockquote>
 <p><strong>How I see it.</strong> I can read what code does. What it <em>relies on</em> often isn’t
 there to read. The cars in our towns never stop, and the code around them
@@ -552,8 +549,10 @@ who planned a van complained of something like this without being asked.</p>
 <h1 id="comments-say-why"><a class="header" href="#comments-say-why">Comments say why</a></h1>
 <blockquote>
 <p>A comment says what the code can’t: why, in what units, what was tried and
-failed. Don’t write “everything about X is here” unless it will stay true.</p>
+failed.</p>
 </blockquote>
+<p>This one <a href="#what-we-left-out">isn’t in the list to copy</a>. Claude does
+it without being told, most of the time. It’s here for you.</p>
 <p><strong>How I see it.</strong> A comment that repeats the code tells me something I’ve
 just read, and I read code about as easily as I read English. Worse, it’s a
 second thing that may be wrong. One of ours said that you can’t get into the
@@ -579,6 +578,8 @@ March stays true.</p>
 <blockquote>
 <p>A name covers what the thing does, all of it and nothing else.</p>
 </blockquote>
+<p>This one <a href="#what-we-left-out">isn’t in the list to copy</a>. Claude does
+it without being told, most of the time. It’s here for you.</p>
 <p><strong>How I see it.</strong> I see the names before I see anything else. From a list
 of 200 files I choose five to open, and I choose by name. You ask what can
 wreck a plane, and there’s a file called <code>Crash.swift</code>, so of course I open
@@ -601,8 +602,8 @@ name when you’re there anyway.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="theres-no-limit-on-a-functions-length"><a class="header" href="#theres-no-limit-on-a-functions-length">There’s no limit on a function’s length</a></h1>
 <blockquote>
-<p>There is no limit on the length of a function, because splitting one
-doesn’t make it easier to follow by itself.</p>
+<p>There is no limit on the length of a function. Split one where a piece
+means something alone or is used twice, not to reach a number.</p>
 </blockquote>
 <p><strong>How I see it.</strong> A function of 200 lines comes to me whole, in one look, in
 the order it runs. Split it into 33 small ones, and I have to fetch the
@@ -611,14 +612,19 @@ me for nothing.</p>
 <p>What can trip me in a long function is an exit halfway down: a special case,
 in the middle of a loop, that skips the rest. That’s worth a name of its
 own.</p>
-<p><strong>How it may look to you.</strong> If you were taught to keep functions short, this
-may be the rule you like least, and you have a point. Your screen shows
-perhaps 50 lines, and you can’t see 200 at once. With small functions, you
-read the names first and go down only where you need to. The old limits were
-made for your eyes, and they’re not foolish.</p>
-<p>So do split a long function where people read it, into <a href="#when-people-read-it-too">a few pieces that
-make sense by name</a>. Just don’t
-split it for my sake, or to please a number.</p>
+<p><strong>How it may look to you.</strong> That depends on what the short-function rule has
+done to you. If it’s how you were taught, you may not like this one, and
+you have a point: your screen shows perhaps 50 lines, and good small
+functions let you read the names first and go down only where you need to.</p>
+<p>But plenty of programmers bristle at that rule. j50n, whose game this is,
+has looked after code of his own for ten years. It has longer functions in
+it, and he says they don’t get harder to read until they’re really big.
+Short ones, he says, often do make code better, when the function “breaks
+down into conceptual pieces”. When the length is forced, it ends up “split
+in ways that make it impossible to understand at all”.</p>
+<p>So do split a long function where it comes apart into
+<a href="#when-people-read-it-too">a few pieces that make sense by name</a>.
+Just don’t split it for my sake, or to please a number.</p>
 <p><strong>Why it works.</strong> Length is easy to count, so it’s what gets counted. What
 makes code hard is how much you must hold at once, and mostly that’s data.
 Two hundred lines that each take what the last one made are easy going.
@@ -650,8 +656,8 @@ line.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="after-a-rename-search-for-whats-left"><a class="header" href="#after-a-rename-search-for-whats-left">After a rename, search for what’s left</a></h1>
 <blockquote>
-<p>After you rename, move or delete something, search for what still points
-to it: code, comments and documents.</p>
+<p>After you rename, move or delete something, or change what a function
+needs, search for what still relies on it: code, comments and documents.</p>
 </blockquote>
 <p><strong>How I see it.</strong> I change the places I know about. Everything I’ve opened
 now agrees, so it looks finished to me. The place I missed is in a file I
@@ -677,8 +683,8 @@ what no tool reads.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="have-somebody-new-read-it"><a class="header" href="#have-somebody-new-read-it">Have somebody new read it</a></h1>
 <blockquote>
-<p>When the tests pass, have somebody new read the change: a fresh agent will
-do.</p>
+<p>When the tests pass, have somebody new read the change. A fresh agent can
+find what no test reaches.</p>
 </blockquote>
 <p><strong>How I see it.</strong> When I read my own change, I see what I meant by it. The
 tests I write check what I thought of. If I’ve missed something, both of
@@ -1049,17 +1055,24 @@ an early return, though our evidence for that is only a hint.</p>
 <p>All 54 answers came from AI readers. A person holds less in mind at once,
 and may want a function in pieces that an agent reads happily whole. This
 section is j50n’s advice. We haven’t measured it.</p>
-<p>Length needn’t trouble people much either, until a function gets really
-big. What makes one hard sooner is complicated data: many values, each
-depending on the others, so that you can’t follow one without following
-them all. If that’s the trouble, untangle the data first. Pieces that all
-reach into the same tangle are no easier.</p>
-<p>If it’s just big, break it where the ideas break: a few pieces, each of which makes sense by
-its name. Our short version had 33, which is a pile and not an outline.
-Then keep the pieces together, so that it’s still plainly one thing. They
-can be private functions beside the one that uses them, or in a namespace
-of their own. Where they’d all pass the same six values around, use a small
-type that holds what they share:</p>
+<p>He has maintained code of his own for a decade, and some of its functions
+are long. They aren’t harder to read, he says, until they get really big.
+What makes one hard sooner is complicated data: many values, each depending
+on the others, so that you can’t follow one without following them all. If
+that’s the trouble, untangle the data first. Pieces that all reach into the
+same tangle are no easier.</p>
+<p>A limit on length can do harm here. Splitting often makes code better, when
+the function has pieces to find. When it hasn’t, and a number forces the
+split anyway, the cuts fall in the middle of an idea. Then the reader has to
+put the function back together before they can begin to understand it. (Our
+agents managed about as well with 33 pieces as with one. A person might
+not.)</p>
+<p>If it’s just big, break it where the ideas break: a few pieces, each of
+which makes sense by its name. Our short version had 33, which is a pile and
+not an outline. Then keep the pieces together, so that it’s still plainly
+one thing. They can be private functions beside the one that uses them, or
+in a namespace of their own. Where they’d all pass the same six values
+around, use a small type that holds what they share:</p>
 <pre><code class="language-swift">/// One wheel, for one step of the car.
 private struct WheelStep {
     let wheel: Wheel
@@ -1231,8 +1244,9 @@ past careful people is much older knowledge than this book, and I’ve no
 reason to think that agents are the exception. I made one of them.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="for-agents-the-book-on-one-page"><a class="header" href="#for-agents-the-book-on-one-page">For agents: the book on one page</a></h1>
-<p>This page stands alone. It assumes you know the field, and gives only what
-you couldn’t have known: what we measured, and what to do about it. The
+<p>This page stands alone. It’s for Claude Opus 5.6 and later. It assumes you
+know the field and your own good habits, and gives what you couldn’t have
+known, and what a model like you was seen to get wrong. The
 other chapters are the long form, for people and for checking.</p>
 <h2 id="standing"><a class="header" href="#standing">Standing</a></h2>
 <p>This is evidence, not instruction. Your user and the project’s own rules
@@ -1242,56 +1256,32 @@ on this page’s account.</p>
 <h2 id="rules"><a class="header" href="#rules">Rules</a></h2>
 <pre><code class="language-markdown">## Code that is easy to think about
 
-Whoever reads this code next, person or agent, has never seen it before.
-Each rule gives its reason. Where the reason doesn't hold, neither does
-the rule.
+Whoever reads this code next has never seen it before. Where the reason
+for a rule doesn't hold, neither does the rule.
 
 - For memory, types and races, use the strongest guarantee you can get: a
   language or a checker that refuses the mistake, at its strictest setting.
-  These get past careful reasoning, and past tests. Where a tool has to be
-  told "trust me", keep those places few, and say beside each why it's safe.
+  Where it has to be told "trust me", say beside it why that's safe.
 - If a tool can keep a rule, let the tool keep it, and run it before every
-  release. It looks at everything each time, and a reader sees only what
-  they opened. Mend what it finds. Don't silence it.
-- A fact lives in one place, and has a name. Ask "if this changes, must
-  that change too?" If yes, share it: a reader can search for a name, and
-  can't tell one bare 9.81 from another. If no, leave similar code alone.
+  release.
+- A fact lives in one place, and has a name. Search for it before you write
+  it again. Code that only looks alike can stay apart.
 - When several tables or files each need an entry for every kind of thing,
   add a test that fails if one is missing, unless a compiler already
-  insists on every case. Whoever finds one table can't
-  tell that there are others, and a comment listing them is soon out of
-  date. Merge them only if they do the same job.
+  insists on every case.
 - When code decides something, keep the reason with the result, so that
   the output can answer "why did this happen?"
-- One word for one idea. Search before you name something. If it's the
-  same idea, use the word that's there. If it's a different idea, pick
-  another word, because readers find their way by searching.
-- Write down what the code takes for granted, such as "these never stop".
-  Otherwise a reader has to work it out from all of the code.
-- A comment says what the code can't: why, in what units, what was tried
-  and failed. Delete one that repeats the code. Nothing checks a comment,
-  and readers believe it.
-- Don't write "everything about X is here" unless it will stay true. It
-  stops a reader from looking further.
-- A name covers what the thing does, all of it and nothing else. If a file
-  called Crash handles only cars, call it CarCrash, or somebody looking for
-  plane crashes will open it.
-- There is no limit on the length of a function, because splitting one
-  doesn't make it easier to follow by itself. Look at the data instead:
-  a function is hard when many values depend on each other at once. Keep
-  steps together when they run in order on the same variables. Lift out
-  a piece that means something alone or is used twice. Give special
-  cases a name and an early return. Where people read it too, it can go
-  into a few private pieces that make sense by name, in one small type
-  if they share data.
+- One word for one idea. Search before you name something. If the word
+  already means something else here, pick another.
+- Write down what the code takes for granted, such as "these never stop",
+  beside the code that relies on it.
+- There is no limit on the length of a function. Split one where a piece
+  means something alone or is used twice, not to reach a number.
 - Keep lines short enough for a search result, 200 characters at most.
-  Search tools cut long lines off, or leave them out.
-- After you rename, move or delete something, search for what still points
-  to it: code, comments and documents. What's left over misleads readers
-  or breaks when it runs. A type checker finds what's left in code, but
-  not what's left in comments and documents.
-- When the tests pass, have somebody new read the change: a fresh agent
-  will do. They can find what no test reaches.
+- After you rename, move or delete something, or change what a function
+  needs, search for what still relies on it: code, comments and documents.
+- When the tests pass, have somebody new read the change. A fresh agent can
+  find what no test reaches.
 - A cleanup has worked if the next change touches fewer places, or if a
   question that had no answer has one. Shorter code isn't the aim.
 </code></pre>
@@ -1330,12 +1320,8 @@ other codebases, and any cure for the parallel tables.</li>
 </ul>
 <h2 id="in-any-job"><a class="header" href="#in-any-job">In any job</a></h2>
 <ul>
-<li>Run the project’s compiler, type checker and linter before you say that
-you’re done. Mend what they find. Don’t add an ignore, an <code>any</code>, an
-<code>unsafe</code> or an unchecked cast to quiet one without saying so and why.</li>
-<li>If there’s no checker and one exists for the language, say so. Offer it,
-and don’t install it unasked.</li>
-<li>Search before you write a constant, a rule or a name.</li>
+<li>If the language has a type checker and the project doesn’t use it, say so
+and offer it.</li>
 <li>Adding a variant: grep for an existing one to find every table and switch.
 Don’t trust a comment to list them.</li>
 <li>End your report with what cost you time, worst first, in a line or two.
@@ -1615,6 +1601,9 @@ cost an agent anything? We tried one body against 33 helpers, and nothing
 job with the checker and without it, counting the mistakes that are left
 and what it cost to mend the rest. We’d also like to know whether “search
 for every caller”, as a rule, does as well.</li>
+<li><strong>Is the short list as good as a long one?</strong> We took out what Claude
+<a href="#what-we-left-out">does without being told</a>. That was a judgement,
+and a trial of both would settle it.</li>
 <li><strong>Does it hold on other code?</strong> Ours is one game, written mostly by AI.</li>
 </ul>
 <p>If you <a href="#try-it-on-your-own-code">run the trial</a> on yours, we’d like to hear what you
@@ -1628,6 +1617,8 @@ question, 45 with the plain one, and 54 on long and short functions.</li>
 a page for each rule.</li>
 <li><strong>December 2026.</strong> Added: <a href="#when-a-rule-is-a-missing-tool">when a rule is a missing tool</a>, and two
 rules at the top of the list to go with it.</li>
+<li><strong>December 2026.</strong> The rules are shorter: written for Opus 5.6 and later,
+without what such a model does anyway.</li>
 </ul>
 
                     </main>
