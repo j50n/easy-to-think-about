@@ -100,6 +100,46 @@ last rounds, all twelve readers who planned the van (six of them
 on their lists, and ten put them first. Nine added that the comment names
 only some of them. The comment had never been the problem.
 
+## We tried a cure
+
+Later that day we built the ice cream van for real, and joined up the
+tables on the page as we went. Two rows now hold what seven tables and
+switches had held: one for a car seen close to, and one for a car far off.
+
+Then ten new readers planned a farm tractor, five on the code from before
+the van and five on the code from after it. I'd written down what I
+expected. Half of it was wrong.
+
+- **The change got smaller.** On the page, a new vehicle needs an entry in
+  two places instead of seven.
+- **The complaint didn't go away.** Finding all the places was still first
+  on all ten lists. After the cure, readers complained about what we hadn't
+  joined up: the places in the engine, and a comment that names only some
+  of them.
+- **Nobody missed a table,** before or after. A careful reader finds them
+  all, and pays for it in searching.
+- **I had missed one.** The code that loads a saved game refused any vehicle
+  numbered above 4, and the van is number 5. In some games with the van in
+  them, the save wouldn't have loaded.
+
+```swift
+// 4 was the last make of car, on the day this was written.
+Make(rawValue: UInt8(r.count(4)))
+```
+
+A search for the name of any car goes straight past that 4. All five
+readers of the older code said it would have to change. I was the one doing
+the work, and I didn't see it. Four of the five who read the finished code
+reported it as a bug, though nobody had asked for bugs.
+
+So joining the tables is worth doing, and it isn't the whole cure. The rest
+is to leave no copy that the compiler can't see. That 4 should have been the
+list of makes itself, and then there would have been nothing to remember.
+
+The two versions differ by more than the tables. The later one also has a
+van in it, which is one more example to follow. So take this as a good look
+and not as proof.
+
 ## The bugs I made
 
 **A name.** I called the shell's gravity `falls`, and the next three

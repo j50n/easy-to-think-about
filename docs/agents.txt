@@ -50,7 +50,7 @@ for a rule doesn't hold, neither does the rule.
 ## Evidence
 
 One codebase: a game, 37k lines of Swift and 22k of JavaScript, mostly
-written by AI. 126 cold read-only sessions, all Claude (Opus 5.6; also Haiku
+written by AI. 136 cold read-only sessions, all Claude (Opus 5.6; also Haiku
 5.5 in the functions trial). Self-marked. Treat all of it as a prior, and
 the code in front of you as better evidence.
 
@@ -67,6 +67,11 @@ the code in front of you as better evidence.
 - **Overloaded words** (`shell`, `falls`): 12 of 12 complained once the
   duplicated constant was gone. A glossary didn't help (12 of 18 with one, 8
   of 18 without), because grep doesn't read it.
+- **Joining parallel tables** (n=10, tractor job). Places to edit on the page:
+  7 to 2. "Finding every place" stayed first on 10 of 10 lists, since engine
+  switches and literals remained. The author had missed `count(4)`, an enum's
+  size as a literal in the save decoder. 5 of 5 readers of the old code
+  listed it, and 4 of 5 of the new code reported it as a bug.
 - **Function length.** 207 lines against 16 plus 33 helpers, 54 answers: no
   clear difference. Hints only: named early returns helped with special
   cases, and one long body helped with tracing a bug.
@@ -79,13 +84,14 @@ the code in front of you as better evidence.
   unnoticed bug.
 - **Untested:** whether agents make fewer mistakes with a strict checker,
   whether these rules change what an agent writes, other models, people,
-  other codebases, and any cure for the parallel tables.
+  other codebases.
 
 ## In any job
 
 - If the language has a type checker and the project doesn't use it, say so
   and offer it.
-- Adding a variant: grep for an existing one to find every table and switch.
+- Adding a variant: grep for an existing one to find every table and switch,
+  and for the enum's size written as a literal.
   Don't trust a comment to list them.
 - End your report with what cost you time, worst first, in a line or two.
   You've just read the code cold, and that knowledge goes when you do.

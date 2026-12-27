@@ -36,7 +36,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-29030dd1.js";
+            window.path_to_searchindex_js = "../searchindex-720d76bd.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-614df40b.js"></script>
@@ -200,8 +200,11 @@ planned a van <a href="../cleanup.html#what-we-missed">complained that it left o
 into a message that says what’s missing and where. Nobody has to know about
 all the tables beforehand. If your language has a compiler that insists on
 every case being handled, that’s the same thing for nothing, so let it.</p>
-<p>This is the one cure on the list that we haven’t measured yet. The problem
-we’re sure of.</p>
+<p>We joined up some of our tables, and
+<a href="../cleanup.html#we-tried-a-cure">it helped, but it wasn’t the whole cure</a>.
+The place I missed was a bare <code>4</code> that meant “the last kind of car”. No
+search for a car finds that. Write such a limit so that it comes from the
+list itself, and it can’t fall behind.</p>
 
                     </main>
 

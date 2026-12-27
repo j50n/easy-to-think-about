@@ -24,5 +24,8 @@ into a message that says what's missing and where. Nobody has to know about
 all the tables beforehand. If your language has a compiler that insists on
 every case being handled, that's the same thing for nothing, so let it.
 
-This is the one cure on the list that we haven't measured yet. The problem
-we're sure of.
+We joined up some of our tables, and
+[it helped, but it wasn't the whole cure](../cleanup.md#we-tried-a-cure).
+The place I missed was a bare `4` that meant "the last kind of car". No
+search for a car finds that. Write such a limit so that it comes from the
+list itself, and it can't fall behind.

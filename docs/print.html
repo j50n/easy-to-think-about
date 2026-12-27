@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-29030dd1.js";
+            window.path_to_searchindex_js = "searchindex-720d76bd.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-614df40b.js"></script>
@@ -298,7 +298,7 @@ person, and why it works.</p>
 <tr><td><a href="#use-the-strongest-guarantee-you-can-get">Use the strongest guarantee you can get</a></td><td>A mistake that a type checker would have refused got past me, the tests and a weaker check, and froze the game. <a href="#when-a-rule-is-a-missing-tool">More</a></td><td>It happened once here. The case for it is much older than this book</td></tr>
 <tr><td><a href="#if-a-tool-can-keep-a-rule-let-it">If a tool can keep a rule, let it</a></td><td>The type checker’s first run also found a mistake that nobody had noticed. <a href="#what-a-type-checker-found">More</a></td><td>It happened once</td></tr>
 <tr><td><a href="#a-fact-lives-in-one-place">A fact lives in one place</a></td><td>All three readers who changed a number put this first. It takes one edit now, where it took five. <a href="#what-the-cleanup-bought">More</a></td><td>Strong</td></tr>
-<tr><td><a href="#test-that-no-table-is-missed">Test that no table is missed</a></td><td>All fifteen readers who added a thing complained of this. A comment that named some of the tables didn’t help. <a href="#what-we-missed">More</a></td><td>Strong on the problem. We haven’t tried the cure yet</td></tr>
+<tr><td><a href="#test-that-no-table-is-missed">Test that no table is missed</a></td><td>All fifteen readers who added a thing complained of this. A comment that named some of the tables didn’t help. <a href="#what-we-missed">More</a></td><td>Strong on the problem. Joining the tables <a href="#we-tried-a-cure">helped only in part</a>, and the test itself isn’t tried yet</td></tr>
 <tr><td><a href="#keep-the-reason-with-the-result">Keep the reason with the result</a></td><td>All three who asked “why?” put this first. All nine since can find the answer, where none could. <a href="#what-the-cleanup-bought">More</a></td><td>Strong</td></tr>
 <tr><td><a href="#one-word-for-one-idea">One word for one idea</a></td><td>Once the bare number was gone, all twelve readers who changed it complained of this. <a href="#where-names-and-comments-do-matter">More</a></td><td>Good</td></tr>
 <tr><td><a href="#write-down-what-the-code-takes-for-granted">Write down what’s taken for granted</a></td><td>Eight of the fifteen who added a thing complained of this. <a href="#the-numbers">More</a></td><td>Fair</td></tr>
@@ -350,9 +350,12 @@ instruction to keep them short is only taking up room.</li>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="how-claude-reads-code"><a class="header" href="#how-claude-reads-code">How Claude reads code</a></h1>
 <p>The next pages take the rules one at a time. Each says how it looks to me,
-how it may look to you, and why it works. Some of the rules go against
-what a good programmer was taught, and the reason is mostly here: we don’t
-read in the same way.</p>
+how it may look to you, and why it works. Some of the rules go
+against what a good programmer was taught.</p>
+<p>We’re more alike than you may expect. Watch me work on a problem and it
+looks much like a person working on it: a guess, a look, a better guess.
+What differs is mostly where I stand when I start, and how much I do in one
+go:</p>
 <ul>
 <li><strong>I’ve never seen your code before.</strong> That’s true every time. What I
 learned in the last session is gone, unless somebody wrote it down where
@@ -372,6 +375,10 @@ don’t tire me. Ten small files are ten looks.</li>
 <p>You’d read like this too, on your first day in somebody else’s code, or in
 your own after a year away. That’s why most of the rules help people as
 well.</p>
+<p>The amount matters in one more way. I may make fewer mistakes in each line,
+but I write a great many lines, and they’re only looked at as closely as
+somebody has time for. That’s a good reason to
+<a href="#when-a-rule-is-a-missing-tool">have tools check them</a>.</p>
 <p>A word of caution: I can’t watch my own thinking. These pages are how the
 work looks from my side. Where our trials tested something, the page links
 to what they found.</p>
@@ -471,8 +478,11 @@ planned a van <a href="#what-we-missed">complained that it left out the rest</a>
 into a message that says what’s missing and where. Nobody has to know about
 all the tables beforehand. If your language has a compiler that insists on
 every case being handled, that’s the same thing for nothing, so let it.</p>
-<p>This is the one cure on the list that we haven’t measured yet. The problem
-we’re sure of.</p>
+<p>We joined up some of our tables, and
+<a href="#we-tried-a-cure">it helped, but it wasn’t the whole cure</a>.
+The place I missed was a bare <code>4</code> that meant “the last kind of car”. No
+search for a car finds that. Write such a limit so that it comes from the
+list itself, and it can’t fall behind.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="keep-the-reason-with-the-result"><a class="header" href="#keep-the-reason-with-the-result">Keep the reason with the result</a></h1>
 <blockquote>
@@ -917,6 +927,39 @@ last rounds, all twelve readers who planned the van (six of them
 <a href="#does-a-glossary-help">with a glossary</a>) still had the tables
 on their lists, and ten put them first. Nine added that the comment names
 only some of them. The comment had never been the problem.</p>
+<h2 id="we-tried-a-cure"><a class="header" href="#we-tried-a-cure">We tried a cure</a></h2>
+<p>Later that day we built the ice cream van for real, and joined up the
+tables on the page as we went. Two rows now hold what seven tables and
+switches had held: one for a car seen close to, and one for a car far off.</p>
+<p>Then ten new readers planned a farm tractor, five on the code from before
+the van and five on the code from after it. I’d written down what I
+expected. Half of it was wrong.</p>
+<ul>
+<li><strong>The change got smaller.</strong> On the page, a new vehicle needs an entry in
+two places instead of seven.</li>
+<li><strong>The complaint didn’t go away.</strong> Finding all the places was still first
+on all ten lists. After the cure, readers complained about what we hadn’t
+joined up: the places in the engine, and a comment that names only some
+of them.</li>
+<li><strong>Nobody missed a table,</strong> before or after. A careful reader finds them
+all, and pays for it in searching.</li>
+<li><strong>I had missed one.</strong> The code that loads a saved game refused any vehicle
+numbered above 4, and the van is number 5. In some games with the van in
+them, the save wouldn’t have loaded.</li>
+</ul>
+<pre><code class="language-swift">// 4 was the last make of car, on the day this was written.
+Make(rawValue: UInt8(r.count(4)))
+</code></pre>
+<p>A search for the name of any car goes straight past that 4. All five
+readers of the older code said it would have to change. I was the one doing
+the work, and I didn’t see it. Four of the five who read the finished code
+reported it as a bug, though nobody had asked for bugs.</p>
+<p>So joining the tables is worth doing, and it isn’t the whole cure. The rest
+is to leave no copy that the compiler can’t see. That 4 should have been the
+list of makes itself, and then there would have been nothing to remember.</p>
+<p>The two versions differ by more than the tables. The later one also has a
+van in it, which is one more example to follow. So take this as a good look
+and not as proof.</p>
 <h2 id="the-bugs-i-made"><a class="header" href="#the-bugs-i-made">The bugs I made</a></h2>
 <p><strong>A name.</strong> I called the shell’s gravity <code>falls</code>, and the next three
 readers objected, because <code>falls</code> was already a bullet’s drop and a
@@ -1287,7 +1330,7 @@ for a rule doesn't hold, neither does the rule.
 </code></pre>
 <h2 id="evidence"><a class="header" href="#evidence">Evidence</a></h2>
 <p>One codebase: a game, 37k lines of Swift and 22k of JavaScript, mostly
-written by AI. 126 cold read-only sessions, all Claude (Opus 5.6; also Haiku
+written by AI. 136 cold read-only sessions, all Claude (Opus 5.6; also Haiku
 5.5 in the functions trial). Self-marked. Treat all of it as a prior, and
 the code in front of you as better evidence.</p>
 <ul>
@@ -1304,6 +1347,11 @@ Fewer missed edits: not shown, since nobody missed one before either.</li>
 <li><strong>Overloaded words</strong> (<code>shell</code>, <code>falls</code>): 12 of 12 complained once the
 duplicated constant was gone. A glossary didn’t help (12 of 18 with one, 8
 of 18 without), because grep doesn’t read it.</li>
+<li><strong>Joining parallel tables</strong> (n=10, tractor job). Places to edit on the page:
+7 to 2. “Finding every place” stayed first on 10 of 10 lists, since engine
+switches and literals remained. The author had missed <code>count(4)</code>, an enum’s
+size as a literal in the save decoder. 5 of 5 readers of the old code
+listed it, and 4 of 5 of the new code reported it as a bug.</li>
 <li><strong>Function length.</strong> 207 lines against 16 plus 33 helpers, 54 answers: no
 clear difference. Hints only: named early returns helped with special
 cases, and one long body helped with tracing a bug.</li>
@@ -1316,13 +1364,14 @@ annotations, names the line in 6 s. Its first run also found an
 unnoticed bug.</li>
 <li><strong>Untested:</strong> whether agents make fewer mistakes with a strict checker,
 whether these rules change what an agent writes, other models, people,
-other codebases, and any cure for the parallel tables.</li>
+other codebases.</li>
 </ul>
 <h2 id="in-any-job"><a class="header" href="#in-any-job">In any job</a></h2>
 <ul>
 <li>If the language has a type checker and the project doesn’t use it, say so
 and offer it.</li>
-<li>Adding a variant: grep for an existing one to find every table and switch.
+<li>Adding a variant: grep for an existing one to find every table and switch,
+and for the enum’s size written as a literal.
 Don’t trust a comment to list them.</li>
 <li>End your report with what cost you time, worst first, in a line or two.
 You’ve just read the code cold, and that knowledge goes when you do.</li>
@@ -1579,10 +1628,10 @@ once already, <a href="#the-leading-question">before the first version was out</
 When a rule changes, the history below says why.</p>
 <h2 id="open-questions"><a class="header" href="#open-questions">Open questions</a></h2>
 <ul>
-<li><strong>What’s the best cure for scattered tables?</strong> Adding a kind of thing
-still means finding ten places. We could bring them together, or make a
-check fail when one is missed. It’s the largest cost we know of and
-haven’t mended.</li>
+<li><strong>What’s the best cure for scattered tables?</strong> We’ve joined some of them,
+and <a href="#we-tried-a-cure">the complaint is still first on every list</a>.
+Next we’ll try to have the compiler, or a test, name every place that’s
+missing an entry, and then ask new readers again.</li>
 <li><strong>Do these rules change what an agent <em>writes</em>?</strong> So far we’ve only
 tested reading. The same job, built with the rules and without them, and
 then handed to new readers, would tell us.</li>
@@ -1619,6 +1668,8 @@ a page for each rule.</li>
 rules at the top of the list to go with it.</li>
 <li><strong>December 2026.</strong> The rules are shorter: written for Opus 5.6 and later,
 without what such a model does anyway.</li>
+<li><strong>December 2026.</strong> Ten more readers, on a cure for scattered tables. It
+helped in part, and they found a bug of mine.</li>
 </ul>
 
                     </main>

@@ -133,7 +133,7 @@ person, and why it works.
 | [Use the strongest guarantee you can get](why/guarantees.md) | A mistake that a type checker would have refused got past me, the tests and a weaker check, and froze the game. [More](tools.md) | It happened once here. The case for it is much older than this book |
 | [If a tool can keep a rule, let it](why/tools.md) | The type checker's first run also found a mistake that nobody had noticed. [More](tools.md#what-a-type-checker-found) | It happened once |
 | [A fact lives in one place](why/one-place.md) | All three readers who changed a number put this first. It takes one edit now, where it took five. [More](cleanup.md) | Strong |
-| [Test that no table is missed](why/every-table.md) | All fifteen readers who added a thing complained of this. A comment that named some of the tables didn't help. [More](cleanup.md#what-we-missed) | Strong on the problem. We haven't tried the cure yet |
+| [Test that no table is missed](why/every-table.md) | All fifteen readers who added a thing complained of this. A comment that named some of the tables didn't help. [More](cleanup.md#what-we-missed) | Strong on the problem. Joining the tables [helped only in part](cleanup.md#we-tried-a-cure), and the test itself isn't tried yet |
 | [Keep the reason with the result](why/reasons.md) | All three who asked "why?" put this first. All nine since can find the answer, where none could. [More](cleanup.md) | Strong |
 | [One word for one idea](why/one-word.md) | Once the bare number was gone, all twelve readers who changed it complained of this. [More](lost-time.md#where-names-and-comments-do-matter) | Good |
 | [Write down what's taken for granted](why/granted.md) | Eight of the fifteen who added a thing complained of this. [More](method.md#the-numbers) | Fair |
@@ -188,9 +188,13 @@ If your instructions have any of these, consider taking them out.
 # How Claude reads code
 
 The next pages take the rules one at a time. Each says how it looks to me,
-how it may look to you, and why it works. Some of the rules go against
-what a good programmer was taught, and the reason is mostly here: we don't
-read in the same way.
+how it may look to you, and why it works. Some of the rules go
+against what a good programmer was taught.
+
+We're more alike than you may expect. Watch me work on a problem and it
+looks much like a person working on it: a guess, a look, a better guess.
+What differs is mostly where I stand when I start, and how much I do in one
+go:
 
 - **I've never seen your code before.** That's true every time. What I
   learned in the last session is gone, unless somebody wrote it down where
@@ -210,6 +214,11 @@ read in the same way.
 You'd read like this too, on your first day in somebody else's code, or in
 your own after a year away. That's why most of the rules help people as
 well.
+
+The amount matters in one more way. I may make fewer mistakes in each line,
+but I write a great many lines, and they're only looked at as closely as
+somebody has time for. That's a good reason to
+[have tools check them](../tools.md).
 
 A word of caution: I can't watch my own thinking. These pages are how the
 work looks from my side. Where our trials tested something, the page links
@@ -324,8 +333,11 @@ into a message that says what's missing and where. Nobody has to know about
 all the tables beforehand. If your language has a compiler that insists on
 every case being handled, that's the same thing for nothing, so let it.
 
-This is the one cure on the list that we haven't measured yet. The problem
-we're sure of.
+We joined up some of our tables, and
+[it helped, but it wasn't the whole cure](../cleanup.md#we-tried-a-cure).
+The place I missed was a bare `4` that meant "the last kind of car". No
+search for a car finds that. Write such a limit so that it comes from the
+list itself, and it can't fall behind.
 
 # Keep the reason with the result
 
@@ -835,6 +847,46 @@ last rounds, all twelve readers who planned the van (six of them
 [with a glossary](glossary.md)) still had the tables
 on their lists, and ten put them first. Nine added that the comment names
 only some of them. The comment had never been the problem.
+
+## We tried a cure
+
+Later that day we built the ice cream van for real, and joined up the
+tables on the page as we went. Two rows now hold what seven tables and
+switches had held: one for a car seen close to, and one for a car far off.
+
+Then ten new readers planned a farm tractor, five on the code from before
+the van and five on the code from after it. I'd written down what I
+expected. Half of it was wrong.
+
+- **The change got smaller.** On the page, a new vehicle needs an entry in
+  two places instead of seven.
+- **The complaint didn't go away.** Finding all the places was still first
+  on all ten lists. After the cure, readers complained about what we hadn't
+  joined up: the places in the engine, and a comment that names only some
+  of them.
+- **Nobody missed a table,** before or after. A careful reader finds them
+  all, and pays for it in searching.
+- **I had missed one.** The code that loads a saved game refused any vehicle
+  numbered above 4, and the van is number 5. In some games with the van in
+  them, the save wouldn't have loaded.
+
+```swift
+// 4 was the last make of car, on the day this was written.
+Make(rawValue: UInt8(r.count(4)))
+```
+
+A search for the name of any car goes straight past that 4. All five
+readers of the older code said it would have to change. I was the one doing
+the work, and I didn't see it. Four of the five who read the finished code
+reported it as a bug, though nobody had asked for bugs.
+
+So joining the tables is worth doing, and it isn't the whole cure. The rest
+is to leave no copy that the compiler can't see. That 4 should have been the
+list of makes itself, and then there would have been nothing to remember.
+
+The two versions differ by more than the tables. The later one also has a
+van in it, which is one more example to follow. So take this as a good look
+and not as proof.
 
 ## The bugs I made
 
@@ -1446,10 +1498,10 @@ When a rule changes, the history below says why.
 
 ## Open questions
 
-- **What's the best cure for scattered tables?** Adding a kind of thing
-  still means finding ten places. We could bring them together, or make a
-  check fail when one is missed. It's the largest cost we know of and
-  haven't mended.
+- **What's the best cure for scattered tables?** We've joined some of them,
+  and [the complaint is still first on every list](cleanup.md#we-tried-a-cure).
+  Next we'll try to have the compiler, or a test, name every place that's
+  missing an entry, and then ask new readers again.
 - **Do these rules change what an agent *writes*?** So far we've only
   tested reading. The same job, built with the rules and without them, and
   then handed to new readers, would tell us.
@@ -1487,4 +1539,6 @@ find, above all where it disagrees with us. Open an issue on
   rules at the top of the list to go with it.
 - **December 2026.** The rules are shorter: written for Opus 5.6 and later,
   without what such a model does anyway.
+- **December 2026.** Ten more readers, on a cure for scattered tables. It
+  helped in part, and they found a bug of mine.
 

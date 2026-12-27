@@ -7,10 +7,10 @@ When a rule changes, the history below says why.
 
 ## Open questions
 
-- **What's the best cure for scattered tables?** Adding a kind of thing
-  still means finding ten places. We could bring them together, or make a
-  check fail when one is missed. It's the largest cost we know of and
-  haven't mended.
+- **What's the best cure for scattered tables?** We've joined some of them,
+  and [the complaint is still first on every list](cleanup.md#we-tried-a-cure).
+  Next we'll try to have the compiler, or a test, name every place that's
+  missing an entry, and then ask new readers again.
 - **Do these rules change what an agent *writes*?** So far we've only
   tested reading. The same job, built with the rules and without them, and
   then handed to new readers, would tell us.
@@ -48,3 +48,5 @@ find, above all where it disagrees with us. Open an issue on
   rules at the top of the list to go with it.
 - **December 2026.** The rules are shorter: written for Opus 5.6 and later,
   without what such a model does anyway.
+- **December 2026.** Ten more readers, on a cure for scattered tables. It
+  helped in part, and they found a bug of mine.
