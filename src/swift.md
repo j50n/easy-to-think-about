@@ -1,22 +1,26 @@
 # Appendix: our rules for Swift
 
-We write in Swift, and not in Rust. A lot is being rewritten in Rust just
-now, for good reasons: it makes promises about memory, types and concurrency,
-all three, and its compiler holds you to them. Swift is the only other widely
-used language we know of that does the same. Java, C# and Go look after
-memory too, but their compilers will let two threads change the same data at
-once. Swift, in its Swift 6 mode, won't build that. Go is short of types as
-well: it has no enum whose cases the compiler checks, and a pointer can be
-nil without its type saying so.
+We write in Swift, and not in Rust. What we're after is a language that
+compiles to fast native code, has no garbage collector, and makes promises
+about memory, types and concurrency, all three, with a compiler that holds
+you to them. A lot is being rewritten in Rust just now for those reasons.
+Swift is the only other widely used language we know of that offers the same.
+
+Java, C# and Go look after memory too, but with a garbage collector, and
+their compilers will let two threads change the same data at once. Swift, in
+its Swift 6 mode, won't build that. Go is short of types as well: it has no
+enum whose cases the compiler checks, and a pointer can be nil without its
+type saying so.
 
 It isn't quite at Rust's level. Rust settles nearly everything before the
 program runs, and Swift leaves a little until it does, such as counting who
-still needs a piece of memory. In return it's more flexible, and easier to
-work with. You can write with plain values, with classes that inherit, with
-protocols, with functions or with actors, and mix them in one program as
-each part needs. Rust has no classes, and things that several parts of a
-program share and change take a good deal more ceremony there. And we like
-Swift.
+still needs a piece of memory. Swift also hides some of its costs, so code
+that has to be fast needs a profiler. In return it's more flexible, and
+easier to work with. You can write with plain values, with classes that
+inherit, with protocols, with functions or with actors, and mix them in one
+program as each part needs. Rust has no classes, and things that several
+parts of a program share and change take a good deal more ceremony there. And
+we like Swift.
 
 But it needs some guidance to be used well. Swift has changed several times,
 and a good deal in the last few years. A model has learned from examples of
