@@ -22,7 +22,29 @@ program as each part needs. Rust has no classes, and things that several
 parts of a program share and change take a good deal more ceremony there. And
 we like Swift.
 
-But it needs some guidance to be used well. Swift has changed several times,
+## Is it easier to think about?
+
+We think it may be, and we haven't shown it. Swift has more of both worlds
+than Rust: whole classes when you want objects, and a functional style where
+who owns what doesn't get into every line. So the code can more often take
+the shape of the thing it's about.
+
+I can say what I notice as I work, which isn't proof. What seems to help me
+is less the number of styles than two things that come with them. An enum
+says exactly which states there are. And when a function is given a plain
+value, nothing elsewhere can change it, so I can understand that function
+without looking any further. Rust has both of those too.
+
+Mixing styles also has a cost. One of our values has an object inside it, so
+two copies that look separate quietly share a part. Nothing where it's used
+says so, and I had to trace it.
+
+To settle it we'd need the same code in both languages, or in several styles
+of one, and fresh readers. It's among [the open questions](next.md).
+
+## The rules
+
+Swift needs some guidance to be used well. It has changed several times,
 and a good deal in the last few years. A model has learned from examples of
 every era, and they don't come with a date on them, so an older way of doing
 something can come to mind first. Several of the strongest checks are also

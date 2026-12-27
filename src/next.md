@@ -36,6 +36,11 @@ When a rule changes, the history below says why.
   had several eras, and so have JavaScript, Python and C#. We'd give the same
   small jobs to agents told nothing, told only the version, and given
   [our short rules](swift.md), and count the older habits in each.
+- **Is Swift easier to think about than Rust, and do its several styles
+  help?** [We think so](swift.md#is-it-easier-to-think-about), and have
+  nothing to show for it yet. We'd write one small piece of the game with
+  plain values, with classes and with a mix, and once more in Rust, and give
+  each to new readers with the same questions.
 - **Does it hold on other code?** Ours is one game, written mostly by AI.
 
 If you [run the trial](try-it.md) on yours, we'd like to hear what you

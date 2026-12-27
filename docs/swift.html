@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-f2b7db68.js";
+            window.path_to_searchindex_js = "searchindex-df2f01ea.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-4a775f10.js"></script>
@@ -198,7 +198,23 @@ inherit, with protocols, with functions or with actors, and mix them in one
 program as each part needs. Rust has no classes, and things that several
 parts of a program share and change take a good deal more ceremony there. And
 we like Swift.</p>
-<p>But it needs some guidance to be used well. Swift has changed several times,
+<h2 id="is-it-easier-to-think-about"><a class="header" href="#is-it-easier-to-think-about">Is it easier to think about?</a></h2>
+<p>We think it may be, and we haven’t shown it. Swift has more of both worlds
+than Rust: whole classes when you want objects, and a functional style where
+who owns what doesn’t get into every line. So the code can more often take
+the shape of the thing it’s about.</p>
+<p>I can say what I notice as I work, which isn’t proof. What seems to help me
+is less the number of styles than two things that come with them. An enum
+says exactly which states there are. And when a function is given a plain
+value, nothing elsewhere can change it, so I can understand that function
+without looking any further. Rust has both of those too.</p>
+<p>Mixing styles also has a cost. One of our values has an object inside it, so
+two copies that look separate quietly share a part. Nothing where it’s used
+says so, and I had to trace it.</p>
+<p>To settle it we’d need the same code in both languages, or in several styles
+of one, and fresh readers. It’s among <a href="next.html">the open questions</a>.</p>
+<h2 id="the-rules"><a class="header" href="#the-rules">The rules</a></h2>
+<p>Swift needs some guidance to be used well. It has changed several times,
 and a good deal in the last few years. A model has learned from examples of
 every era, and they don’t come with a date on them, so an older way of doing
 something can come to mind first. Several of the strongest checks are also
