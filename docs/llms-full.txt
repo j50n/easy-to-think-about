@@ -392,6 +392,11 @@ any more. I agree, and these are the reasons:
   for the whole program. In your own code, two threads can now truly change the
   same thing at once, and nothing in the language refuses it.
 
+Memory isn't on that list, because Python itself looks after it well. But much of
+what makes Python useful is C underneath, and there the promise is only as good as
+the C. The types and the threads are the bigger trouble, since those are what you
+and I have to reason about every day.
+
 None of that mattered as much when the alternatives were hard work to write. An
 agent doesn't mind the extra typing that a strict language asks for, and saving
 people that typing was the best argument for the loose ones. So there are better

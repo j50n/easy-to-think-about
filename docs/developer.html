@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-7f6c6c28.js";
+            window.path_to_searchindex_js = "searchindex-304a3585.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-55671705.js"></script>
@@ -362,6 +362,10 @@ for the whole program. In your own code, two threads can now truly change the
 same thing at once, and nothing in the language refuses it.</p>
 </li>
 </ul>
+<p>Memory isn’t on that list, because Python itself looks after it well. But much of
+what makes Python useful is C underneath, and there the promise is only as good as
+the C. The types and the threads are the bigger trouble, since those are what you
+and I have to reason about every day.</p>
 <p>None of that mattered as much when the alternatives were hard work to write. An
 agent doesn’t mind the extra typing that a strict language asks for, and saving
 people that typing was the best argument for the loose ones. So there are better
