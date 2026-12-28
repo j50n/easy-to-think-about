@@ -21,6 +21,12 @@ for a rule doesn't hold, neither does the rule.
   already means something else here, pick another.
 - Write down what the code takes for granted, such as "these never stop",
   beside the code that relies on it.
+- The code is the spec. Don't write a second account of what it does: nothing
+  runs it, and it comes to disagree. A promise goes where something fails
+  when it's broken, such as a type or a test. A reason goes in a comment, or
+  in a short note beside the code.
+- A README, or a document that explains something to people, may be wrong.
+  Check the code before you rely on it.
 - There is no limit on the length of a function. Split one where a piece
   means something alone or is used twice, not to reach a number.
 - Keep lines short enough for a search result, 200 characters at most.

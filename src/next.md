@@ -44,6 +44,10 @@ When a rule changes, the history below says why.
 - **Do rules for a language change what a model writes?** [Ours](language.md)
   are short, and we think they matter a lot. The first thing to count would
   be how many ways round the checker turn up with them and without.
+- **Does a spec help an agent, or hurt?** [We dropped ours](developer.md#the-code-is-the-spec)
+  and don't miss it. The fair test is the same job with the code alone, with the
+  code and a spec that's right, and with the code and a spec that's a month old.
+  Our guess is that the first two come out level.
 - **Does it hold on other code?** Ours is one game, written mostly by AI.
 
 If you [run the trial](try-it.md) on yours, we'd like to hear what you
@@ -66,3 +70,5 @@ find, above all where it disagrees with us. Open an issue on
 - **December 2026.** Added: [rules for the language you write in](language.md),
   and [ours for JavaScript](typescript.md). One new rule on the list: a kind
   or a state is a named type.
+- **December 2026.** Added: [the developer's side](developer.md), and two rules
+  to go with it: the code is the spec, and documents for people may be wrong.

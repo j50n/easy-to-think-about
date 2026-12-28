@@ -33,6 +33,7 @@ person, and why it works.
 | [Keep the reason with the result](why/reasons.md) | All three who asked "why?" put this first. All nine since can find the answer, where none could. [More](cleanup.md) | Strong |
 | [One word for one idea](why/one-word.md) | Once the bare number was gone, all twelve readers who changed it complained of this. [More](lost-time.md#where-names-and-comments-do-matter) | Good |
 | [Write down what's taken for granted](why/granted.md) | Eight of the fifteen who added a thing complained of this. [More](method.md#the-numbers) | Fair |
+| [The code is the spec](why/spec.md) | A spec of ours said we didn't need something that the code already had, and the code's own comment pointed to it. [More](developer.md#the-code-is-the-spec) | We found it by looking, in one project. No reader has been asked |
 | [Comments say why](why/comments.md) (left out) | Readers named many bad comments when asked about comments, and hardly any when asked what cost them time. [More](lost-time.md) | Fair |
 | [A name covers what the thing does](why/names.md) (left out) | Readers named many when asked. Of three who weren't asked, one opened a file it didn't need. [More](lost-time.md#the-leading-question) | Fair |
 | [No limit on function length](why/length.md) | About level over 54 answers. [More](functions.md) | Fair. The advice on special cases, on data and on people is on the page, and isn't settled |
@@ -78,5 +79,8 @@ If your instructions have any of these, consider taking them out.
 - **"Don't repeat yourself", on its own.** It's easily read as "merge
   whatever looks alike". What matters is a *fact* that's written down
   twice.
+- **"Write a design document first", and "keep the docs up to date".** They ask
+  for [a second account of the code](why/spec.md). Ask for the reasons, beside the
+  code.
 - **Whatever a tool now checks.** If a formatter keeps the lines short, the
   instruction to keep them short is only taking up room.

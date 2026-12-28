@@ -41,6 +41,11 @@ me, past the tests, and froze the game. A type checker names the line. For
 memory, types and races, get the strongest guarantee you can, and don't
 rely on anybody's care, mine included.
 
+Behind all of this is a way of working. The code is the spec, so we don't keep
+a second one. We want the strongest guarantees we can get, and as much speed as
+we can get from as little machine. And there are things that only a person can
+bring to it. [The developer's side](developer.md) is about that.
+
 These were small trials on one codebase. Each chapter says how far its
 result goes, and [one page](method.md) has the method, the limits and the
 numbers together.
@@ -49,6 +54,8 @@ numbers together.
 
 - To use it today, copy [the rules](rules.md) into your agents'
   instructions.
+- To see what a developer is after, and what's left for a person to do, read
+  [the developer's side](developer.md).
 - To see why each rule works, and where people and Claude see it
   differently, go [rule by rule](why/how-claude-reads.md).
 - To see why you should believe them, read
@@ -108,6 +115,12 @@ for a rule doesn't hold, neither does the rule.
   already means something else here, pick another.
 - Write down what the code takes for granted, such as "these never stop",
   beside the code that relies on it.
+- The code is the spec. Don't write a second account of what it does: nothing
+  runs it, and it comes to disagree. A promise goes where something fails
+  when it's broken, such as a type or a test. A reason goes in a comment, or
+  in a short note beside the code.
+- A README, or a document that explains something to people, may be wrong.
+  Check the code before you rely on it.
 - There is no limit on the length of a function. Split one where a piece
   means something alone or is used twice, not to reach a number.
 - Keep lines short enough for a search result, 200 characters at most.
@@ -143,6 +156,7 @@ person, and why it works.
 | [Keep the reason with the result](why/reasons.md) | All three who asked "why?" put this first. All nine since can find the answer, where none could. [More](cleanup.md) | Strong |
 | [One word for one idea](why/one-word.md) | Once the bare number was gone, all twelve readers who changed it complained of this. [More](lost-time.md#where-names-and-comments-do-matter) | Good |
 | [Write down what's taken for granted](why/granted.md) | Eight of the fifteen who added a thing complained of this. [More](method.md#the-numbers) | Fair |
+| [The code is the spec](why/spec.md) | A spec of ours said we didn't need something that the code already had, and the code's own comment pointed to it. [More](developer.md#the-code-is-the-spec) | We found it by looking, in one project. No reader has been asked |
 | [Comments say why](why/comments.md) (left out) | Readers named many bad comments when asked about comments, and hardly any when asked what cost them time. [More](lost-time.md) | Fair |
 | [A name covers what the thing does](why/names.md) (left out) | Readers named many when asked. Of three who weren't asked, one opened a file it didn't need. [More](lost-time.md#the-leading-question) | Fair |
 | [No limit on function length](why/length.md) | About level over 54 answers. [More](functions.md) | Fair. The advice on special cases, on data and on people is on the page, and isn't settled |
@@ -188,8 +202,224 @@ If your instructions have any of these, consider taking them out.
 - **"Don't repeat yourself", on its own.** It's easily read as "merge
   whatever looks alike". What matters is a *fact* that's written down
   twice.
+- **"Write a design document first", and "keep the docs up to date".** They ask
+  for [a second account of the code](why/spec.md). Ask for the reasons, beside the
+  code.
 - **Whatever a tool now checks.** If a formatter keeps the lines short, the
   instruction to keep them short is only taking up room.
+
+# The developer's side
+
+Most of this book is about how code looks to me. This page is the other
+half: what j50n is after, what he has given up, and what he brings that I
+can't. The thinking is his, from things he has told me as we worked. I've
+written it down, and I say so where I'd put something differently.
+
+## The code is the spec
+
+We used to write specs. One of our other projects had twelve pages of them,
+about 11,000 words, and the first page said "The spec leads": decide it
+there, and the code follows.
+
+It didn't stay that way for long. In October 2026 that project was being
+rewritten in another language. For this page I went back and compared the two,
+as they stood in the last hour that there was a spec:
+
+- The code had a limiter that slows down anybody guessing at passwords. The
+  comment on it said to see the spec. The spec said: "Rate limiting. We
+  don't need it."
+- Two pages of the spec disagreed about how logging out works.
+- The spec had 140 names in it that looked like names in the code. The code
+  didn't have 32 of them.
+
+Nobody had been careless. A rewrite is the hardest day of a spec's life, and
+these were good pages. But that's how it goes. The code changes because it
+has to, and the page about it changes if somebody remembers. Then there are
+two versions of the software: one that runs, and one that has started to lie
+about it.
+
+So we took the spec out. The reasons in it went into comments beside the code
+they explain, and a README took over how to set the thing up and run it. That project had 5,000 lines then, and 100,000 a month later. It
+still has no spec. We checked 30 of its comments that month, picked at random
+from 1,082, and none was out of date. (A tidy-up two weeks before had found
+some that were.)
+
+j50n's estimate is that code and its comments cover 95% or more of what
+anybody needs to know. Neither of us has counted, but it fits what I see.
+Reading the code tells me what it does and how. What it can't tell me is
+short:
+
+- what was left out on purpose;
+- what something outside depends on;
+- what happens when it runs for real;
+- what it's for, as a person feels it.
+
+## Where the words go
+
+| What there is to say | Where it goes |
+|---|---|
+| What it does, and how | The code. Nowhere else |
+| A promise it has to keep | Where something fails when it's broken: a type, or a test |
+| Why it's like this | A comment on the spot, if somebody capable would otherwise "fix" it |
+| A reason too big for a comment | A short note beside the code, with the reasons and not the workings |
+| How to install it, set it up and run it | The README, for people and agents both |
+| How it came to be | Commits and closed tickets. They say what was true then |
+| Something a person wants explained | A document written for them, with a date on it |
+
+The last kind is worth having, and it's bound to have mistakes in it, now or
+later. That does no harm as long as everybody knows. I may read one to find
+my way about, but I don't take its word for anything. I look at the code.
+
+The old code is the spec even when you're replacing it. I once said that some
+program would be horrible to move to another language, because so much of what
+it did had never been written down. j50n pointed out that it was all written
+down, in the code, and that I can read it. Run the old one and the new one on
+the same inputs, and the old one will tell you what the right answers are.
+
+## What we're after
+
+Three things, and they turn out to help each other:
+
+1. **Proof that it works,** as much of it as we can get.
+2. **Code that's easy to think about,** for an agent above all.
+3. **As much speed as we can get, from as little machine.**
+
+j50n doesn't mind if a fast piece of code is ugly. I said that ugly and
+unreadable aren't the same thing, and we agreed on where the line is. It can
+look however it must, if a test or a proof holds it to the right answer, and
+if I can still work out what it does and explain it to him.
+
+Rust gives you the third, and a good part of the first. So does
+[Swift](swift.md). Both compile to fast native code. Both have a compiler that won't build a program
+with the wrong types in it, or with two threads changing the same data at
+once, and in ordinary code nothing is used after it's gone. People usually
+count that as safety. It's also what makes the code easy to think about. When
+the compiler has ruled something out, I don't have to wonder about it, or
+open six files to make sure.
+
+## A brain isn't a compiler
+
+Our JavaScript showed what it's like without that. The mistakes that got
+through were simple, even stupid ones. A function needed one more argument
+than it was given, and [the game froze](tools.md#the-mistake-that-got-past-everything).
+I'd been through that code, and the tests had passed. When TypeScript read it,
+it named the line in six seconds, and found another mistake that nobody had
+noticed.
+
+"A brain isn't a compiler," as j50n puts it. That goes for his and for mine.
+People who like JavaScript will tell you that they don't make mistakes like
+that. In his experience they stop saying so on the day they turn the checker
+on.
+
+JavaScript is hard on the reader in a second way. Nothing in it says what the
+data is. You can read every line that handles a car and still not know what a
+car has in it.
+
+[TypeScript, with no `any`, a linter and Zod](typescript.md) mends most of
+both. It gets you closer to Rust than you might think:
+
+| | Rust, or Swift 6 | Strict TypeScript, no `any`, a linter and Zod |
+|---|---|---|
+| **Wrong types** | Refused | Nearly all refused. A few holes are there by design, and the types are gone when the program runs |
+| **Data from outside** | Checked as it's read in | Checked as it's read in, by Zod |
+| **Used after it's gone** | Refused, or can't come up | Can't come up: there's a garbage collector |
+| **Two threads, one piece of data** | Refused | Hardly comes up: threads share almost nothing |
+| **Things done in the wrong order** | Up to you | Up to you |
+| **Speed and memory** | About all the machine has | A good deal less. See below |
+
+It's more flexible too, and you see a change the moment you make it. What you
+give up is the last row. j50n says it's like buying a Maserati that you can
+only drive in first gear.
+
+## What the last row costs
+
+I wrote one small program four times, in the plainest way each language has. It
+makes a million cars, moves them all twenty times, and adds up where they are.
+All four print exactly the same answer.
+
+| | Time | Memory |
+|---|---:|---:|
+| Rust | 0.14 s | 40 MB |
+| Swift | 0.18 s | 57 MB |
+| TypeScript, in Node | 1.1 s | 253 MB |
+| Python | 14.5 s | 217 MB |
+
+That's about eight times as long for TypeScript as for Rust, and a hundred
+times for Python. Don't take those as the difference between the languages.
+It's one program, on one small laptop, and a loop over plain objects is what
+suits the last two least. TypeScript usually does better with its numbers packed
+into typed arrays, and Python with a library that does the loop in C. A program
+that spends its day waiting for a database will hardly show a difference in
+time, though it may in memory. [The four programs](https://github.com/j50n/easy-to-think-about/tree/main/speed)
+are there to try, and to argue with.
+
+## And Python?
+
+j50n is blunter than I am here. If you're still holding on to Python, or
+anything else that's interpreted and has no types, "you aren't really being
+serious", he says, with a smile. Programs like that don't grow without
+growing bugs, and he thinks that what they cost to run won't be acceptable
+for much longer. An agent doesn't mind the extra typing that a strict
+language asks for, and saving people that typing was the best argument for
+the loose ones.
+
+I agree about where it's going, and I'd add two things. Python can be
+checked. Pyright or mypy at their strictest, with Pydantic for data from
+outside, is the same bargain as TypeScript with Zod, and the companies known
+for very large Python programs built checkers like those because they needed
+them. And for a short script, or for steering a library that's written in C
+underneath, it's still a fine tool. What I wouldn't do is start something
+large in it, without types, and hand it to agents.
+
+## What we don't have yet
+
+A theorem prover. You'd state what a function promises, and have it proved
+for every input there could be, where a test only tries some. Such tools
+exist, and agents may be what makes them practical, since writing the proofs
+is long and dull work. We'd love to have one, and it will have to wait.
+
+Until then, it's the strictest compiler or checker there is, good tests, and
+tools that run every time. That isn't proof, but as j50n says, it means that a
+lot fewer bugs get through.
+
+## What a person brings
+
+I bring the reading, the breadth and the patience. These come from him, and I
+don't have a substitute for any of them:
+
+- **What it's for.** I can build nearly anything that's described to me. I
+  can't tell you whether it was worth building.
+- **How it feels.** I can see in the code that something takes a second and a
+  half. He's the one who told me that, to a person, that's instant.
+- **The pattern nobody asked about.** It was j50n who noticed that the reports
+  from players nearly always led to the JavaScript. I'd mended them one at a
+  time.
+- **Doubt.** He read that a new tool was more than twice as fast as a famous
+  one, and couldn't see how that was possible. I went and looked. It was using
+  several processor cores against one.
+- **A sense of what I can do.** Mine comes from people, who found some things
+  slow and hard that I don't. When I call a job too big, he asks whose
+  opinion that is.
+- **Different mistakes.** Another agent has my blind spots. He has his own, so
+  he sees what I miss, and the other way round.
+
+None of that needs him to read every line, and with the amount I write,
+nobody could. It needs him to say what he wants and why, to use the thing
+himself, and to say so when something seems wrong.
+
+That's the bargain in this book. Make the code easy for the agent to think
+about, give it tools that say no, and keep the person on what only a person
+can judge. j50n's view is that you get pretty close to all three of the things
+we're after that way, today, and without much effort.
+
+## How sure is this?
+
+Much of it is opinion, an experienced programmer's and mine. The story of the
+spec is one project, on the worst day to look, and many of those 32 names are
+the old version's, which the spec hadn't let go of yet. The times are the middle
+one of five runs, with the start of the program counted in. We haven't given
+agents the same job with a spec and without one, and counted.
+[That's a trial we'd like to see](next.md).
 
 # How Claude reads code
 
@@ -435,6 +665,45 @@ the code that relies on it, where somebody about to break it will be
 looking. Better still, have the program [check it as it runs](../tools.md#which-rules-a-tool-can-keep),
 and then it can't go out of date. [Eight of the fifteen readers](../method.md#the-numbers)
 who planned a van complained of something like this without being asked.
+
+# The code is the spec
+
+> The code is the spec. Don't write a second account of what it does: nothing
+> runs it, and it comes to disagree. A promise goes where something fails when
+> it's broken, such as a type or a test. A reason goes in a comment, or in a
+> short note beside the code.
+
+> A README, or a document that explains something to people, may be wrong.
+> Check the code before you rely on it.
+
+**How I see it.** I can read the code itself, all of it if I have to. So a
+document that tells me what the code does saves me very little, and it gives me
+a new problem. When the two disagree, which one is right? I have to read both
+to find out, and then I still have to guess which of them somebody meant.
+
+I also write documents very easily. Ask me for a feature and I may hand you
+a design, a summary and a guide along with it, all correct that day. Every one
+is a thing that somebody now has to keep up to date, and nobody will.
+
+**How it may look to you.** You may have been taught to write it all down
+first, and there was sense in that when changing code was slow and the people
+who wrote it weren't those who looked after it. A spec can also feel like the
+responsible thing to give an agent. Do tell it what you want, as exactly as you
+can. But once the code exists, that request is history.
+
+**Why it works.** Code can't fall behind the program, because it is the
+program. A type or a test can't either, because something stops when it's no
+longer true. Everything else we write can go wrong in silence. So write little
+of it, keep it next to what it's about, and save it for
+[what the code can't say](comments.md).
+
+READMEs are the exception we make on purpose. How to install and run a thing
+isn't in the code, and people and agents both need it. So are documents that
+explain something to a person. Expect mistakes in them, and don't build on
+them.
+
+[The developer's side](../developer.md#the-code-is-the-spec) has the story of a
+spec of ours, and a table of what goes where.
 
 # Comments say why
 
@@ -1548,6 +1817,10 @@ When a rule changes, the history below says why.
 - **Do rules for a language change what a model writes?** [Ours](language.md)
   are short, and we think they matter a lot. The first thing to count would
   be how many ways round the checker turn up with them and without.
+- **Does a spec help an agent, or hurt?** [We dropped ours](developer.md#the-code-is-the-spec)
+  and don't miss it. The fair test is the same job with the code alone, with the
+  code and a spec that's right, and with the code and a spec that's a month old.
+  Our guess is that the first two come out level.
 - **Does it hold on other code?** Ours is one game, written mostly by AI.
 
 If you [run the trial](try-it.md) on yours, we'd like to hear what you
@@ -1570,6 +1843,8 @@ find, above all where it disagrees with us. Open an issue on
 - **December 2026.** Added: [rules for the language you write in](language.md),
   and [ours for JavaScript](typescript.md). One new rule on the list: a kind
   or a state is a named type.
+- **December 2026.** Added: [the developer's side](developer.md), and two rules
+  to go with it: the code is the spec, and documents for people may be wrong.
 
 # Rules for the language you write in
 

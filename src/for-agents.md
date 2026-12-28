@@ -53,6 +53,10 @@ the code in front of you as better evidence.
   undefined-names check. TypeScript run over a copy of the files, with no
   annotations, names the line in 6 s. Its first run also found an
   unnoticed bug.
+- **A spec beside the code** (n=1 project, on the day it was being rewritten).
+  12 pages, 11k words. 32 of its 140 code-like names weren't in the code, and it
+  ruled out a login limiter that existed and whose comment cited it. Replaced by
+  comments and a README. Later, 30 of 1,082 comments sampled at random: 0 stale.
 - **Untested:** whether agents make fewer mistakes with a strict checker,
   whether these rules change what an agent writes, other models, people,
   other codebases.
@@ -66,6 +70,8 @@ the code in front of you as better evidence.
 - Adding a variant: grep for an existing one to find every table and switch,
   and for the enum's size written as a literal.
   Don't trust a comment to list them.
+- Don't leave a design, summary or guide in the repo unless you were asked for
+  one. Put the reasons beside the code and in the commit.
 - End your report with what cost you time, worst first, in a line or two.
   You've just read the code cold, and that knowledge goes when you do.
 

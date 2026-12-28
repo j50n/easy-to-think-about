@@ -3,6 +3,7 @@
 [Easy to think about](introduction.md)
 
 - [The rules](rules.md)
+- [The developer's side](developer.md)
 
 # Rule by rule
 
@@ -14,6 +15,7 @@
 - [Keep the reason with the result](why/reasons.md)
 - [One word for one idea](why/one-word.md)
 - [Write down what's taken for granted](why/granted.md)
+- [The code is the spec](why/spec.md)
 - [Comments say why](why/comments.md)
 - [A name covers what the thing does](why/names.md)
 - [No limit on a function's length](why/length.md)

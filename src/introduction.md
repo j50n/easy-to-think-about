@@ -41,6 +41,11 @@ me, past the tests, and froze the game. A type checker names the line. For
 memory, types and races, get the strongest guarantee you can, and don't
 rely on anybody's care, mine included.
 
+Behind all of this is a way of working. The code is the spec, so we don't keep
+a second one. We want the strongest guarantees we can get, and as much speed as
+we can get from as little machine. And there are things that only a person can
+bring to it. [The developer's side](developer.md) is about that.
+
 These were small trials on one codebase. Each chapter says how far its
 result goes, and [one page](method.md) has the method, the limits and the
 numbers together.
@@ -49,6 +54,8 @@ numbers together.
 
 - To use it today, copy [the rules](rules.md) into your agents'
   instructions.
+- To see what a developer is after, and what's left for a person to do, read
+  [the developer's side](developer.md).
 - To see why each rule works, and where people and Claude see it
   differently, go [rule by rule](why/how-claude-reads.md).
 - To see why you should believe them, read
