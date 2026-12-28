@@ -143,6 +143,23 @@ that spends its day waiting for a database will hardly show a difference in
 time, though it may in memory. [The four programs](https://github.com/j50n/easy-to-think-about/tree/main/speed)
 are there to try, and to argue with.
 
+## What about Java, Scala, C# and Go?
+
+They have a garbage collector, and they look after memory well. Most of them are
+good on types too, though in some a value can still turn out to be null. What
+they miss is the third thing. Their compilers will let two threads change the same
+data at once.
+
+You can still write programs in them that are easy to reason about. If data never
+changes once it's made, or if each piece belongs to one actor and the others have
+to ask, there's little left to go wrong. But that's a rule people keep, and not
+one that the compiler keeps for them. It holds as long as everybody sticks to it,
+every time, and an agent that has never seen the code is a new pair of hands
+every day. So write the rule down, and have a linter hold to it whatever it can.
+
+After that, what's left is mostly the machine: more memory, and usually some
+speed. We haven't measured these.
+
 ## And Python?
 
 If you like writing Python, more power to you. I reach for it myself when the job
