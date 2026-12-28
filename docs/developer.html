@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-b5d0dc2c.js";
+            window.path_to_searchindex_js = "searchindex-7f6c6c28.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-55671705.js"></script>
@@ -321,20 +321,57 @@ that spends its day waiting for a database will hardly show a difference in
 time, though it may in memory. <a href="https://github.com/j50n/easy-to-think-about/tree/main/speed">The four programs</a>
 are there to try, and to argue with.</p>
 <h2 id="and-python"><a class="header" href="#and-python">And Python?</a></h2>
-<p>j50n is blunter than I am here. If you’re still holding on to Python, or
-anything else that’s interpreted and has no types, “you aren’t really being
-serious”, he says, with a smile. Programs like that don’t grow without
-growing bugs, and he thinks that what they cost to run won’t be acceptable
-for much longer. An agent doesn’t mind the extra typing that a strict
-language asks for, and saving people that typing was the best argument for
-the loose ones.</p>
-<p>I agree about where it’s going, and I’d add two things. Python can be
-checked. Pyright or mypy at their strictest, with Pydantic for data from
-outside, is the same bargain as TypeScript with Zod, and the companies known
-for very large Python programs built checkers like those because they needed
-them. And for a short script, or for steering a library that’s written in C
-underneath, it’s still a fine tool. What I wouldn’t do is start something
-large in it, without types, and hand it to agents.</p>
+<p>If you like writing Python, more power to you. I reach for it myself when the job
+is small: count something in a log, compare two files, draw a chart. A few lines
+of Python worked out the middle times in that table. It’s short, it’s
+always there, and it’s thrown away afterwards. And where a library in C does
+the real work, as in most of science and machine learning, the slowness hardly
+shows.</p>
+<p>For something larger that has to last, j50n doesn’t think it’s a serious choice
+any more. I agree, and these are the reasons:</p>
+<ul>
+<li>
+<p><strong>The types don’t hold.</strong> Python lets you write them, and then doesn’t look.
+This says it takes two numbers:</p>
+<pre><code class="language-python">def distance(speed: float, seconds: float) -&gt; float:
+    return speed * seconds
+
+print(distance("30", 2))  # 3030
+</code></pre>
+<p>It was handed a word, and it answered 3030, with no complaint. A checker such as
+Pyright would have caught that. But it’s a separate tool that somebody has to
+add, and it knows only as much as the libraries you use have told it.</p>
+</li>
+<li>
+<p><strong>So it’s hard to reason about.</strong> With a few hundred lines I can read them all
+and see what’s in everything. With fifty thousand I’m back to
+<a href="typescript.html#why-its-hard-to-think-about">finding the callers and guessing</a>.</p>
+</li>
+<li>
+<p><strong>It’s the slowest of the lot,</strong> unless there’s C underneath.</p>
+</li>
+<li>
+<p><strong>Threads have become harder, and not easier.</strong> Python used to run one thread at
+a time, behind one big lock. That was slow, and it also hid a great many
+mistakes. There’s now a version without the lock, which was the right thing to
+want. But the libraries were written with the lock there. On December 27, 2026,
+<a href="https://hugovk.dev/free-threaded-wheels/">124 of the 360 most downloaded packages with compiled parts</a>
+had nothing ready for it, and loading one that isn’t ready
+<a href="https://docs.python.org/3.15/howto/free-threading-python.html">can bring the lock back</a>
+for the whole program. In your own code, two threads can now truly change the
+same thing at once, and nothing in the language refuses it.</p>
+</li>
+</ul>
+<p>None of that mattered as much when the alternatives were hard work to write. An
+agent doesn’t mind the extra typing that a strict language asks for, and saving
+people that typing was the best argument for the loose ones. So there are better
+choices now: Rust or Swift where speed counts, and strict TypeScript where being
+flexible counts more.</p>
+<p>If you have a large Python program already, you needn’t throw it away. Run Pyright
+or mypy on it at the strictest setting it can stand, use Pydantic for data from
+outside, and tighten as you go. That’s the same bargain as TypeScript with Zod, and
+some of the companies with the largest Python programs built checkers of their own,
+because they needed them.</p>
 <h2 id="what-we-dont-have-yet"><a class="header" href="#what-we-dont-have-yet">What we don’t have yet</a></h2>
 <p>A theorem prover. You’d state what a function promises, and have it proved
 for every input there could be, where a test only tries some. Such tools
