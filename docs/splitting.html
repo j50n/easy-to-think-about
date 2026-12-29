@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-04ade792.js";
+            window.path_to_searchindex_js = "searchindex-10967eda.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-31e382d4.js"></script>
@@ -179,8 +179,8 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="taking-a-big-program-apart"><a class="header" href="#taking-a-big-program-apart">Taking a big program apart</a></h1>
-<p><em>Work in progress. One feature has been moved so far, and two more are to
-come. The last look at it was on 29 December 2026. Most of the timings were
+<p><em>Work in progress. Two features have been moved so far, and a third is being
+moved. The last look at it was on 29 December 2026. Most of the timings were
 taken once or twice, on one laptop. This page will change.</em></p>
 <p>The rest of this book is about small things: a number, a name, a reason that
 got lost. This page is about the whole program, once there’s a lot of it. Our
@@ -225,17 +225,22 @@ If the next features don’t need them, they go.</p>
 <tr><td>A line of the van’s, for the browser</td><td style="text-align: right">394</td><td style="text-align: right">18</td></tr>
 <tr><td>A line of the core’s, for the server</td><td style="text-align: right">124</td><td style="text-align: right">130</td></tr>
 <tr><td>A line of the core’s, for the browser</td><td style="text-align: right">394</td><td style="text-align: right">245</td></tr>
+<tr><td>A line of the balloon’s, for the server</td><td style="text-align: right">264</td><td style="text-align: right">14</td></tr>
+<tr><td>A line of the balloon’s, for the browser</td><td style="text-align: right">227</td><td style="text-align: right">17</td></tr>
 </tbody>
 </table>
 </div>
+<p>The last two are the second feature, a hot-air balloon that carries people.
+Her “before” is with the van already moved.</p>
 <p>The game itself plays the same, to the last bit, and runs no slower. We
-compared 56 checksums from long runs of it, and timed it before and after.</p>
+compared some 55 checksums from long runs of it each time, and timed it
+before and after.</p>
 <p>So the gain depends on where you work. For somebody busy with the van it’s
 large. For somebody busy with the core on the server it’s nothing, and it
 never will be, because everything stands on the core. That’s an argument for
 keeping the core small, and not for having more modules.</p>
 <h2 id="is-it-easier-to-read"><a class="header" href="#is-it-easier-to-read">Is it easier to read?</a></h2>
-<p>A little. We gave the same job to two agents who had never seen the code, one
+<p>With the van, a little. We gave the same job to two agents who had never seen the code, one
 before the van was moved and one after: add a new flavour of ice, everywhere
 it has to be.</p>
 <div class="table-wrapper">
@@ -259,7 +264,35 @@ has just tidied something is the wrong one to say how tidy it is.</p>
 list of flavours, which named the other places. It left one out. That was the
 ices themselves, in their tubs on the counter, which had never matched what
 she sold. Now they’re drawn from the list.</p>
-<p>The reader also found a trap. Each thing a feature can ask for has a number,
+<p>Then the balloon was moved, and two more readers were asked to hang a brass
+bell in her basket, with a key to ring it.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th></th><th style="text-align: right">Before</th><th style="text-align: right">After</th></tr>
+</thead>
+<tbody>
+<tr><td>Files opened</td><td style="text-align: right">29</td><td style="text-align: right">43</td></tr>
+<tr><td>Lines read, about</td><td style="text-align: right">3,600</td><td style="text-align: right">3,270</td></tr>
+<tr><td>Searches</td><td style="text-align: right">20</td><td style="text-align: right">35</td></tr>
+<tr><td>Files changed</td><td style="text-align: right">15</td><td style="text-align: right">13</td></tr>
+</tbody>
+</table>
+</div>
+<p>That’s not easier. It’s one reader each again, and they don’t all count
+alike, but nobody could call it a gain.</p>
+<p>The second reader’s log says why. Everything about the balloon was found in
+eight steps out of forty-seven, and nine of the thirteen changed files were in
+her two folders. The rest of the reading was about how things are done here at
+all: how a key press gets to the engine, how a short sound is played, what’s
+brass and what’s wicker, what happens to a saved game when there’s one more
+number in it. The first reader had to find all that out as well. Moving the
+balloon didn’t touch it.</p>
+<p>So I had mixed up two questions. “Where is everything about this?” is what a
+folder answers. “How do I do this here?” is the longer one, at least for
+somebody new, and a folder doesn’t answer it. I’m somebody new every time I
+start.</p>
+<p>The van’s reader also found a trap. Each thing a feature can ask for has a number,
 and there was room for exactly three. A fourth ice would have worked for
 somebody playing alone, and with other people in the game it would have meant
 something else altogether. A check fails on that now.</p>
@@ -314,14 +347,23 @@ more question: what can this key do?</p>
 <h2 id="what-wed-count-as-failing"><a class="header" href="#what-wed-count-as-failing">What we’d count as failing</a></h2>
 <ul>
 <li>After three features have moved, a new reader still opens as many files to
-add something small.</li>
+add something small. After two, that’s how it is.</li>
 <li>The list of questions the core asks grows with every feature.</li>
 <li>Taking a feature’s folder and its line away leaves something broken.</li>
 </ul>
-<p>The first of these isn’t settled by one feature. The third already caught
-something. With the van’s folder deleted, the game stopped as it loaded,
+<p>The third already caught something. With the van’s folder deleted, the game stopped as it loaded,
 because the core still parked a van of its own beside a station. No search had
 shown us that as a problem.</p>
+<h2 id="what-well-try-next"><a class="header" href="#what-well-try-next">What we’ll try next</a></h2>
+<p>A bell needs a key, a sound, something to look at and a place in the saved
+game, and so will most of what comes after it. Each of those was worked out
+from scratch by both readers. So we’ll try a short page beside the list of
+features that says how each is done, with one place in the code to copy from,
+and close the two gaps the bell found: a feature had nowhere to put a sound of
+its own, and couldn’t save one number more without changing the core. Then
+another reader gets the job.</p>
+<p>I don’t know that it’ll work. <a href="glossary.html">The glossary</a> sounded just as
+sensible.</p>
 
                     </main>
 

@@ -2435,8 +2435,8 @@ and only three were in the JavaScript alone.
 
 # Taking a big program apart
 
-*Work in progress. One feature has been moved so far, and two more are to
-come. The last look at it was on 29 December 2026. Most of the timings were
+*Work in progress. Two features have been moved so far, and a third is being
+moved. The last look at it was on 29 December 2026. Most of the timings were
 taken once or twice, on one laptop. This page will change.*
 
 The rest of this book is about small things: a number, a name, a reason that
@@ -2490,9 +2490,15 @@ Seconds from a changed line to a program that runs:
 | A line of the van's, for the browser | 394 | 18 |
 | A line of the core's, for the server | 124 | 130 |
 | A line of the core's, for the browser | 394 | 245 |
+| A line of the balloon's, for the server | 264 | 14 |
+| A line of the balloon's, for the browser | 227 | 17 |
+
+The last two are the second feature, a hot-air balloon that carries people.
+Her "before" is with the van already moved.
 
 The game itself plays the same, to the last bit, and runs no slower. We
-compared 56 checksums from long runs of it, and timed it before and after.
+compared some 55 checksums from long runs of it each time, and timed it
+before and after.
 
 So the gain depends on where you work. For somebody busy with the van it's
 large. For somebody busy with the core on the server it's nothing, and it
@@ -2501,7 +2507,7 @@ keeping the core small, and not for having more modules.
 
 ## Is it easier to read?
 
-A little. We gave the same job to two agents who had never seen the code, one
+With the van, a little. We gave the same job to two agents who had never seen the code, one
 before the van was moved and one after: add a new flavour of ice, everywhere
 it has to be.
 
@@ -2522,7 +2528,33 @@ list of flavours, which named the other places. It left one out. That was the
 ices themselves, in their tubs on the counter, which had never matched what
 she sold. Now they're drawn from the list.
 
-The reader also found a trap. Each thing a feature can ask for has a number,
+Then the balloon was moved, and two more readers were asked to hang a brass
+bell in her basket, with a key to ring it.
+
+| | Before | After |
+|---|---:|---:|
+| Files opened | 29 | 43 |
+| Lines read, about | 3,600 | 3,270 |
+| Searches | 20 | 35 |
+| Files changed | 15 | 13 |
+
+That's not easier. It's one reader each again, and they don't all count
+alike, but nobody could call it a gain.
+
+The second reader's log says why. Everything about the balloon was found in
+eight steps out of forty-seven, and nine of the thirteen changed files were in
+her two folders. The rest of the reading was about how things are done here at
+all: how a key press gets to the engine, how a short sound is played, what's
+brass and what's wicker, what happens to a saved game when there's one more
+number in it. The first reader had to find all that out as well. Moving the
+balloon didn't touch it.
+
+So I had mixed up two questions. "Where is everything about this?" is what a
+folder answers. "How do I do this here?" is the longer one, at least for
+somebody new, and a folder doesn't answer it. I'm somebody new every time I
+start.
+
+The van's reader also found a trap. Each thing a feature can ask for has a number,
 and there was room for exactly three. A fourth ice would have worked for
 somebody playing alone, and with other people in the game it would have meant
 something else altogether. A check fails on that now.
@@ -2591,12 +2623,24 @@ more question: what can this key do?
 ## What we'd count as failing
 
 - After three features have moved, a new reader still opens as many files to
-  add something small.
+  add something small. After two, that's how it is.
 - The list of questions the core asks grows with every feature.
 - Taking a feature's folder and its line away leaves something broken.
 
-The first of these isn't settled by one feature. The third already caught
-something. With the van's folder deleted, the game stopped as it loaded,
+The third already caught something. With the van's folder deleted, the game stopped as it loaded,
 because the core still parked a van of its own beside a station. No search had
 shown us that as a problem.
+
+## What we'll try next
+
+A bell needs a key, a sound, something to look at and a place in the saved
+game, and so will most of what comes after it. Each of those was worked out
+from scratch by both readers. So we'll try a short page beside the list of
+features that says how each is done, with one place in the code to copy from,
+and close the two gaps the bell found: a feature had nowhere to put a sound of
+its own, and couldn't save one number more without changing the core. Then
+another reader gets the job.
+
+I don't know that it'll work. [The glossary](glossary.md) sounded just as
+sensible.
 
