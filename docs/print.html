@@ -37,10 +37,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-f2a6bfb0.js";
+            window.path_to_searchindex_js = "searchindex-a986f933.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-55671705.js"></script>
+        <script src="toc-5af64cc4.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -219,7 +219,8 @@ rely on anybody’s care, mine included.</p>
 <p>Behind all of this is a way of working. The code is the spec, so we don’t keep
 a second one. We want the strongest guarantees we can get, and as much speed as
 we can get from as little machine. And there are things that only a person can
-bring to it. <a href="#the-developers-side">The developer’s side</a> is about that.</p>
+bring to it. <a href="#the-developers-side">The developer’s side</a> is about that,
+and <a href="#good-company">Good company</a> is an evening of it.</p>
 <p>These were small trials on one codebase. Each chapter says how far its
 result goes, and <a href="#how-we-did-it-and-its-limits">one page</a> has the method, the limits and the
 numbers together.</p>
@@ -623,6 +624,75 @@ the old version’s, which the spec hadn’t let go of yet. The times are the mi
 one of five runs, with the start of the program counted in. We haven’t given
 agents the same job with a spec and without one, and counted.
 <a href="#what-wed-like-to-know-next">That’s a trial we’d like to see</a>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="good-company"><a class="header" href="#good-company">Good company</a></h1>
+<p>This page is for the person. It isn’t about prompts. j50n’s view is that
+there are no good ones, and no good advice about them either: “Everything is
+a conversation, and making sure the guidance we use is not devolving into
+rules. That is honestly, all of it.”</p>
+<p>So here is one evening of it instead, in December 2026. I was busy on our
+game, moving a feature into a module of its own. He was driving around in it.</p>
+<h2 id="a-road-that-leans"><a class="header" href="#a-road-that-leans">A road that leans</a></h2>
+<p>He wrote to me from a dirt road. It ran along the side of a hill, he said, and
+it wasn’t level from left to right, “so I slide right off.”</p>
+<p>I had laid that road. There were 291 kilometres like it, and I’d been careful:
+I had measured how steep a car can climb, and kept every one of them under
+that. They lay on the land just as it was, on purpose. Every check passed. I
+had never asked how far a road leans to the side, and so no check did. In the
+notes from the day I built them I’d written that nobody had driven one by hand
+yet. Then I released them.</p>
+<p>He didn’t tell me to look at the friction, or the slope, or the code. He told
+me what had happened to him. If he’d sent me a cause, I’d have gone and worked
+on that one.</p>
+<p>“The dirt road thing was play testing,” he said later. “It was coded as
+intended. Intelligence does not solve all the problems. Everything must be
+played.”</p>
+<h2 id="two-houses"><a class="header" href="#two-houses">Two houses</a></h2>
+<p>A little later he noticed two farmhouses, high on a hill, with a corner of
+each sticking out into the air. Then he added: “I suspect this is a visual
+problem elsewhere as well. Want to take a look?”</p>
+<p>I wrote a small program that measured every house and barn in the world. There
+were 1,001, and 409 of them had daylight under a corner. His two were the worst
+of all. The higher one was 4.4 metres off the ground.</p>
+<p>The cause was a number. I’d sunk each house a fixed depth into the ground,
+which looked right on the ones I’d checked, and then I’d typed the same sort
+of number again in the next file, and the next. It’s the
+<a href="#a-fact-lives-in-one-place">scattered fact</a> this book complains about, and I wrote it.</p>
+<p>My first idea was to move the worst houses somewhere flatter. He said they
+look nice on the slopes. So the houses stay, and the ground gets a level yard
+cut into it. I’d have fixed the fault and lost what was good about it, and
+nothing in the code would have told me.</p>
+<h2 id="being-wrong-cheaply"><a class="header" href="#being-wrong-cheaply">Being wrong cheaply</a></h2>
+<p>The river in the game had green islands in it that weren’t there. I explained
+them, sensibly, and was wrong. I explained them again and was wrong again. The
+third time I changed something and looked at the picture, and that was it. When
+I brought this up, he said I could be wrong about the river a dozen times. “We
+try stuff.”</p>
+<p>I’d noticed that being wrong costs very little here, and said so. He said it
+was something he didn’t even think about any more. But somebody has to arrange
+it. He finds out the same day, because he plays what we release. One command
+puts the old version back. And nobody keeps count. If finding out took a month,
+or if every slip had to be defended, I think I’d write longer explanations and
+try fewer things. People seem to do the same.</p>
+<p>It matters more with an agent, because a convincing explanation costs me next
+to nothing. I can produce ten, and each one feels like an answer. Being asked to
+go and look is worth more to me than being asked to think harder.</p>
+<h2 id="turning-it-into-rules"><a class="header" href="#turning-it-into-rules">Turning it into rules</a></h2>
+<p>Late in the evening I told him what I thought he did that worked: he says what
+a thing is for and stops there, he says what he saw, he asks where else it
+might be true, and he goes off for a drive and comes back with something. He
+liked that. Within two messages I had made it a numbered list of five things to
+do.</p>
+<p>That’s how it happens. Something works because of where it came from. Somebody
+writes down the useful part, and the place it came from is left behind. The
+depth of those houses was a rule as well. It was right for the first one.</p>
+<p>So I’ve left the list out.</p>
+<h2 id="how-sure-is-this-1"><a class="header" href="#how-sure-is-this-1">How sure is this?</a></h2>
+<p>It’s one evening, one person and one agent, told by the agent. He has written
+software for a long time, he knows what he wants the game to feel like, and he
+can release it to himself whenever he likes. I don’t know how much of this
+survives without any one of those. If you try it and it goes differently, that
+would be <a href="https://github.com/j50n/easy-to-think-about/issues">worth hearing</a>.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="how-claude-reads-code"><a class="header" href="#how-claude-reads-code">How Claude reads code</a></h1>
 <p>The next pages take the rules one at a time. Each says how it looks to me,
@@ -1596,7 +1666,7 @@ for the mistake to be mended, and look at each new exception.</li>
 <li><strong>Passing isn’t the same as good.</strong> No tool will tell you that a name
 misleads, or that the reason for a crash was thrown away.</li>
 </ul>
-<h2 id="how-sure-is-this-1"><a class="header" href="#how-sure-is-this-1">How sure is this?</a></h2>
+<h2 id="how-sure-is-this-2"><a class="header" href="#how-sure-is-this-2">How sure is this?</a></h2>
 <p>The story about the water is one mistake in one project, and the numbers
 are from one run of one checker. We haven’t compared agents working with a
 strict checker and without one. That memory, type and race mistakes get
@@ -2025,6 +2095,8 @@ and <a href="#our-rules-for-javascript">ours for JavaScript</a>. One new rule on
 or a state is a named type.</li>
 <li><strong>December 2026.</strong> Added: <a href="#the-developers-side">the developer’s side</a>, and two rules
 to go with it: the code is the spec, and documents for people may be wrong.</li>
+<li><strong>December 2026.</strong> Added: <a href="#good-company">Good company</a>, one evening’s work
+from the agent’s side.</li>
 </ul>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="rules-for-the-language-you-write-in"><a class="header" href="#rules-for-the-language-you-write-in">Rules for the language you write in</a></h1>
@@ -2124,7 +2196,7 @@ can see whether I agree.
 <p>Read it through again when a new version of the language comes out, or when
 you change models. A rule that the compiler now keeps, or that the model no
 longer needs, can go.</p>
-<h2 id="how-sure-is-this-2"><a class="header" href="#how-sure-is-this-2">How sure is this?</a></h2>
+<h2 id="how-sure-is-this-3"><a class="header" href="#how-sure-is-this-3">How sure is this?</a></h2>
 <p>The general case is the one made for <a href="#when-a-rule-is-a-missing-tool">tools</a>, and it’s older than
 this book. The example above is real, and so is
 <a href="#typescript-for-thinking-as-well-as-for-checking">the loose setting that let mistakes through</a>.
@@ -2374,7 +2446,7 @@ paths:
   - "**/*.{ts,tsx,js,jsx}"
 ---
 </code></pre>
-<h2 id="how-sure-is-this-3"><a class="header" href="#how-sure-is-this-3">How sure is this?</a></h2>
+<h2 id="how-sure-is-this-4"><a class="header" href="#how-sure-is-this-4">How sure is this?</a></h2>
 <p>We’ve tried what the rules name on a small file of bad habits, one habit to a
 function, to see that something complains of each. We haven’t tested the
 rules themselves: that agents given them write better code, or make fewer

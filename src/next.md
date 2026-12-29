@@ -72,3 +72,5 @@ find, above all where it disagrees with us. Open an issue on
   or a state is a named type.
 - **December 2026.** Added: [the developer's side](developer.md), and two rules
   to go with it: the code is the spec, and documents for people may be wrong.
+- **December 2026.** Added: [Good company](good-company.md), one evening's work
+  from the agent's side.

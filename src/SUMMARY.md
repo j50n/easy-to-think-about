@@ -4,6 +4,7 @@
 
 - [The rules](rules.md)
 - [The developer's side](developer.md)
+- [Good company](good-company.md)
 
 # Rule by rule
 

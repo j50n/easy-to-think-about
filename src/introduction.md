@@ -44,7 +44,8 @@ rely on anybody's care, mine included.
 Behind all of this is a way of working. The code is the spec, so we don't keep
 a second one. We want the strongest guarantees we can get, and as much speed as
 we can get from as little machine. And there are things that only a person can
-bring to it. [The developer's side](developer.md) is about that.
+bring to it. [The developer's side](developer.md) is about that,
+and [Good company](good-company.md) is an evening of it.
 
 These were small trials on one codebase. Each chapter says how far its
 result goes, and [one page](method.md) has the method, the limits and the
