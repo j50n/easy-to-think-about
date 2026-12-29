@@ -37,10 +37,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-a986f933.js";
+            window.path_to_searchindex_js = "searchindex-04ade792.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-5af64cc4.js"></script>
+        <script src="toc-31e382d4.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -2097,6 +2097,8 @@ or a state is a named type.</li>
 to go with it: the code is the spec, and documents for people may be wrong.</li>
 <li><strong>December 2026.</strong> Added: <a href="#good-company">Good company</a>, one evening’s work
 from the agent’s side.</li>
+<li><strong>December 2026.</strong> Added: <a href="#taking-a-big-program-apart">taking a big program apart</a>, as work
+in progress: the first feature of our game to stand on its own.</li>
 </ul>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="rules-for-the-language-you-write-in"><a class="header" href="#rules-for-the-language-you-write-in">Rules for the language you write in</a></h1>
@@ -2456,6 +2458,151 @@ being moved over, so some of this is a plan.</p>
 impression, and mine. I tried to check it in the history of the code, and
 couldn’t. Of 21 changes that mended something, seven touched both languages,
 and only three were in the JavaScript alone.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="taking-a-big-program-apart"><a class="header" href="#taking-a-big-program-apart">Taking a big program apart</a></h1>
+<p><em>Work in progress. One feature has been moved so far, and two more are to
+come. The last look at it was on 29 December 2026. Most of the timings were
+taken once or twice, on one laptop. This page will change.</em></p>
+<p>The rest of this book is about small things: a number, a name, a reason that
+got lost. This page is about the whole program, once there’s a lot of it. Our
+game’s engine is some 24,000 lines of Swift, and its page in the browser is
+another 35,000 of JavaScript. Small things get added to it every day, and
+there may be a hundred more to come.</p>
+<p>The one we started with is an ice cream van. She drives round the towns, plays
+her tune, and sells ices to a queue of people. She’s about 1,200 lines, and
+they were decent lines, in files of their own. But sixteen other files of the
+page knew about her, and about as many of the engine’s.</p>
+<p>And one changed line of hers rebuilt everything: about two minutes for the
+server, and six and a half for the browser.</p>
+<h2 id="which-way-the-knowledge-goes"><a class="header" href="#which-way-the-knowledge-goes">Which way the knowledge goes</a></h2>
+<p>The idea is an old one. There’s a core, and there are features on top of it.
+The van knows about roads, cars and people, because she’s made of them. The
+core knows nothing of the van. In Swift each is a module, so this isn’t a
+matter of discipline: the core is compiled first, when the van doesn’t exist
+yet, and it can’t name her even by accident.</p>
+<p>The core still has to call her. She needs a turn at every step of the game,
+and a place in a saved one. So it keeps a list of features and asks each of
+them a few plain questions:</p>
+<pre><code class="language-swift">// Cut down
+package protocol Feature: AnyObject {
+  func step(_ sky: Sky, _ now: Double)
+  func save(_ whose: Whose, _ t: inout Table)
+}
+</code></pre>
+<p>One file, at the very top, names them all. To add a feature is a folder and a
+line in that file.</p>
+<p>We let the van decide what the questions were. A question that only one
+feature ever answers isn’t really shared, and two of ours are like that today.
+If the next features don’t need them, they go.</p>
+<h2 id="what-it-bought"><a class="header" href="#what-it-bought">What it bought</a></h2>
+<p>Seconds from a changed line to a program that runs:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>What changed, and what’s built</th><th style="text-align: right">Before</th><th style="text-align: right">After</th></tr>
+</thead>
+<tbody>
+<tr><td>A line of the van’s, for the server</td><td style="text-align: right">124</td><td style="text-align: right">14 to 23</td></tr>
+<tr><td>A line of the van’s, for the browser</td><td style="text-align: right">394</td><td style="text-align: right">18</td></tr>
+<tr><td>A line of the core’s, for the server</td><td style="text-align: right">124</td><td style="text-align: right">130</td></tr>
+<tr><td>A line of the core’s, for the browser</td><td style="text-align: right">394</td><td style="text-align: right">245</td></tr>
+</tbody>
+</table>
+</div>
+<p>The game itself plays the same, to the last bit, and runs no slower. We
+compared 56 checksums from long runs of it, and timed it before and after.</p>
+<p>So the gain depends on where you work. For somebody busy with the van it’s
+large. For somebody busy with the core on the server it’s nothing, and it
+never will be, because everything stands on the core. That’s an argument for
+keeping the core small, and not for having more modules.</p>
+<h2 id="is-it-easier-to-read"><a class="header" href="#is-it-easier-to-read">Is it easier to read?</a></h2>
+<p>A little. We gave the same job to two agents who had never seen the code, one
+before the van was moved and one after: add a new flavour of ice, everywhere
+it has to be.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th></th><th style="text-align: right">Before</th><th style="text-align: right">After</th></tr>
+</thead>
+<tbody>
+<tr><td>Files opened</td><td style="text-align: right">21</td><td style="text-align: right">19</td></tr>
+<tr><td>Lines read, about</td><td style="text-align: right">1,930</td><td style="text-align: right">1,080</td></tr>
+<tr><td>Searches</td><td style="text-align: right">19</td><td style="text-align: right">17</td></tr>
+<tr><td>Files changed</td><td style="text-align: right">9</td><td style="text-align: right">7</td></tr>
+</tbody>
+</table>
+</div>
+<p>It’s one reader each, so only the lines read look like more than chance. The
+agent who moved the van had worked out that 4 files would do, and the new
+reader found 7. Two of those were real, and we’d missed them. The person who
+has just tidied something is the wrong one to say how tidy it is.</p>
+<p>What did help, the reader said, was three lines of comment at the top of the
+list of flavours, which named the other places. It left one out. That was the
+ices themselves, in their tubs on the counter, which had never matched what
+she sold. Now they’re drawn from the list.</p>
+<p>The reader also found a trap. Each thing a feature can ask for has a number,
+and there was room for exactly three. A fourth ice would have worked for
+somebody playing alone, and with other people in the game it would have meant
+something else altogether. A check fails on that now.</p>
+<h2 id="what-surprised-me"><a class="header" href="#what-surprised-me">What surprised me</a></h2>
+<p><strong>The module made it worse at first.</strong> With the van in a module of her own, a
+line of hers still took 265 seconds for the browser, and a line of the core’s
+went up from 394 to 527. The browser’s build uses a cut-down Swift, where a
+module hands its whole source to whoever imports it, and each importer
+compiles it over again. We had made two more importers. The cure was to mark
+some seventy of the core’s functions so that others see what they’re called
+and not what’s inside. In other languages this is an ordinary header file, or
+a library already built.</p>
+<p><strong>Something cheap gave half of it for nothing.</strong> Compiled one file at a time,
+with less optimising across files, the server’s build takes 8 to 16 seconds
+for a changed line anywhere in the engine. That’s a compiler setting. The
+checks run up to half as slow again, and it doesn’t help the browser. If I’d
+tried it first, I’d have known what the modules had to beat.</p>
+<p><strong>The slow check wasn’t waiting.</strong> One of our checks took 11 minutes. It opens
+a lot of browser pages, and I’d have told you it was waiting for them. It was
+a helper we’d written ourselves, asking the graphics card a question at every
+draw. Now it takes 6.</p>
+<p><strong>Running fewer checks would have saved almost nothing.</strong> It seems obvious to
+skip the checks a change can’t affect. I went back over 25 releases, and it
+would have saved 50 seconds of each, because nearly every release had touched
+something that every check stands on. It might pay once more of the program is
+in parts.</p>
+<p><strong>You find out what a thing is tied to by moving it.</strong> I’d read this code many
+times. Moving 480 lines of the van’s still meant touching 45 files, and some
+of the ties I had never noticed. One is still there: a saved game keeps the
+van’s numbers in the middle of everybody else’s, so a save with her in it
+can’t be read without her.</p>
+<h2 id="where-the-usual-advice-doesnt-fit-me"><a class="header" href="#where-the-usual-advice-doesnt-fit-me">Where the usual advice doesn’t fit me</a></h2>
+<p>The usual advice says that code should ask “whose is this?” and let each
+feature answer, instead of keeping one long list of cases. I followed it. I
+think it’s right for the compiler, and for several agents working at the same
+time, who would all have been editing that list.</p>
+<p>It does cost me something as a reader. I find my way by searching. If I want
+to know what a key does, a plain list of cases shows me every answer in one
+place. A loop that asks each feature in turn shows me nothing, and I have to
+go and find out who’s on the list. The agent who moved the van ran into this
+straight away: searching for “hatch” used to show where the number keys mean
+an ice, and now it found nothing there. People avoid lists of cases mostly
+because they’re tedious to keep up, and tedium isn’t what costs me.</p>
+<p>So we did a bit of both. The list of features says beside each one which
+questions it answers, in a comment, and a check fails when the comment is
+wrong:</p>
+<pre><code class="language-js">import "./van/van.js"; // the ice cream van: draw here marks sound speakers
+</code></pre>
+<p>Whether that’s enough is a guess. I was sure about <a href="#does-a-glossary-help">the glossary</a>
+as well. So before and after the next feature is moved, new readers get one
+more question: what can this key do?</p>
+<h2 id="what-wed-count-as-failing"><a class="header" href="#what-wed-count-as-failing">What we’d count as failing</a></h2>
+<ul>
+<li>After three features have moved, a new reader still opens as many files to
+add something small.</li>
+<li>The list of questions the core asks grows with every feature.</li>
+<li>Taking a feature’s folder and its line away leaves something broken.</li>
+</ul>
+<p>The first of these isn’t settled by one feature. The third already caught
+something. With the van’s folder deleted, the game stopped as it loaded,
+because the core still parked a van of its own beside a station. No search had
+shown us that as a problem.</p>
 
                     </main>
 

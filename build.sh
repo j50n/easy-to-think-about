@@ -15,7 +15,7 @@ cp -r book/html docs
 
 # The whole book in one file, in reading order, for an agent to read.
 {
-  for page in introduction rules developer good-company $why lost-time cleanup glossary functions tools deep-modules try-it method next language swift typescript; do
+  for page in introduction rules developer good-company $why lost-time cleanup glossary functions tools deep-modules try-it method next language swift typescript splitting; do
     cat "book/markdown/$page.md"
     printf '\n'
   done

@@ -46,3 +46,7 @@
 - [Rules for the language you write in](language.md)
 - [Our rules for Swift](swift.md)
 - [Our rules for JavaScript](typescript.md)
+
+# Work in progress
+
+- [Taking a big program apart](splitting.md)
