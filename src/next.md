@@ -45,6 +45,18 @@ When a rule changes, the history below says why.
   readers say by themselves whether a type would have refused the mistake,
   could have with a better one, or had nothing to do with it. (What a compiler
   can prove about races between threads is another question, and not in this.)
+- **Are an agent's mistakes a matter of locality?** People tend to assume that
+  an agent slips as a tired person does, at some rate for every hundred lines,
+  only a lower one. We don't think so. The developer's claim, from watching: the
+  more local a problem is, the less likely there's an error in it, and with the
+  whole picture and the right intention there's hardly ever one. What goes wrong is
+  what the agent wasn't looking at: the other side of a join, half of what was
+  wanted, or what a real person's hands would do. We'll sort every fix in our
+  history by where its cause lay. One thing to watch for: history holds only what got
+  past the tests and the reviews, and those are at their best with what's
+  local. So it can't tell "seldom made" from "always caught". First drafts
+  can. If the claim holds, reading an agent's code line by line looks where
+  the mistakes aren't, and the better question is what it didn't know.
 - **Is the short list as good as a long one?** We took out what Claude
   [does without being told](rules.md#what-we-left-out). That was a judgement,
   and a trial of both would settle it.
