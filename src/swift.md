@@ -91,6 +91,8 @@ current, compile five lines.
   limits from the type (allCases), never a number. A switch over our own
   enum names every case; default: only to pick a few out of many. No !,
   try!, as! outside tests.
+- Nobody, nothing and not yet are an optional, never -1 or another number
+  that's legal and means no. For a save or a wire, make it flat there only.
 - Unsafe: passing an address to C, the OS or JavaScript is ordinary; it
   never leaves its closure. Beyond that, lightly and with a reason. For
   speed: stop, measure against Span, explain it to me.

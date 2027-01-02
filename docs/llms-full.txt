@@ -1817,6 +1817,14 @@ helps an agent is what helps a team, and the agent feels the lack of it first.
 - When you check an agent's change, don't read it line by line for slips. Ask
   what it didn't know, and who else has to agree with it.
 - Then try the thing. Nothing else finds the last row of that table.
+- When you mend one, find the hole in the net that let it by, and write both down in
+  the commit. We couldn't say what caught five of our 13. The people who programmed the
+  Space Shuttle could have told you for every error: they kept [a history of
+  each one][shuttle], with how it got in and how it slipped past every check. Their rule was
+  "Don't just fix the mistakes, fix whatever permitted the mistake in the first
+  place." The last three versions of that program, 420,000 lines each, had one error apiece.
+
+[shuttle]: https://eng.auburn.edu/~kchang/comp6710/readings/They%20Write%20the%20Right%20Stuff.pdf
 
 ## How far to trust this
 
@@ -2189,6 +2197,9 @@ find, above all where it disagrees with us. Open an issue on
 - **January 2027.** Added: [what broke, and where](what-broke.md), from the history
   of our game, with [what a join is](what-broke.md#what-a-join-is), and three open
   questions that come of it.
+- **January 2027.** Added for agents: look for the hole in the net when an error
+  is mended, and ask who else has to agree with a change. For Swift: nobody is an
+  optional, never -1.
 
 # Rules for the language you write in
 
@@ -2404,6 +2415,8 @@ current, compile five lines.
   limits from the type (allCases), never a number. A switch over our own
   enum names every case; default: only to pick a few out of many. No !,
   try!, as! outside tests.
+- Nobody, nothing and not yet are an optional, never -1 or another number
+  that's legal and means no. For a save or a wire, make it flat there only.
 - Unsafe: passing an address to C, the OS or JavaScript is ordinary; it
   never leaves its closure. Beyond that, lightly and with a reason. For
   speed: stop, measure against Span, explain it to me.

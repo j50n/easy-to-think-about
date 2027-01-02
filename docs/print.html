@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-89cfd432.js";
+            window.path_to_searchindex_js = "searchindex-cb9c8e1d.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-627ec1dd.js"></script>
@@ -1810,6 +1810,12 @@ adds little.</li>
 <li>When you check an agent’s change, don’t read it line by line for slips. Ask
 what it didn’t know, and who else has to agree with it.</li>
 <li>Then try the thing. Nothing else finds the last row of that table.</li>
+<li>When you mend one, find the hole in the net that let it by, and write both down in
+the commit. We couldn’t say what caught five of our 13. The people who programmed the
+Space Shuttle could have told you for every error: they kept <a href="https://eng.auburn.edu/~kchang/comp6710/readings/They%20Write%20the%20Right%20Stuff.pdf">a history of
+each one</a>, with how it got in and how it slipped past every check. Their rule was
+“Don’t just fix the mistakes, fix whatever permitted the mistake in the first
+place.” The last three versions of that program, 420,000 lines each, had one error apiece.</li>
 </ul>
 <h2 id="how-far-to-trust-this"><a class="header" href="#how-far-to-trust-this">How far to trust this</a></h2>
 <p>Thirteen is a small number, from one game. I found them by searching the commits,
@@ -1913,6 +1919,13 @@ other files, plain JavaScript: missed by the author, by the tests and by an
 undefined-names check. TypeScript run over a copy of the files, with no
 annotations, names the line in 6 s. Its first run also found an
 unnoticed bug.</li>
+<li><strong>What really broke</strong> (one game’s whole history: about 1,300 commits, 67k lines; sorted
+by one reader). 13 found: freezes, crashes, things lost. Strict types would have
+stopped 8, and all 6 that stopped the program dead. None was a step of
+logic wrong in itself with all it needed in view. They lay
+<a href="#what-a-join-is">at joins</a>: two pieces disagreeing, and one of them not
+looked at. JavaScript broke 2.8 times as often per line as Swift (90% range 0.9 to 8.4).
+Where it’s known, playing it caught 5, tests 2, a log 1.</li>
 <li><strong>A spec beside the code</strong> (n=1 project, on the day it was being rewritten).
 12 pages, 11k words. 32 of its 140 code-like names weren’t in the code, and it
 ruled out a login limiter that existed and whose comment cited it. Replaced by
@@ -1927,6 +1940,17 @@ other codebases.</li>
 and offer it.</li>
 <li>If the project has no rules for the language it’s in, offer to draft them:
 <a href="#rules-for-the-language-you-write-in">what to cover</a>. Your habits come from every year of it.</li>
+<li>Before you call a change done: who else has to agree with this, and have I
+looked at them? That’s the callers, the reader of what you write, last month’s saved
+data, the other program, and the person’s hands.</li>
+<li><strong>When you mend a real error, look for the hole in the net.</strong> Something let it by:
+the types, the tests, the review, you. The fix closes one place, and the next error
+comes through the same hole. So say in the commit what went wrong as a person met it, how
+it got in, what caught it, and what let it by (“not known” will do), with
+nothing in it that’s sensitive. And while you can still see it, take a moment: would
+a type, a test, a rule or a tool stop others like it? Small: do it with the
+fix. Big: offer it. None: say so and go on. It’s for errors that somebody met, not for taste or
+for slips mended on the way, and it’s never about blame.</li>
 <li>Adding a variant: grep for an existing one to find every table and switch,
 and for the enum’s size written as a literal.
 Don’t trust a comment to list them.</li>
@@ -2284,6 +2308,9 @@ in progress: the first feature of our game to stand on its own.</li>
 <li><strong>January 2027.</strong> Added: <a href="#what-broke-and-where">what broke, and where</a>, from the history
 of our game, with <a href="#what-a-join-is">what a join is</a>, and three open
 questions that come of it.</li>
+<li><strong>January 2027.</strong> Added for agents: look for the hole in the net when an error
+is mended, and ask who else has to agree with a change. For Swift: nobody is an
+optional, never -1.</li>
 </ul>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="rules-for-the-language-you-write-in"><a class="header" href="#rules-for-the-language-you-write-in">Rules for the language you write in</a></h1>
@@ -2468,6 +2495,8 @@ current, compile five lines.
   limits from the type (allCases), never a number. A switch over our own
   enum names every case; default: only to pick a few out of many. No !,
   try!, as! outside tests.
+- Nobody, nothing and not yet are an optional, never -1 or another number
+  that's legal and means no. For a save or a wire, make it flat there only.
 - Unsafe: passing an address to C, the OS or JavaScript is ordinary; it
   never leaves its closure. Beyond that, lightly and with a reason. For
   speed: stop, measure against Span, explain it to me.

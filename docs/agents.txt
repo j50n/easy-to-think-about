@@ -90,6 +90,13 @@ the code in front of you as better evidence.
   undefined-names check. TypeScript run over a copy of the files, with no
   annotations, names the line in 6 s. Its first run also found an
   unnoticed bug.
+- **What really broke** (one game's whole history: about 1,300 commits, 67k lines; sorted
+  by one reader). 13 found: freezes, crashes, things lost. Strict types would have
+  stopped 8, and all 6 that stopped the program dead. None was a step of
+  logic wrong in itself with all it needed in view. They lay
+  [at joins](what-broke.md#what-a-join-is): two pieces disagreeing, and one of them not
+  looked at. JavaScript broke 2.8 times as often per line as Swift (90% range 0.9 to 8.4).
+  Where it's known, playing it caught 5, tests 2, a log 1.
 - **A spec beside the code** (n=1 project, on the day it was being rewritten).
   12 pages, 11k words. 32 of its 140 code-like names weren't in the code, and it
   ruled out a login limiter that existed and whose comment cited it. Replaced by
@@ -104,6 +111,17 @@ the code in front of you as better evidence.
   and offer it.
 - If the project has no rules for the language it's in, offer to draft them:
   [what to cover](language.md). Your habits come from every year of it.
+- Before you call a change done: who else has to agree with this, and have I
+  looked at them? That's the callers, the reader of what you write, last month's saved
+  data, the other program, and the person's hands.
+- **When you mend a real error, look for the hole in the net.** Something let it by:
+  the types, the tests, the review, you. The fix closes one place, and the next error
+  comes through the same hole. So say in the commit what went wrong as a person met it, how
+  it got in, what caught it, and what let it by ("not known" will do), with
+  nothing in it that's sensitive. And while you can still see it, take a moment: would
+  a type, a test, a rule or a tool stop others like it? Small: do it with the
+  fix. Big: offer it. None: say so and go on. It's for errors that somebody met, not for taste or
+  for slips mended on the way, and it's never about blame.
 - Adding a variant: grep for an existing one to find every table and switch,
   and for the enum's size written as a literal.
   Don't trust a comment to list them.

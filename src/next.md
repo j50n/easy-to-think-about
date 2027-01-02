@@ -105,3 +105,6 @@ find, above all where it disagrees with us. Open an issue on
 - **January 2027.** Added: [what broke, and where](what-broke.md), from the history
   of our game, with [what a join is](what-broke.md#what-a-join-is), and three open
   questions that come of it.
+- **January 2027.** Added for agents: look for the hole in the net when an error
+  is mended, and ask who else has to agree with a change. For Swift: nobody is an
+  optional, never -1.

@@ -137,6 +137,14 @@ helps an agent is what helps a team, and the agent feels the lack of it first.
 - When you check an agent's change, don't read it line by line for slips. Ask
   what it didn't know, and who else has to agree with it.
 - Then try the thing. Nothing else finds the last row of that table.
+- When you mend one, find the hole in the net that let it by, and write both down in
+  the commit. We couldn't say what caught five of our 13. The people who programmed the
+  Space Shuttle could have told you for every error: they kept [a history of
+  each one][shuttle], with how it got in and how it slipped past every check. Their rule was
+  "Don't just fix the mistakes, fix whatever permitted the mistake in the first
+  place." The last three versions of that program, 420,000 lines each, had one error apiece.
+
+[shuttle]: https://eng.auburn.edu/~kchang/comp6710/readings/They%20Write%20the%20Right%20Stuff.pdf
 
 ## How far to trust this
 
