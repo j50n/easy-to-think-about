@@ -9,17 +9,20 @@ python3 check-quotes.py
 # The pages of "Rule by rule", in the order of the contents.
 why=$(sed -n 's|.*(\(why/.*\)\.md).*|\1|p' src/SUMMARY.md)
 
-rm -rf book docs
-mdbook build
-cp -r book/html docs
+# Not in book/: an `mdbook serve` somebody has open writes there too, whenever a page is saved, and took files away under this one's hands once.
+out=$(mktemp -d)
+trap 'rm -rf "$out"' EXIT
+mdbook build --dest-dir "$out"
+rm -rf docs
+cp -r "$out/html" docs
 
 # The whole book in one file, in reading order, for an agent to read.
 {
   for page in introduction rules developer good-company $why lost-time cleanup glossary functions tools deep-modules try-it method next language swift typescript splitting; do
-    cat "book/markdown/$page.md"
+    cat "$out/markdown/$page.md"
     printf '\n'
   done
 } > docs/llms-full.txt
 
 # And the page for agents, plain.
-cp book/markdown/for-agents.md docs/agents.txt
+cp "$out/markdown/for-agents.md" docs/agents.txt

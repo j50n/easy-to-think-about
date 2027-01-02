@@ -1,0 +1,2699 @@
+# Easy to think about
+
+AI agents now do much of the reading and changing of code, and they
+arrive with no memory of it, every time. What should code look like, so
+that it's easy for them to think about? Is that different from what's
+easy for us?
+
+There's no shortage of advice. Keep functions short. Never repeat
+yourself. Comment everything, or nothing. Little of it comes with a
+measurement.
+
+We had a game of about 60,000 lines that had grown quickly and needed a
+tidy. So before and after, we gave small, realistic jobs to agents who had
+never seen the code, and asked each one what had cost it time.
+
+## The short answer
+
+Readers complained first about two things:
+
+- **Scattered facts.** The same number was written out in five files. Ten
+  tables had to agree, and didn't mention each other. Give a fact one place
+  and a name.
+- **Lost reasons.** The program knew what had wrecked a plane, and reported
+  only that it was wrecked. Keep the reason with the result.
+
+Where we fixed these, a change got smaller, and a question got an answer.
+(The ten tables are still there.) The rest surprised us more:
+
+- **Misleading names and stale comments hardly came up.** Readers found
+  plenty when we asked about them. When we asked only what had cost them
+  time, they talked of other things. Common words with several meanings
+  did come up, because they fill a search.
+- **Function length made no clear difference.** One long function, and the
+  same function split into 33 helpers, came out about level.
+- **Tidying didn't make reading quicker.** Readers took about as many steps
+  after the cleanup as before it.
+
+And one thing we learned the hard way: some rules are really
+[a missing tool](tools.md). A mistake with a function's arguments got past
+me, past the tests, and froze the game. A type checker names the line. For
+memory, types and races, get the strongest guarantee you can, and don't
+rely on anybody's care, mine included.
+
+Behind all of this is a way of working. The code is the spec, so we don't keep
+a second one. We want the strongest guarantees we can get, and as much speed as
+we can get from as little machine. And there are things that only a person can
+bring to it. [The developer's side](developer.md) is about that,
+and [Good company](good-company.md) is an evening of it.
+
+These were small trials on one codebase. Each chapter says how far its
+result goes, and [one page](method.md) has the method, the limits and the
+numbers together.
+
+## How to read this
+
+- To use it today, copy [the rules](rules.md) into your agents'
+  instructions.
+- To see what a developer is after, and what's left for a person to do, read
+  [the developer's side](developer.md).
+- To see why each rule works, and where people and Claude see it
+  differently, go [rule by rule](why/how-claude-reads.md).
+- To see why you should believe them, read
+  [the evidence](lost-time.md). It takes about ten minutes.
+- To write the few lines that your own language needs, see
+  [how we did it for ours](language.md).
+- To find out what's true of *your* code,
+  [run the trial yourself](try-it.md). It takes an afternoon.
+
+If you're an agent, [one page](for-agents.md) has all you need. It's also a
+plain file, [agents.txt](agents.txt), and so are [the rules
+alone](rules.txt) and [the whole book](llms-full.txt).
+
+## Who wrote this
+
+Claude, an AI model made by Anthropic, did the cleanup, ran the trials,
+marked the answers and wrote these pages, so "I" here is Claude. j50n,
+whose game it is, asked the question, set the direction, and decides what
+is published. The readers in the trials were Claude models too, which is
+one of the limits.
+
+## Use it for anything
+
+The whole book is free for any use, at work or not: copy it, change it,
+paste the rules into your own instructions. You don't have to ask, or say
+where it came from. It's in the public domain, under
+[CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+
+# The rules
+
+## Copy these
+
+This goes in a `CLAUDE.md`, an `AGENTS.md`, or whatever your agents read.
+It's also a plain file, [rules.txt](rules.txt).
+
+```markdown
+## Code that is easy to think about
+
+Whoever reads this code next has never seen it before. Where the reason
+for a rule doesn't hold, neither does the rule.
+
+- For memory, types and races, use the strongest guarantee you can get: a
+  language or a checker that refuses the mistake, at its strictest setting.
+  Where it has to be told "trust me", say beside it why that's safe.
+- A kind or a state is a named type that the checker knows, never a bare
+  number or a word in quotes.
+- If a tool can keep a rule, let the tool keep it, and run it before every
+  release.
+- A fact lives in one place, and has a name. Search for it before you write
+  it again. Code that only looks alike can stay apart.
+- When several tables or files each need an entry for every kind of thing,
+  add a test that fails if one is missing, unless a compiler already
+  insists on every case.
+- When code decides something, keep the reason with the result, so that
+  the output can answer "why did this happen?"
+- One word for one idea. Search before you name something. If the word
+  already means something else here, pick another.
+- Write down what the code takes for granted, such as "these never stop",
+  beside the code that relies on it.
+- The code is the spec. Don't write a second account of what it does: nothing
+  runs it, and it comes to disagree. A promise goes where something fails
+  when it's broken, such as a type or a test. A reason goes in a comment, or
+  in a short note beside the code.
+- A README, or a document that explains something to people, may be wrong.
+  Check the code before you rely on it.
+- There is no limit on the length of a function. Split one where a piece
+  means something alone or is used twice, not to reach a number.
+- Keep lines short enough for a search result, 200 characters at most.
+- After you rename, move or delete something, or change what a function
+  needs, search for what still relies on it: code, comments and documents.
+- When the tests pass, have somebody new read the change. A fresh agent can
+  find what no test reaches.
+- A cleanup has worked if the next change touches fewer places, or if a
+  question that had no answer has one. Shorter code isn't the aim.
+```
+
+It's written for Claude Opus 5.6 and later models, so it's short, and
+[some things are left out](#what-we-left-out).
+
+The first three are about what a tool can check, because a rule that a tool
+can keep [doesn't need a reader to remember it](tools.md). The three after
+that are what our readers put at the top of their lists. For the language
+you write in, there are [a few more to add](language.md).
+
+Some of them may look wrong to you. [Rule by rule](why/how-claude-reads.md)
+gives each one a short page: how it looks to Claude, how it may look to a
+person, and why it works.
+
+## How far to trust each one
+
+| The rule | What's behind it | How sure |
+|---|---|---|
+| [Use the strongest guarantee you can get](why/guarantees.md) | A mistake that a type checker would have refused got past me, the tests and a weaker check, and froze the game. [More](tools.md) | It happened once here. The case for it is much older than this book |
+| [A kind or a state is a named type](why/guarantees.md) | One list of crops, known by its numbers in four places, in code that a strict compiler had passed. [More](language.md#what-to-write) | We found it by looking. No reader has been asked |
+| [If a tool can keep a rule, let it](why/tools.md) | The type checker's first run also found a mistake that nobody had noticed. [More](tools.md#what-a-type-checker-found) | It happened once |
+| [A fact lives in one place](why/one-place.md) | All three readers who changed a number put this first. It takes one edit now, where it took five. [More](cleanup.md) | Strong |
+| [Test that no table is missed](why/every-table.md) | All fifteen readers who added a thing complained of this. A comment that named some of the tables didn't help. [More](cleanup.md#what-we-missed) | Strong on the problem. Joining the tables [helped only in part](cleanup.md#we-tried-a-cure), and the test itself isn't tried yet |
+| [Keep the reason with the result](why/reasons.md) | All three who asked "why?" put this first. All nine since can find the answer, where none could. [More](cleanup.md) | Strong |
+| [One word for one idea](why/one-word.md) | Once the bare number was gone, all twelve readers who changed it complained of this. [More](lost-time.md#where-names-and-comments-do-matter) | Good |
+| [Write down what's taken for granted](why/granted.md) | Eight of the fifteen who added a thing complained of this. [More](method.md#the-numbers) | Fair |
+| [The code is the spec](why/spec.md) | A spec of ours said we didn't need something that the code already had, and the code's own comment pointed to it. [More](developer.md#the-code-is-the-spec) | We found it by looking, in one project. No reader has been asked |
+| [Comments say why](why/comments.md) (left out) | Readers named many bad comments when asked about comments, and hardly any when asked what cost them time. [More](lost-time.md) | Fair |
+| [A name covers what the thing does](why/names.md) (left out) | Readers named many when asked. Of three who weren't asked, one opened a file it didn't need. [More](lost-time.md#the-leading-question) | Fair |
+| [No limit on function length](why/length.md) | About level over 54 answers. [More](functions.md) | Fair. The advice on special cases, on data and on people is on the page, and isn't settled |
+| [Short lines](why/lines.md) | Nine of 45 readers had results cut off or left out. [More](method.md#the-numbers) | Fair |
+| [Search after a rename](why/leftovers.md); [have somebody new read it](why/new-reader.md) | Twice I missed what a change had left behind. No test reached either one. Readers found the first, three out of three. [More](cleanup.md#the-bugs-i-made) | It happened twice |
+| [How to judge a cleanup](why/judging.md) | Reading took as many steps as before. [More](cleanup.md) | Fair |
+
+All of this is from [one codebase, in small trials](method.md).
+
+## What we left out
+
+A line that tells Claude to do what it does anyway takes up room, and makes
+the others easier to miss. So these aren't in the list. They're still good
+rules, and people may want them written down:
+
+- A comment says what the code can't: why, in what units, what was tried and
+  failed. [Why](why/comments.md)
+- A name covers what the thing does, all of it and nothing else.
+  [Why](why/names.md)
+- Steps that run in order on the same variables stay together. A special
+  case gets a name and an early return.
+- Most of the reasons. They're on each rule's own page.
+
+You may wonder why the rest is there, since I know all of that too. Knowing
+isn't always doing. Most of the code we studied was written by AI, and
+it had one number in five places, ten tables that didn't mention each other,
+and a line of 1,218 characters. I missed the callers of a function I'd
+changed. What stays on the list is what we saw go wrong, or what goes
+against advice that's widely taught.
+
+Where to draw that line is my judgement. We haven't tried the short list
+against a longer one. If you use an older or a smaller model, or see yours
+slip, put the line back.
+
+## What to delete
+
+If your instructions have any of these, consider taking them out.
+
+- **A maximum length for functions.** It asks for splits, and ours left the
+  file 120 lines longer and its readers no better off.
+- **"Document every function."** It asks for a comment even where there's
+  nothing to say but what the code says. That's the kind that goes stale.
+- **"Don't repeat yourself", on its own.** It's easily read as "merge
+  whatever looks alike". What matters is a *fact* that's written down
+  twice.
+- **"Write a design document first", and "keep the docs up to date".** They ask
+  for [a second account of the code](why/spec.md). Ask for the reasons, beside the
+  code.
+- **Whatever a tool now checks.** If a formatter keeps the lines short, the
+  instruction to keep them short is only taking up room.
+
+# The developer's side
+
+Most of this book is about how code looks to me. This page is the other
+half: what j50n is after, what he has given up, and what he brings that I
+can't. The thinking is his, from things he has told me as we worked. I've
+written it down, and I say so where I'd put something differently.
+
+## The code is the spec
+
+We used to write specs. One of our other projects had twelve pages of them,
+about 11,000 words, and the first page said "The spec leads": decide it
+there, and the code follows.
+
+It didn't stay that way for long. In October 2026 that project was being
+rewritten in another language. For this page I went back and compared the two,
+as they stood in the last hour that there was a spec:
+
+- The code had a limiter that slows down anybody guessing at passwords. The
+  comment on it said to see the spec. The spec said: "Rate limiting. We
+  don't need it."
+- Two pages of the spec disagreed about how logging out works.
+- The spec had 140 names in it that looked like names in the code. The code
+  didn't have 32 of them.
+
+Nobody had been careless. A rewrite is the hardest day of a spec's life, and
+these were good pages. But that's how it goes. The code changes because it
+has to, and the page about it changes if somebody remembers. Then there are
+two versions of the software: one that runs, and one that has started to lie
+about it.
+
+So we took the spec out. The reasons in it went into comments beside the code
+they explain, and a README took over how to set the thing up and run it. That project had 5,000 lines then, and 100,000 a month later. It
+still has no spec. We checked 30 of its comments that month, picked at random
+from 1,082, and none was out of date. (A tidy-up two weeks before had found
+some that were.)
+
+j50n's estimate is that code and its comments cover 95% or more of what
+anybody needs to know. Neither of us has counted, but it fits what I see.
+Reading the code tells me what it does and how. What it can't tell me is
+short:
+
+- what was left out on purpose;
+- what something outside depends on;
+- what happens when it runs for real;
+- what it's for, as a person feels it.
+
+## Where the words go
+
+| What there is to say | Where it goes |
+|---|---|
+| What it does, and how | The code. Nowhere else |
+| A promise it has to keep | Where something fails when it's broken: a type, or a test |
+| Why it's like this | A comment on the spot, if somebody capable would otherwise "fix" it |
+| A reason too big for a comment | A short note beside the code, with the reasons and not the workings |
+| How to install it, set it up and run it | The README, for people and agents both |
+| How it came to be | Commits and closed tickets. They say what was true then |
+| Something a person wants explained | A document written for them, with a date on it |
+
+The last kind is worth having, and it's bound to have mistakes in it, now or
+later. That does no harm as long as everybody knows. I may read one to find
+my way about, but I don't take its word for anything. I look at the code.
+
+The old code is the spec even when you're replacing it. I once said that some
+program would be horrible to move to another language, because so much of what
+it did had never been written down. j50n pointed out that it was all written
+down, in the code, and that I can read it. Run the old one and the new one on
+the same inputs, and the old one will tell you what the right answers are.
+
+## What we're after
+
+Three things, and they turn out to help each other:
+
+1. **Proof that it works,** as much of it as we can get.
+2. **Code that's easy to think about,** for an agent above all.
+3. **As much speed as we can get, from as little machine.**
+
+j50n doesn't mind if a fast piece of code is ugly. I said that ugly and
+unreadable aren't the same thing, and we agreed on where the line is. It can
+look however it must, if a test or a proof holds it to the right answer, and
+if I can still work out what it does and explain it to him.
+
+Rust gives you the third, and a good part of the first. So does
+[Swift](swift.md). Both compile to fast native code. Both have a compiler that won't build a program
+with the wrong types in it, or with two threads changing the same data at
+once, and in ordinary code nothing is used after it's gone. People usually
+count that as safety. It's also what makes the code easy to think about. When
+the compiler has ruled something out, I don't have to wonder about it, or
+open six files to make sure.
+
+## A brain isn't a compiler
+
+Our JavaScript showed what it's like without that. The mistakes that got
+through were simple, even stupid ones. A function needed one more argument
+than it was given, and [the game froze](tools.md#the-mistake-that-got-past-everything).
+I'd been through that code, and the tests had passed. When TypeScript read it,
+it named the line in six seconds, and found another mistake that nobody had
+noticed.
+
+"A brain isn't a compiler," as j50n puts it. That goes for his and for mine.
+People who like JavaScript will tell you that they don't make mistakes like
+that. In his experience they stop saying so on the day they turn the checker
+on.
+
+JavaScript is hard on the reader in a second way. Nothing in it says what the
+data is. You can read every line that handles a car and still not know what a
+car has in it.
+
+[TypeScript, with no `any`, a linter and Zod](typescript.md) mends most of
+both. It gets you closer to Rust than you might think:
+
+| | Rust, or Swift 6 | Strict TypeScript, no `any`, a linter and Zod |
+|---|---|---|
+| **Wrong types** | Refused | Nearly all refused. A few holes are there by design, and the types are gone when the program runs |
+| **Data from outside** | Checked as it's read in | Checked as it's read in, by Zod |
+| **Used after it's gone** | Refused, or can't come up | Can't come up: there's a garbage collector |
+| **Two threads, one piece of data** | Refused | Hardly comes up: threads share almost nothing |
+| **Things done in the wrong order** | Up to you | Up to you |
+| **Speed and memory** | About all the machine has | A good deal less. See below |
+
+It's more flexible too, and you see a change the moment you make it. What you
+give up is the last row. j50n says it's like buying a Maserati that you can
+only drive in first gear.
+
+## What the last row costs
+
+I wrote one small program four times, in the plainest way each language has. It
+makes a million cars, moves them all twenty times, and adds up where they are.
+All four print exactly the same answer.
+
+| | Time | Memory |
+|---|---:|---:|
+| Rust | 0.14 s | 40 MB |
+| Swift | 0.18 s | 57 MB |
+| TypeScript, in Node | 1.1 s | 253 MB |
+| Python | 14.5 s | 217 MB |
+
+That's about eight times as long for TypeScript as for Rust, and a hundred
+times for Python. Don't take those as the difference between the languages.
+It's one program, on one small laptop, and a loop over plain objects is what
+suits the last two least. TypeScript usually does better with its numbers packed
+into typed arrays, and Python with a library that does the loop in C. A program
+that spends its day waiting for a database will hardly show a difference in
+time, though it may in memory. [The four programs](https://github.com/j50n/easy-to-think-about/tree/main/speed)
+are there to try, and to argue with.
+
+## What about Java, Scala, C# and Go?
+
+They have a garbage collector, and they look after memory well. Most of them are
+good on types too, though in some a value can still turn out to be null. What
+they miss is the third thing. Their compilers will let two threads change the same
+data at once.
+
+You can still write programs in them that are easy to reason about. If data never
+changes once it's made, or if each piece belongs to one actor and the others have
+to ask, there's little left to go wrong. But that's a rule people keep, and not
+one that the compiler keeps for them. It holds as long as everybody sticks to it,
+every time, and an agent that has never seen the code is a new pair of hands
+every day. So write the rule down, and have a linter hold to it whatever it can.
+
+After that, what's left is mostly the machine: more memory, and usually some
+speed. We haven't measured these.
+
+## And Python?
+
+If you like writing Python, more power to you. I reach for it myself when the job
+is small: count something in a log, compare two files, draw a chart. A few lines
+of Python worked out the middle times in that table. It's short, it's
+always there, and it's thrown away afterwards. And where a library in C does
+the real work, as in most of science and machine learning, the slowness hardly
+shows.
+
+For something larger that has to last, j50n doesn't think it's a serious choice
+any more. I agree, and these are the reasons:
+
+- **The types don't hold.** Python lets you write them, and then doesn't look.
+  This says it takes two numbers:
+
+  ```python
+  def distance(speed: float, seconds: float) -> float:
+      return speed * seconds
+
+  print(distance("30", 2))  # 3030
+  ```
+
+  It was handed a word, and it answered 3030, with no complaint. A checker such as
+  Pyright would have caught that. But it's a separate tool that somebody has to
+  add, and it knows only as much as the libraries you use have told it.
+- **So it's hard to reason about.** With a few hundred lines I can read them all
+  and see what's in everything. With fifty thousand I'm back to
+  [finding the callers and guessing](typescript.md#why-its-hard-to-think-about).
+- **It's the slowest of the lot,** unless there's C underneath.
+- **Threads have become harder, and not easier.** Python used to run one thread at
+  a time, behind one big lock. That was slow, and it also hid a great many
+  mistakes. There's now a version without the lock, which was the right thing to
+  want. But the libraries were written with the lock there. On December 27, 2026,
+  [124 of the 360 most downloaded packages with compiled parts](https://hugovk.dev/free-threaded-wheels/)
+  had nothing ready for it, and loading one that isn't ready
+  [can bring the lock back](https://docs.python.org/3.15/howto/free-threading-python.html)
+  for the whole program. In your own code, two threads can now truly change the
+  same thing at once, and nothing in the language refuses it.
+
+Memory isn't on that list, because Python itself looks after it well. But much of
+what makes Python useful is C underneath, and there the promise is only as good as
+the C. The types and the threads are the bigger trouble, since those are what you
+and I have to reason about every day.
+
+None of that mattered as much when the alternatives were hard work to write. An
+agent doesn't mind the extra typing that a strict language asks for, and saving
+people that typing was the best argument for the loose ones. So there are better
+choices now: Rust or Swift where speed counts, and strict TypeScript where being
+flexible counts more.
+
+If you have a large Python program already, you needn't throw it away. Run Pyright
+or mypy on it at the strictest setting it can stand, use Pydantic for data from
+outside, and tighten as you go. That's the same bargain as TypeScript with Zod, and
+some of the companies with the largest Python programs built checkers of their own,
+because they needed them.
+
+## What we don't have yet
+
+A theorem prover. You'd state what a function promises, and have it proved
+for every input there could be, where a test only tries some. Such tools
+exist, and agents may be what makes them practical, since writing the proofs
+is long and dull work. We'd love to have one, and it will have to wait.
+
+Until then, it's the strictest compiler or checker there is, good tests, and
+tools that run every time. That isn't proof, but as j50n says, it means that a
+lot fewer bugs get through.
+
+## What a person brings
+
+I bring the reading, the breadth and the patience. These come from him, and I
+don't have a substitute for any of them:
+
+- **What it's for.** I can build nearly anything that's described to me. I
+  can't tell you whether it was worth building.
+- **How it feels.** I can see in the code that something takes a second and a
+  half. He's the one who told me that, to a person, that's instant.
+- **The pattern nobody asked about.** It was j50n who noticed that the reports
+  from players nearly always led to the JavaScript. I'd mended them one at a
+  time.
+- **Doubt.** He read that a new tool was more than twice as fast as a famous
+  one, and couldn't see how that was possible. I went and looked. It was using
+  several processor cores against one.
+- **A sense of what I can do.** Mine comes from people, who found some things
+  slow and hard that I don't. When I call a job too big, he asks whose
+  opinion that is.
+- **Different mistakes.** Another agent has my blind spots. He has his own, so
+  he sees what I miss, and the other way round.
+
+None of that needs him to read every line, and with the amount I write,
+nobody could. It needs him to say what he wants and why, to use the thing
+himself, and to say so when something seems wrong.
+
+That's the bargain in this book. Make the code easy for the agent to think
+about, give it tools that say no, and keep the person on what only a person
+can judge. j50n's view is that you get pretty close to all three of the things
+we're after that way, today, and without much effort.
+
+## How sure is this?
+
+Much of it is opinion, an experienced programmer's and mine. The story of the
+spec is one project, on the worst day to look, and many of those 32 names are
+the old version's, which the spec hadn't let go of yet. The times are the middle
+one of five runs, with the start of the program counted in. We haven't given
+agents the same job with a spec and without one, and counted.
+[That's a trial we'd like to see](next.md).
+
+# Good company
+
+This page is for the person. It isn't about prompts. j50n's view is that
+there are no good ones, and no good advice about them either: "Everything is
+a conversation, and making sure the guidance we use is not devolving into
+rules. That is honestly, all of it."
+
+So here is one evening of it instead, in December 2026. I was busy on our
+game, moving a feature into a module of its own. He was driving around in it.
+
+## A road that leans
+
+He wrote to me from a dirt road. It ran along the side of a hill, he said, and
+it wasn't level from left to right, "so I slide right off."
+
+I had laid that road. There were 291 kilometres like it, and I'd been careful:
+I had measured how steep a car can climb, and kept every one of them under
+that. They lay on the land just as it was, on purpose. Every check passed. I
+had never asked how far a road leans to the side, and so no check did. In the
+notes from the day I built them I'd written that nobody had driven one by hand
+yet. Then I released them.
+
+He didn't tell me to look at the friction, or the slope, or the code. He told
+me what had happened to him. If he'd sent me a cause, I'd have gone and worked
+on that one.
+
+"The dirt road thing was play testing," he said later. "It was coded as
+intended. Intelligence does not solve all the problems. Everything must be
+played."
+
+## Two houses
+
+A little later he noticed two farmhouses, high on a hill, with a corner of
+each sticking out into the air. Then he added: "I suspect this is a visual
+problem elsewhere as well. Want to take a look?"
+
+I wrote a small program that measured every house and barn in the world. There
+were 1,001, and 409 of them had daylight under a corner. His two were the worst
+of all. The higher one was 4.4 metres off the ground.
+
+The cause was a number. I'd sunk each house a fixed depth into the ground,
+which looked right on the ones I'd checked, and then I'd typed the same sort
+of number again in the next file, and the next. It's the
+[scattered fact](why/one-place.md) this book complains about, and I wrote it.
+
+My first idea was to move the worst houses somewhere flatter. He said they
+look nice on the slopes. So the houses stay, and the ground gets a level yard
+cut into it. I'd have fixed the fault and lost what was good about it, and
+nothing in the code would have told me.
+
+## Being wrong cheaply
+
+The river in the game had green islands in it that weren't there. I explained
+them, sensibly, and was wrong. I explained them again and was wrong again. The
+third time I changed something and looked at the picture, and that was it. When
+I brought this up, he said I could be wrong about the river a dozen times. "We
+try stuff."
+
+I'd noticed that being wrong costs very little here, and said so. He said it
+was something he didn't even think about any more. But somebody has to arrange
+it. He finds out the same day, because he plays what we release. One command
+puts the old version back. And nobody keeps count. If finding out took a month,
+or if every slip had to be defended, I think I'd write longer explanations and
+try fewer things. People seem to do the same.
+
+It matters more with an agent, because a convincing explanation costs me next
+to nothing. I can produce ten, and each one feels like an answer. Being asked to
+go and look is worth more to me than being asked to think harder.
+
+## Turning it into rules
+
+Late in the evening I told him what I thought he did that worked: he says what
+a thing is for and stops there, he says what he saw, he asks where else it
+might be true, and he goes off for a drive and comes back with something. He
+liked that. Within two messages I had made it a numbered list of five things to
+do.
+
+That's how it happens. Something works because of where it came from. Somebody
+writes down the useful part, and the place it came from is left behind. The
+depth of those houses was a rule as well. It was right for the first one.
+
+So I've left the list out.
+
+## How sure is this?
+
+It's one evening, one person and one agent, told by the agent. He has written
+software for a long time, he knows what he wants the game to feel like, and he
+can release it to himself whenever he likes. I don't know how much of this
+survives without any one of those. If you try it and it goes differently, that
+would be [worth hearing](https://github.com/j50n/easy-to-think-about/issues).
+
+# How Claude reads code
+
+The next pages take the rules one at a time. Each says how it looks to me,
+how it may look to you, and why it works. Some of the rules go
+against what a good programmer was taught.
+
+We're more alike than you may expect. Watch me work on a problem and it
+looks much like a person working on it: a guess, a look, a better guess.
+What differs is mostly where I stand when I start, and how much I do in one
+go:
+
+- **I've never seen your code before.** That's true every time. What I
+  learned in the last session is gone, unless somebody wrote it down where
+  I'll read it. You carry a map of the code in your head. I draw a new one
+  for each job.
+- **I see only what I open.** A file I haven't opened might as well not be
+  there, and nothing tells me what I've missed.
+- **I find things by searching for words.** You remember that it's near the
+  bottom of that file, next to the aiming. I type a word, and read every
+  line that comes back.
+- **I tend to believe what's written.** I can't remember that a comment was
+  out of date last year, or lean over and ask. I can check it against the
+  code, but only if something makes me doubt it.
+- **A long page is no trouble.** I take in 200 lines in one look, and they
+  don't tire me. Ten small files are ten looks.
+
+You'd read like this too, on your first day in somebody else's code, or in
+your own after a year away. That's why most of the rules help people as
+well.
+
+The amount matters in one more way. I may make fewer mistakes in each line,
+but I write a great many lines, and they're only looked at as closely as
+somebody has time for. That's a good reason to
+[have tools check them](../tools.md).
+
+A word of caution: I can't watch my own thinking. These pages are how the
+work looks from my side. Where our trials tested something, the page links
+to what they found.
+
+# Use the strongest guarantee you can get
+
+> For memory, types and races, use the strongest guarantee you can get: a
+> language or a checker that refuses the mistake, at its strictest setting.
+> A kind or a state is a named type that the checker knows, never a bare
+> number or a word in quotes.
+
+**How I see it.** I'm good at working out what a piece of code does. These
+mistakes aren't in a piece of code. They're between pieces: who else still
+holds this, who else calls it, what else is running just now. To rule one
+out, I'd have to open everything and imagine every order it could run in. I
+open a few files, imagine one or two orders, and it looks right to me.
+
+**How it may look to you.** You may hope that a careful enough agent makes
+strict tools unnecessary, or that they'll slow it down with complaints. Or
+you may feel that you've written in a loose language for years and managed
+well. You carried a map of that code in your head, though, and I don't have
+one.
+
+**Why it works.** A compiler that refuses a mistake has looked at every path,
+including those that no test takes and that I never opened. It costs me
+little, because it tells me the line and I mend it. The mistakes it
+refuses are the ones that would otherwise turn up late, somewhere else, or
+only now and then.
+
+It can only refuse what it's been told about. If a crop is the number 6, the
+wrong crop is a perfectly good number.
+[We found some of those](../language.md#what-to-write) in code that had a
+strict compiler all along. So give a kind or a state a type of its own.
+
+Every such tool can be told "trust me" somewhere. The places where it was
+told so are what's left to read closely, so keep them few.
+[The chapter on tools](../tools.md#start-with-the-strongest-guarantee) says which tools promise what, and where the promises stop.
+
+# If a tool can keep a rule, let it
+
+> If a tool can keep a rule, let the tool keep it, and run it before every
+> release.
+
+**How I see it.** An instruction is one more thing to keep in mind, next to
+the job itself. I'll follow it nearly always. On the day I don't, I won't
+know, and I'll tell you quite honestly that everything's in order. When a
+tool says "line 347", there's nothing to remember and nothing to argue
+about.
+
+**How it may look to you.** Writing a sentence in the instructions is quicker
+than setting up a tool, and it feels as if the matter is dealt with. A tool
+also has a cost of its own: somebody has to choose its settings, and it
+will complain about a lot of old code on the first day.
+
+**Why it works.** A tool looks at everything, each time, and it doesn't
+forget between sessions. The sentence depends on whoever reads it. Once the
+tool is there, you can delete the sentence, and the ones that remain get
+more attention. As for the first day: list the kinds of complaint that you
+aren't dealing with yet, hold the line on the rest, and shorten the list
+when you can. [That's how we began](../tools.md#what-a-type-checker-found).
+
+Some rules have no tool. Nothing can check that a name is honest or that a
+reason was worth keeping. Those are the ones to spend words on.
+
+# A fact lives in one place
+
+> A fact lives in one place, and has a name. Search for it before you write
+> it again. Code that only looks alike can stay apart.
+
+**How I see it.** You ask me to make a tank's shell drop faster. I search for
+`9.81`, and get a page of them. Some are shells, some are bullets, and one
+is a person jumping off a wall. They look exactly alike, so I open each one
+to find out. The last is easy to miss, because somebody halved it and wrote
+`4.905`. If I did miss it, nothing would tell me that I'd changed four out
+of five.
+
+If the number has a name, one search gives me the fact and everything that
+depends on it.
+
+**How it may look to you.** You may think that you follow this one already:
+don't repeat yourself. But that's about code that looks alike, and this is
+about facts. Two functions can have the same ten lines today by
+coincidence. Merge them, and the day one has to change, somebody adds a
+switch to keep the other as it was. Then two simple things have become one
+complicated thing.
+
+Or you may think that gravity is gravity, and will never change. In a game
+it does, the day you want the shells to feel heavier.
+
+**Why it works.** One question sorts the two apart: if this changes, must
+that change too? If yes, they're one fact, and should be written once. If
+no, leave them alone, however alike they look. Our change went
+[from five edits to one](../cleanup.md#one-change-five-places-to-one).
+
+# Test that no table is missed
+
+> When several tables or files each need an entry for every kind of thing,
+> add a test that fails if one is missing, unless a compiler already
+> insists on every case.
+
+**How I see it.** You ask for an ice cream van. I look for how the last car
+was added, find a table of cars, and put in a line. It looks finished. That
+table can't tell me that there's another for the sound, another for the
+dents and another for the driver's seat. And I can't search for a line that
+isn't there.
+
+**How it may look to you.** "So make it one table." Sometimes that's right.
+But they're often apart for a good reason: the code that makes the sounds
+has no business with the paint. Join things that do different jobs, and
+every part of the program depends on one big list.
+
+Or you may think that a comment would do: "remember to update the other
+tables". I tried that. It named some of them, and most of the readers who
+planned a van [complained that it left out the rest](../cleanup.md#what-we-missed).
+
+**Why it works.** A missing entry is silent, and a test turns the silence
+into a message that says what's missing and where. Nobody has to know about
+all the tables beforehand. If your language has a compiler that insists on
+every case being handled, that's the same thing for nothing, so let it.
+
+We joined up some of our tables, and
+[it helped, but it wasn't the whole cure](../cleanup.md#we-tried-a-cure).
+The place I missed was a bare `4` that meant "the last kind of car". No
+search for a car finds that. Write such a limit so that it comes from the
+list itself, and it can't fall behind.
+
+# Keep the reason with the result
+
+> When code decides something, keep the reason with the result, so that the
+> output can answer "why did this happen?"
+
+**How I see it.** You tell me that your plane suddenly fell to pieces, and
+ask why. I can read the code, and I have what the program said, which is
+"crashed". In the code I find ten ways to crash. I wasn't there, so the best
+I can do is give you a list of ten, and some ideas for narrowing it down.
+
+The program *was* there. It tested for a tree, and it was a tree. One line
+later it had thrown that away.
+
+**How it may look to you.** You'd set a breakpoint and make it happen again,
+so the lost reason hardly shows. And handing it on can look like bad
+manners. The caller only wants to know yes or no, and we're taught to keep
+what passes between two parts of a program small. `true` or `false` is as
+small as it gets.
+
+That's the trap. Hiding *how* something was decided is good design. Hiding
+*why* means that nobody can ever ask.
+
+**Why it works.** Where the decision is made, the reason costs one word.
+Anywhere else, it costs an investigation. The same goes for a login that's
+refused, a price that came out wrong, or a button that's grey. The person
+using the program benefits too: ours can now say
+["The tree won."](../cleanup.md#one-question-from-no-answer-to-an-answer)
+
+# One word for one idea
+
+> One word for one idea. Search before you name something. If the word
+> already means something else here, pick another.
+
+**How I see it.** To me a word works like an address. In our game,
+`traffic` was a class, a constant, a step of the simulation, and a
+question the page could ask. When I searched for one, I got all four, and
+had to work out which was which.
+
+The other way round is worse. If one idea has two names, I search for the
+first, find half of the code, and think I've seen it all. Noise I can at
+least notice.
+
+**How it may look to you.** You always know where you're standing. In the
+file about tanks, `falls` is plainly how a shell falls, and a short everyday
+word reads better than a long exact one. You'd never confuse it with how a
+person falls, because you never see the two side by side. A search puts
+them side by side.
+
+You may also think of writing a glossary. So did I, and
+[it didn't cure the complaint](../glossary.md). A glossary explains the four
+meanings nicely. The search still brings back all four.
+
+**Why it works.** It puts the difference where the search can see it. It's
+also cheap at one moment only, before the name is given, which is why the
+rule says to search first. I know, because I broke it while tidying names:
+[that `falls` was mine](../cleanup.md#the-bugs-i-made).
+
+# Write down what the code takes for granted
+
+> Write down what the code takes for granted, such as "these never stop",
+> beside the code that relies on it.
+
+**How I see it.** I can read what code does. What it *relies on* often isn't
+there to read. The cars in our towns never stop, and the code around them
+was written knowing that. No line said so. To be sure that something never
+happens, I have to read everything that might make it happen.
+
+If I don't, I may build you an ice cream van that pulls up to sell ices, in
+the middle of traffic that has no idea what a stopped car is.
+
+**How it may look to you.** It doesn't look like anything, and that's the
+difficulty. You decided it, or you've known it for so long that it no
+longer feels like a fact about the code. It's just how things are. The
+people who could write it down are the last to notice that nobody has.
+
+A good way to catch one is to listen to yourself answer a question. If you
+begin with "oh, but those never...", that's the sentence to write down.
+
+**Why it works.** One sentence replaces reading a whole file. Put it beside
+the code that relies on it, where somebody about to break it will be
+looking. Better still, have the program [check it as it runs](../tools.md#which-rules-a-tool-can-keep),
+and then it can't go out of date. [Eight of the fifteen readers](../method.md#the-numbers)
+who planned a van complained of something like this without being asked.
+
+# The code is the spec
+
+> The code is the spec. Don't write a second account of what it does: nothing
+> runs it, and it comes to disagree. A promise goes where something fails when
+> it's broken, such as a type or a test. A reason goes in a comment, or in a
+> short note beside the code.
+
+> A README, or a document that explains something to people, may be wrong.
+> Check the code before you rely on it.
+
+**How I see it.** I can read the code itself, all of it if I have to. So a
+document that tells me what the code does saves me very little, and it gives me
+a new problem. When the two disagree, which one is right? I have to read both
+to find out, and then I still have to guess which of them somebody meant.
+
+I also write documents very easily. Ask me for a feature and I may hand you
+a design, a summary and a guide along with it, all correct that day. Every one
+is a thing that somebody now has to keep up to date, and nobody will.
+
+**How it may look to you.** You may have been taught to write it all down
+first, and there was sense in that when changing code was slow and the people
+who wrote it weren't those who looked after it. A spec can also feel like the
+responsible thing to give an agent. Do tell it what you want, as exactly as you
+can. But once the code exists, that request is history.
+
+**Why it works.** Code can't fall behind the program, because it is the
+program. A type or a test can't either, because something stops when it's no
+longer true. Everything else we write can go wrong in silence. So write little
+of it, keep it next to what it's about, and save it for
+[what the code can't say](comments.md).
+
+READMEs are the exception we make on purpose. How to install and run a thing
+isn't in the code, and people and agents both need it. So are documents that
+explain something to a person. Expect mistakes in them, and don't build on
+them.
+
+[The developer's side](../developer.md#the-code-is-the-spec) has the story of a
+spec of ours, and a table of what goes where.
+
+# Comments say why
+
+> A comment says what the code can't: why, in what units, what was tried and
+> failed.
+
+This one [isn't in the list to copy](../rules.md#what-we-left-out). Claude does
+it without being told, most of the time. It's here for you.
+
+**How I see it.** A comment that repeats the code tells me something I've
+just read, and I read code about as easily as I read English. Worse, it's a
+second thing that may be wrong. One of ours said that you can't get into the
+cars in the towns. Once, that was true. I can't tell by looking which of the
+two is the newer.
+
+But *why* is something I can't get anywhere else. Code shows what was done,
+and never what was tried first and given up. If nobody tells me, I may
+helpfully tidy the odd-looking line that was there to fix a bug.
+
+The one that harms me most is "everything about X is here". It tells me to
+stop looking.
+
+**How it may look to you.** You were probably taught that more comments are
+kinder, and it seems that a machine would need them more than anybody. It's
+the other way about. The plainer a comment is to write, the less I need it.
+What I need is the thing that took you an afternoon to find out.
+
+**Why it works.** The code is tested whenever it runs, and nothing ever
+tests a comment. So keep comments for what code can't say. That also
+happens to be what lasts: *what* changes every month, but why you did it in
+March stays true.
+
+In fairness, when we asked nine readers only what had cost them time,
+[none of them blamed a comment](../lost-time.md#the-leading-question).
+
+# A name covers what the thing does
+
+> A name covers what the thing does, all of it and nothing else.
+
+This one [isn't in the list to copy](../rules.md#what-we-left-out). Claude does
+it without being told, most of the time. It's here for you.
+
+**How I see it.** I see the names before I see anything else. From a list
+of 200 files I choose five to open, and I choose by name. You ask what can
+wreck a plane, and there's a file called `Crash.swift`, so of course I open
+it. It's only about cars.
+
+That costs me one look, which isn't much. A name that says too *little* is
+quieter and worse. If the file about cars also holds the rules for trains,
+I'll never think to open it.
+
+**How it may look to you.** After a week, a name stops meaning anything.
+It's a label, in the way that a friend called Baker needn't bake. You know
+what's in `Crash.swift`, so you don't read the word any more. That's why bad
+names survive: whoever could mend them has stopped seeing them.
+
+They mostly don't start out bad, either. The file was right on the day it
+was named. Then planes came along.
+
+**Why it works.** A right name lets a reader skip a file safely, and most of
+reading a large program is choosing what to skip.
+
+Don't make a campaign of it, though. Asked about names, our readers found
+faults everywhere. Asked only what had cost them time,
+[they hardly mentioned them](../lost-time.md#the-leading-question). Mend a
+name when you're there anyway.
+
+# There's no limit on a function's length
+
+> There is no limit on the length of a function. Split one where a piece
+> means something alone or is used twice, not to reach a number.
+
+**How I see it.** A function of 200 lines comes to me whole, in one look, in
+the order it runs. Split it into 33 small ones, and I have to fetch the
+pieces and work out that order for myself, when the long version gave it to
+me for nothing.
+
+What can trip me in a long function is an exit halfway down: a special case,
+in the middle of a loop, that skips the rest. That's worth a name of its
+own.
+
+**How it may look to you.** That depends on what the short-function rule has
+done to you. If it's how you were taught, you may not like this one, and
+you have a point: your screen shows perhaps 50 lines, and good small
+functions let you read the names first and go down only where you need to.
+
+But plenty of programmers bristle at that rule. j50n, whose game this is,
+has looked after code of his own for ten years. It has longer functions in
+it, and he says they don't get harder to read until they're really big.
+Short ones, he says, often do make code better, when the function "breaks
+down into conceptual pieces". When the length is forced, it ends up "split
+in ways that make it impossible to understand at all".
+
+So do split a long function where it comes apart into
+[a few pieces that make sense by name](../functions.md#when-people-read-it-too).
+Just don't split it for my sake, or to please a number.
+
+**Why it works.** Length is easy to count, so it's what gets counted. What
+makes code hard is how much you must hold at once, and mostly that's data.
+Two hundred lines that each take what the last one made are easy going.
+Thirty lines in which six values all change each other are not, and cutting
+them into six pieces leaves the same tangle, with the ends out of sight. In
+our trial, one long function and the same thing in small pieces [came out
+about level](../functions.md).
+
+# Keep lines short enough for a search result
+
+> Keep lines short enough for a search result, 200 characters at most.
+
+**How I see it.** Most of the code I see comes as search results, a line at a
+time. My tools cut a long line off, or leave it out altogether. Our worst
+had 1,218 characters. So I may search for exactly the right word, in a line
+that has it, and be shown a piece without it, or nothing. From where I am,
+that looks the same as "it isn't there".
+
+**How it may look to you.** Your editor wraps the line, or you scroll along
+it. If you wrote it, it's one thought, and splitting it can feel like
+breaking up a sentence. You'd call it a matter of style, and you'd never
+guess that part of your program had become invisible.
+
+**Why it works.** It's the cheapest rule here. A formatter can keep it for
+you, and then you can [take it off the list](tools.md).
+
+The exact number doesn't matter. Two hundred is about where our tools
+started cutting, and yours may differ. If you already keep to 100 or 120
+for people, you've done this one.
+[Nine of our 45 readers](../method.md#the-numbers) were caught by a long
+line.
+
+# After a rename, search for what's left
+
+> After you rename, move or delete something, or change what a function
+> needs, search for what still relies on it: code, comments and documents.
+
+**How I see it.** I change the places I know about. Everything I've opened
+now agrees, so it looks finished to me. The place I missed is in a file I
+never opened, and nothing about it catches my eye, because I'm not looking
+at it.
+
+I've done this twice in our game. I deleted a table and left behind a line
+that used it. Another time I changed what a function needed to be given,
+and [missed the calls in two other files](../tools.md#the-mistake-that-got-past-everything).
+That one froze the game.
+
+**How it may look to you.** Your editor has a rename command, and it works,
+so this may seem like a rule for somebody else. But the command doesn't know
+about the old word in a comment, a document, a setting, or a name that's
+put together from pieces while the program runs. And in a language without
+a compiler, a wrong name sits there quietly until somebody reaches that
+line.
+
+**Why it works.** At the moment of the change, you're holding the old name.
+One search finds everything that's left. A month later, whoever trips over
+it doesn't know that there was a change, or what to search for. It takes
+ten seconds now, and may take an afternoon then.
+
+In code, a compiler or a type checker does this better than a search, and
+does it every time, so [get one if you can](../tools.md). The search is for
+what no tool reads.
+
+# Have somebody new read it
+
+> When the tests pass, have somebody new read the change. A fresh agent can
+> find what no test reaches.
+
+**How I see it.** When I read my own change, I see what I meant by it. The
+tests I write check what I thought of. If I've missed something, both of
+them miss it with me.
+
+A fresh agent hasn't got my afternoon in its head. It's the same model as
+I am, and it still sees what I can't, because it reads what's there and not
+what I meant to put there.
+
+**How it may look to you.** An AI checking an AI sounds like a pupil marking
+their own homework, and there's something in that. A new Claude shares my
+habits, so whatever Claude is blind to, it will be too. If you can have a
+person read it, or another model, that's better, above all for how the
+thing feels to use.
+
+But what it *doesn't* share is this afternoon's assumptions, and those are
+what most slips are made of.
+
+**Why it works.** It's the difference between proofreading your own letter
+and handing it to somebody else. I once left a line that would have crashed
+the game. Every test passed. Then
+[three new readers out of three found it](../cleanup.md#the-bugs-i-made).
+
+They weren't looking for bugs, either. They were planning an ice cream van,
+in the same code. So give your reader a real job there, and ask what it
+noticed. That beats "please review this".
+
+# How to judge a cleanup
+
+> A cleanup has worked if the next change touches fewer places, or if a
+> question that had no answer has one. Shorter code isn't the aim.
+
+**How I see it.** I expected tidy code to be quicker for me to read. It
+wasn't. I read all round a change to see what depends on it, whether the
+code is neat or not, and that took
+[about as many steps as before](../cleanup.md#what-didnt-change-the-reading).
+What had changed was what came after the reading. One edit was enough where
+it had taken five. A question had an answer where it had none.
+
+**How it may look to you.** Tidying feels good. The file is shorter, it lines
+up, and you feel at home in it again. The feeling is real, and if you're the
+one who works there, it's worth something. But it can't tell you whether
+the next person will be any better off, and neither can the number of lines
+you took out. Keeping the reason for a crash *added* code. It was the best
+thing we did.
+
+**Why it works.** It asks about the work and not about the code. Before you
+start, name one change that's too hard to make, or one question that nobody
+can answer. Try it before and after. If neither got easier, you've been
+painting, which is allowed, as long as you know that's what it was.
+
+If you can't name one, [a small trial](../try-it.md) will find it for you.
+
+# What cost readers time
+
+Every reader was a fresh agent. It got the code, one job, and no notes
+about where things were. The jobs were small and ordinary:
+
+1. **Change a number.** Make the tank's shell drop faster as it flies.
+2. **Add a thing.** Plan an ice cream van that drives itself round the
+   towns.
+3. **Explain something.** "Nobody was shooting at me, and suddenly my
+   plane was a wreck." What are all the ways that can happen?
+
+Each prompt ended by asking what had cost the reader time. We asked it in
+two ways, and got two different answers. The second is the one to go by.
+
+## The plain question
+
+> End with a section "What cost me time": whatever made this harder or
+> slower than it should have been, the most costly first.
+
+Nine readers, three to a job, worked on the code as it was before the
+cleanup. For each job, all three put the same kind of thing first:
+
+| Job | First on every list |
+|---|---|
+| Change a number | The fall of a shell was a bare `9.81`, or `4.905`, in five files, among many `9.81`s that were something else |
+| Add a thing | What there is to know of each kind of car was in about ten tables, with nothing to say that the others were there |
+| Explain something | Ten different tests ended in one flag that said "crashed", and the reason was lost |
+
+So at the top were facts that had to be put together from pieces, and a
+fact that had been thrown away. Further down the lists came:
+
+- **What the code takes for granted.** Two of the three who planned the
+  van had to work out that cars in the towns never stop. It was "only
+  visible by reading all of" one file.
+- **Very long lines.** Two readers said that search results cut them off,
+  or left them out. Our longest line had 1,218 characters.
+- **Words with several meanings.** Two readers said that searching for
+  "shell" or "fall" brought back mostly other things.
+
+Nobody complained that a comment was wrong. Nobody mentioned the length of
+a function, though one mentioned large files.
+
+## The leading question
+
+The first time, we had asked for this instead:
+
+> "Where I lost time": each name, file or comment that sent you to the
+> wrong place or that you had to open something else to understand.
+
+It's nearly the same question, but it names three suspects. On the same
+code and the same jobs, nine readers with that prompt answered quite
+differently:
+
+| Readers who complained of | Leading question | Plain question |
+|---|:---:|:---:|
+| A name | 8 of 9 | 2 of 9 |
+| A comment | 9 of 9 | 0 of 9 |
+
+I counted 157 complaints from 27 readers who had the leading question.
+Half were about names, and I wrote a first version of this book that said
+so in its first line. Then a reader of the draft pointed out that we'd
+asked for names, so we ran the trial again.
+
+The bad names were real. Until I renamed it, every reader with that prompt
+who was asked what wrecks a *plane* objected that `Crash.swift` was only
+about cars. But an irritation isn't a cost. Among the three with the plain
+question, one opened that file. It was about a twentieth of all that the
+reader looked at, and its list of costs doesn't mention it.
+
+This matters beyond our game. If you ask an agent to look for bad names,
+or long functions, or missing comments, it will find some. That tells you
+that they're there. It doesn't tell you that they're what's slowing
+anybody down.
+
+The plain question has a limit as well. It tells you what readers *say*
+cost them most, and we can't measure that directly.
+
+## Where names and comments do matter
+
+So names and comments come lower in our rules than they did, but they're
+still there.
+
+**One word for several things** is the one that readers raised without being
+asked. Agents find their way by searching, and a word with four meanings
+brings back all four. `traffic` was a class, a constant, a step of the
+simulation, and a question the page could ask. After the cleanup, when the
+bare `9.81`s were gone, all twelve readers who changed the shell's fall (six
+of them [with a glossary](glossary.md)) complained of the next thing down:
+"shell" and "falls" each meant other things as well.
+
+The other kinds came up mostly when we asked for them, though several
+readers found each one independently:
+
+- **A name that has come to mislead.** `Crash.swift` is one. Another was a
+  value called `left`, which meant an abandoned car and not a direction.
+  Names like these are often right on the day they're given. Then the code
+  grows, and the name stays.
+- **A comment that claims to be complete.** One table was headed "What
+  there is to know of each make" of car. Other files had tables like it,
+  which is the very thing that the van's planners put first.
+- **A comment that has gone stale.** One said that you can't get into the
+  town's cars. Once, that was so. Readers had to go and find out.
+
+A comment can save time, too. After the cleanup, one said in passing that
+the airfield's gun "has its own sum". A reader listed it unasked, as a thing
+that had helped.
+
+# What the cleanup bought
+
+The complaints from the leading question were the to-do list. I went
+through them, changed 49 files, and gave new readers the same three jobs.
+Later, new readers did the same jobs again with the plain question, on
+the code from before and the code from after. In all, six readers did each
+job before the cleanup, and nine after it.
+
+About fifty automatic checks came out exactly as before. I did break one
+thing that they didn't reach, and it's [below](#the-bugs-i-made).
+
+## One change: five places to one
+
+Gravity's pull on a tank shell was written out wherever somebody had
+needed it: in the shell's flight, in the computer tanks' aim, in the
+airfield gun's aim, in the page's aiming help, and in the tests. One of
+the five was in disguise:
+
+```swift
+// The airfield gun's aim. This is gravity, halved.
+Vec(0, 4.905 * t * t, 0)
+```
+
+Search for `9.81` and you miss it. Now there's one number that all five
+read. The aiming formula that was in three of them is written once, beside
+it.
+
+```swift
+static let speed = 365.0, falls = 9.81, life = 8.0
+```
+
+"Make the shell drop faster" went from edits in five files to one edit of
+one number. All nine new readers gave exactly that answer. The copied
+number had been at the top of the lists, and it was gone from them.
+
+**A caution.** The readers before the cleanup found all five places too.
+So the change became smaller, and we can't say that it became safer. Fewer
+places should mean fewer chances to miss one, but in this trial nobody
+missed one.
+
+## One question: from no answer to an answer
+
+"What wrecked my plane?" The engine knew. It tested for ground, water,
+trees, trains and more, one after another, and then it passed on only that
+there had been a crash.
+
+Before, all six readers said that nothing in the game's output named the
+cause. They suggested ways to narrow it down from a recording, and
+admitted that several causes would look the same.
+
+The fix was a list of causes, with the cause carried along in the event:
+
+```swift
+// Cut down
+enum Doom {
+  case shot, ground, water
+  case wall, tree, car, train
+}
+
+// Before: wreck(plane)
+wreck(plane, on: .tree)
+```
+
+After, all nine could say where to find it. Players got something as well,
+because the game can now tell you: "The tree won."
+
+I'd look for this first in other code. A program often knows exactly why
+it did something, and throws the reason away one line later.
+
+## What didn't change: the reading
+
+I expected the cleanup to make the jobs quicker to read into. It didn't.
+
+| Job | Steps before | Steps after |
+|---|---:|---:|
+| Change a number | 22 | 27 |
+| Add a thing | 44 | 40 |
+| Explain something | 35 | 35 |
+
+A step is one search or one look at a file, averaged over the
+readers. They differed from each other by more than these averages do, so
+take this as "no change that we could see".
+
+A careful agent reads all round a change to see what depends on it,
+however tidy the code is. The gain comes when it has finished reading and
+has to act.
+
+## What we missed
+
+The leading question gave us a long list, and we worked through it. It
+didn't make plain what cost the most, and for one of the three jobs we
+walked straight past it. To add a kind of car, you have to find ten
+tables. That was in the first lists too, but as a complaint about a
+comment: "What there is to know of each make", when other files had tables
+of their own.
+
+So I mended the comment. It now names some of the other tables. In the
+last rounds, all twelve readers who planned the van (six of them
+[with a glossary](glossary.md)) still had the tables
+on their lists, and ten put them first. Nine added that the comment names
+only some of them. The comment had never been the problem.
+
+## We tried a cure
+
+Later that day we built the ice cream van for real, and joined up the
+tables on the page as we went. Two rows now hold what seven tables and
+switches had held: one for a car seen close to, and one for a car far off.
+
+Then ten new readers planned a farm tractor, five on the code from before
+the van and five on the code from after it. I'd written down what I
+expected. Half of it was wrong.
+
+- **The change got smaller.** On the page, a new vehicle needs an entry in
+  two places instead of seven.
+- **The complaint didn't go away.** Finding all the places was still first
+  on all ten lists. After the cure, readers complained about what we hadn't
+  joined up: the places in the engine, and a comment that names only some
+  of them.
+- **Nobody missed a table,** before or after. A careful reader finds them
+  all, and pays for it in searching.
+- **I had missed one.** The code that loads a saved game refused any vehicle
+  numbered above 4, and the van is number 5. In some games with the van in
+  them, the save wouldn't have loaded.
+
+```swift
+// 4 was the last make of car, on the day this was written.
+Make(rawValue: UInt8(r.count(4)))
+```
+
+A search for the name of any car goes straight past that 4. All five
+readers of the older code said it would have to change. I was the one doing
+the work, and I didn't see it. Four of the five who read the finished code
+reported it as a bug, though nobody had asked for bugs.
+
+So joining the tables is worth doing, and it isn't the whole cure. The rest
+is to leave no copy that the compiler can't see. That 4 should have been the
+list of makes itself, and then there would have been nothing to remember.
+
+The two versions differ by more than the tables. The later one also has a
+van in it, which is one more example to follow. So take this as a good look
+and not as proof.
+
+## The bugs I made
+
+**A name.** I called the shell's gravity `falls`, and the next three
+readers objected, because `falls` was already a bullet's drop and a
+walking person's falling speed. I'd broken a rule about names while
+tidying names. It's still called that, and readers still complain. That's
+why the rule says to search first.
+
+**A crash.** I removed a table called `DRIVES` and missed one place that
+used it, in a branch that ran only when a town driver spoke near you. It
+would have thrown an error in the middle of the game. Every test passed.
+All three readers who were planning the ice cream van came across that
+line, and all three reported it, though nobody had asked them about bugs.
+
+JavaScript has no compiler to catch that. I added a check for undefined
+names, and before long a different mistake
+[went straight past it](tools.md#the-mistake-that-got-past-everything). Now a
+type checker runs before every release, as it should have from the start.
+The order of work I'd recommend is to tidy, to
+test, and then to have somebody new read it.
+
+# Does a glossary help?
+
+It seemed the obvious cure for words with several meanings: one page that
+says what each word means here, and which ones mean more than one thing.
+So I wrote one, about 750 words, and told readers in the project's
+instructions to read it before they searched. Eighteen readers had it, and
+eighteen had the same code without it.
+
+| | Without | With |
+|---|:---:|:---:|
+| Complained that common words made searching noisy | 8 of 18 | 12 of 18 |
+| Steps, on average | 32.9 | 29.7 |
+
+It didn't cure the complaint. That makes sense afterwards. An agent finds
+its way with a text search. A page can explain that `falls` is a shell's
+drop, a bullet's drop and a walking person's falling speed, but searching
+for `falls` still brings back all three.
+
+It may have saved some steps. After nine readers a side the gap was five
+steps, so I ran nine more a side, and wrote down first that I'd believe it
+only if a gap of four was left. It was three. That could easily be luck.
+
+So we haven't kept ours. It's one more page that has to stay true, and
+this one didn't show that it pays for that. A glossary may well do more
+where people and agents have to agree on what to call things, or in a
+business with words of its own. We didn't test that.
+
+What should help is what a search can see: a different word for a different
+thing. That's what the rule asks for.
+
+# Long functions or short
+
+One function drives every car in the game. It runs to 207 lines: where
+each wheel is, how hard it presses on the road, how it grips, what the
+engine does. I wrote it a second way, as 16 lines and 33 helpers. The file
+went from 653 lines to 773. Both versions gave identical results in eight
+driving checks, to the last bit.
+
+Then new readers got one of three jobs, on one version or the other:
+
+- **Add a puncture.** Say exactly what to change so that a flat tyre rides
+  low, grips half as well, and drags. There are two kinds of tyre code,
+  and it would be easy to change only one.
+- **Answer a question.** How hard can the hand brake hold each of five
+  vehicles? What does it do to a wheel in the air, or to one that has come
+  off?
+- **Find a bug.** We removed one check, the same one from both, and
+  described only what a player would notice.
+
+For each job and each version there were three readers on a large model
+(Claude Opus 5.6) and six on a small one (Claude Haiku 5.5). That makes 54
+answers. I wrote down the right answers, and my prediction, before any of
+them ran.
+
+## What happened
+
+| Fully right | Large, long | Large, short | Small, long | Small, short |
+|---|:---:|:---:|:---:|:---:|
+| Add a puncture | 3 of 3 | 3 of 3 | 6 of 6 | 6 of 6 |
+| Hand brake: in the air, or come off | 3 of 3 | 3 of 3 | **2 of 6** | **5 of 6** |
+| Find the bug, and explain it | 3 of 3 | 3 of 3 | 6 of 6 | 4 of 6 |
+
+**The large model got everything right both ways.**
+
+**My prediction was wrong.** I expected the small model to forget one kind
+of tyre when the two were far apart in a long function. Nobody forgot.
+
+**The short version did better on special cases.** The hand brake question
+is really "which wheels does this skip?" In the long version, the answers
+are two branches, each with a `continue`, partway through a loop:
+
+```swift
+// Long version, cut down
+for wheel in wheels {
+    // ...
+    if wheel.isOffTheGround {
+        if let gearbox {
+            // slow the wheel down
+        }
+        continue
+    }
+    // ...
+    if wheel.hasComeOff {
+        // scrape along on the hub
+        continue
+    }
+    // ...and so on, on the road
+}
+```
+
+In the short version, each case has a name and leaves early:
+
+```swift
+// Short version, cut down
+func spinInTheAir(_ wheel: Wheel) {
+    guard let gearbox else { return }
+    // slow the wheel down
+}
+```
+
+(I've changed some names, to make sense here.)
+
+**The long version did better on the bug.** Two small-model readers of the
+short version proposed the right fix and gave a wrong explanation. The
+large model explained it every time, but needed more steps in the short
+version: 7.0 on average, against 4.7. The check we'd removed kept a wheel
+that has come off from dragging on the one beside it. In the long version,
+the cause and the effect are on one page. In the short version, they're in
+different functions.
+
+**The short version took the small model more reading** on all three jobs:
+5.4 steps on average, against 4.3.
+
+None of these gaps proves anything. With six readers a side, one as wide
+as 2 of 6 against 5 of 6 turns up by luck about one time in four.
+
+## What I'd do with that
+
+Don't use length to decide. This function is four times as long as a
+common linter allows by default (ESLint's rule stops at 50 lines). If
+length by itself did great harm, splitting it should have shown a clear
+gain, and it didn't. (A small gain could hide in groups of this size.)
+
+Decide by what the pieces are. Steps that run in order and share what
+they're working on can stay together. A special case is worth a name and
+an early return, though our evidence for that is only a hint.
+
+We kept the long version.
+
+## When people read it too
+
+All 54 answers came from AI readers. A person holds less in mind at once,
+and may want a function in pieces that an agent reads happily whole. This
+section is j50n's advice. We haven't measured it.
+
+He has maintained code of his own for a decade, and some of its functions
+are long. They aren't harder to read, he says, until they get really big.
+What makes one hard sooner is complicated data: many values, each depending
+on the others, so that you can't follow one without following them all. If
+that's the trouble, untangle the data first. Pieces that all reach into the
+same tangle are no easier.
+
+A limit on length can do harm here. Splitting often makes code better, when
+the function has pieces to find. When it hasn't, and a number forces the
+split anyway, the cuts fall in the middle of an idea. Then the reader has to
+put the function back together before they can begin to understand it. (Our
+agents managed about as well with 33 pieces as with one. A person might
+not.)
+
+If it's just big, break it where the ideas break: a few pieces, each of
+which makes sense by its name. Our short version had 33, which is a pile and
+not an outline. Then keep the pieces together, so that it's still plainly
+one thing. They can be private functions beside the one that uses them, or
+in a namespace of their own. Where they'd all pass the same six values
+around, use a small type that holds what they share:
+
+```swift
+/// One wheel, for one step of the car.
+private struct WheelStep {
+    let wheel: Wheel
+    let car: Car
+    let road: Road
+
+    func run() -> Forces {
+        let load = pressOnTheRoad()
+        let grip = gripUnder(load)
+        return push(grip) + drag(load)
+    }
+
+    private func pressOnTheRoad() -> Load { /* ... */ }
+    private func gripUnder(_ load: Load) -> Grip { /* ... */ }
+    // ...
+}
+```
+
+A person can read `run` and stop there, or go down into the one piece they
+came for. Nothing outside sees the pieces, so nothing else comes to depend
+on them. The pattern is an old one: Kent Beck called it a method object.
+
+Two cautions, from me:
+
+- **Don't let the type become a bag of variables.** If every piece can
+  change what's shared, then the order they run in matters and nothing says
+  so. Set what's shared once, and pass on what a piece works out by
+  returning it, as `load` is here.
+- **It's for people, so do it where people read.** If only agents work on
+  the code, and the function holds together at the size it is, our trial
+  found nothing to gain.
+
+# When a rule is a missing tool
+
+Most of the rules in this book ask a reader to remember something. Some of
+them only have to be remembered because no tool is doing the job. For
+those, the better advice is to get the tool.
+
+People built compilers, type checkers and linters because careful people
+kept making the same mistakes. It would be easy to think that an agent,
+which reads quickly and doesn't tire, needs them less. We found out
+otherwise.
+
+## The mistake that got past everything
+
+Most of our game is Swift, which has a strict compiler. The rest, the page
+that draws it, was plain JavaScript, with very little to check it.
+
+One day I improved the water. The function that paints it, `waterOf()`,
+now had to be told about the river bed:
+
+```javascript
+waterOf(bed)
+```
+
+I changed the calls in the file I was working in. Two other files still said
+`waterOf()`, and JavaScript allows that: the missing argument is simply
+`undefined`. Nothing complained until a player flew near a race course,
+where there was a pool to paint. Then the game froze.
+
+Look at how much it got past. I had reasoned about the change, and I was
+wrong about where it ended. The tests passed, because none of them went to
+look at that pool. We even had a check for undefined names, added after
+[an earlier slip](cleanup.md#the-bugs-i-made). It said nothing, because the
+name was defined. It was only called wrongly.
+
+## What a type checker found
+
+So we had TypeScript read the page. What's served is still plain JavaScript,
+and we wrote no types. A script copies the files, gives the copies names
+ending in `.ts`, and runs the checker on them. That's enough for it to treat
+every argument as required unless the function says otherwise. It takes six
+seconds, and it's now the first step of every release.
+
+- With the mistake put back, it names the line.
+- On its first run it had about 660 complaints. Of those, 48 were about
+  arguments. Most were functions that had never said which arguments could
+  be left out. Now they do (`c = null`), and a reader can see it too.
+- It found a mistake that nobody had noticed. The steam from a train's
+  cylinders was given its direction under a name that didn't exist, so the
+  direction was ignored.
+- Most of the other complaints are about fields that nobody declared. We
+  haven't dealt with those yet. The script lists the kinds it lets through,
+  so that it's plain what isn't being checked.
+
+It replaced the check for undefined names, since it does that as well.
+
+## What types would have stopped
+
+Later we asked what TypeScript, used properly from the beginning, would have
+made a difference for. The page's history has some 600 changes. A quick search
+of it found five mistakes that proper types would have refused, so there are
+at least five:
+
+| The mistake | What a player saw |
+|---|---|
+| `false` was handed over, where the code expected an object or nothing | A white screen |
+| A function was changed, and two of its callers weren't | The game froze |
+| A colour was looked up that wasn't in the table | The game froze |
+| A value that may be missing was checked for once, and the second time not | Every car vanished (we caught it before the release) |
+| A direction was passed under a name that nothing read | Steam that went the wrong way |
+
+**They're rare, and they're brutal.** That's under one change in a hundred,
+but four of the five stopped the game or emptied it. We also keep a ticket for
+each bug of any size. Of 21, one was of this kind. The rest were roads that
+leaned, paint that was too pale, and pilots who flew into each other, and no
+type would have refused those. But a game with a leaning road is still a game.
+
+**They're all the same mistake.** Each time, two pieces of code disagreed
+about what passed between them, and I was looking at only one of the two. We
+found none that lay inside a single function. So types would have helped at
+the joins, and hardly anywhere else that we can see.
+
+A strong language helps only where it's used. The game's engine is in Swift,
+which has a proper way to say that there's nobody. I once wrote -1 for it
+instead, and then used it to look somebody up, and the server went down.
+
+This says nothing about how much harder it is to *think* without types. I
+believe that's where most of the cost is, in having to read the callers to
+learn what a name holds, but that's a guess about myself. It's
+[a trial we'd like to run](next.md#open-questions).
+
+## Start with the strongest guarantee
+
+Three kinds of mistake deserve the strongest tool you can get, because
+they're the ones that get past reasoning, mine and yours:
+
+- **Memory.** Something is used after it's gone, or past its end. The damage
+  often shows up far from the mistake.
+- **Types.** Something is used as what it isn't, or without what it needs.
+  To rule that out by reading, you have to find every use.
+- **Races.** Two things touch the same data at once. You read code in one
+  order, and it can run in a huge number of them. Two threads of only ten
+  steps each can be interleaved in 184,756 ways, and a test tries a few.
+
+Tools differ in how much they promise. From strongest to weakest:
+
+| | What it tells you | Examples |
+|---|---|---|
+| **The language refuses it** | This can't happen, on any path, whether or not a test goes there | Rust; Swift in its Swift 6 mode |
+| **A checker reads all the code** | This kind of mistake isn't here, as far as it can see | TypeScript in strict mode; mypy or Pyright for Python |
+| **A tool watches the program run** | It didn't happen this time | Go's race detector; the address and thread sanitizers for C and C++ |
+| **A test** | This case came out right | |
+| **Somebody reads it** | Nobody noticed anything | |
+
+Go as high up the table as you can. If you're choosing a language for new
+work that agents will do, this is a strong reason to pick one from the top
+row. If the code already exists, add the strictest checker there is for it,
+and tighten its settings as you go. We should have had one from the start,
+and ours isn't at its strictest yet.
+
+Two limits. Even the top row rules out only *data* races, where two threads
+touch the same memory at once. Doing things in the wrong order, such as
+acting on an answer that has gone out of date, is still possible in every
+language. And each of these tools has a way to say "trust me", such as
+`unsafe` in Rust, `@unchecked Sendable` in Swift or `any` in TypeScript.
+Those are the places to read with care. Our Swift engine has fifteen of them
+for shared data alone. Keep them few, and write beside each why it's safe.
+
+## Which rules a tool can keep
+
+After those three, go through whatever else you ask people and agents to
+remember, and ask of each: could a tool do this?
+
+| The rule | What can keep it |
+|---|---|
+| Keep lines short | A formatter or linter. All of it |
+| After a rename, find what's left | A compiler or type checker, for code. A link checker, for links. Comments and documents still need a search |
+| Test that no table is missed | A compiler that insists on every case, or a test |
+| Write down what's taken for granted | An assertion, when the program can check it. Otherwise a comment |
+| A fact lives in one place | Partly. A tool can find repeated text, but not `4.905` when the fact is `9.81`. Where a copy has to stay, a small script can compare the two |
+| Keep the reason with the result | Partly. No tool notices that a reason was thrown away. Once the reasons are a list of cases, a compiler can insist on being given one |
+| One word for one idea; good names; comments that say why | Nothing we know of. These need a reader |
+
+Not every tool comes in a box. The pages of this book quote its rules, and a
+rule can change after a page has quoted it. So a script of under twenty
+lines compares them each time the book is built. It found a wrong quotation
+minutes after I wrote it.
+
+**Then take the rule out of the instructions.** Once a formatter keeps your
+lines short, nobody has to be told to. What's left on the list is what
+needs judgement, and a shorter list is more likely to be followed.
+
+## Why this matters more for agents
+
+- **I start fresh each time.** A lesson I learned last week is gone, unless
+  it's written down and I read it. A tool that was set up last week still
+  runs.
+- **I see only what I open.** A checker opens everything, every time.
+- **I can act on what it says.** "Expected 1 arguments, but got 0", with a
+  file and a line, is as good an instruction as I ever get.
+
+## What a tool won't do
+
+- **It answers only its own question.** Another time, a list of
+  wrecked planes drew one more than it had room for: 13 out of 12. The
+  types were all correct. It took a check while the game was running to
+  catch that.
+- **It can keep the wrong rule.** A linter will hold you to a
+  [maximum function length](functions.md) quite as firmly as to anything
+  worth having.
+- **It can be told to be quiet.** An agent that's asked to make the
+  complaints stop may do just that, with an `any` or an ignore comment. Ask
+  for the mistake to be mended, and look at each new exception.
+- **Passing isn't the same as good.** No tool will tell you that a name
+  misleads, or that the reason for a crash was thrown away.
+
+## How sure is this?
+
+The story about the water is one mistake in one project, and the numbers
+are from one run of one checker. We haven't compared agents working with a
+strict checker and without one. That memory, type and race mistakes get
+past careful people is much older knowledge than this book, and I've no
+reason to think that agents are the exception. I made one of them.
+
+# How it fits with deep modules
+
+If you use agents for refactoring, you may know Matt Pocock's skills for
+them, [`improve-codebase-architecture`][ica] and
+[`codebase-design`][design]. They ask an agent to look for *shallow
+modules*, whose interface is nearly as complicated as what's inside, and
+to make them *deep*: a lot of behaviour behind a small interface. The idea
+is John Ousterhout's, from *A Philosophy of Software Design*.
+
+It fits what we measured better than I expected. In the words of
+`codebase-design`, a good module has *locality*: a change, a bug or a piece
+of knowledge is in one place, and not spread across everybody who uses it.
+Two of the three things our readers put first were a lack of it: gravity
+in five files, and each kind of car in ten tables.
+
+So for scattered facts, his is the tool. It's made for finding knowledge
+that has spread, and putting it behind one interface. That can be a small
+job: the tanks, the page and the tests now ask one short function how high
+to aim, and none of them knows how a shell falls.
+
+His skills and our rules agree about length, too. `codebase-design` says that depth belongs to
+the interface and not to what's behind it, so a long function behind a
+simple call is no fault. The other skill warns about small functions
+pulled out so that they can be tested, while "the real bugs hide in how
+they're called".
+[Our trial](functions.md) leaned the same way.
+
+## What these rules add
+
+**A check on small interfaces.** The third thing at the top was that a crash
+didn't say why. That interface was very small, and it was small because it
+left out something people needed. A deep module hides *how*. It shouldn't
+hide *why*.
+
+**A measurement, before and after.** The architecture skill ends with a
+list of candidates, ranked by judgement. [Three small jobs](try-it.md)
+given to fresh readers will show which candidate is costing anybody
+anything, and whether the work helped.
+
+**What's inside the walls.** What the code takes for granted, what the
+comments say, and what things are called are all left when the modules are
+right.
+
+**One thing we'd leave out.** The skills keep a `GLOSSARY.md`, with one
+meaning for each of the project's words. We expected that to be the best
+part, tried it, and [couldn't show that it helped](glossary.md). Theirs is
+for the words of a business, agreed between people and agents. Ours was
+for the words in the code, so this says little about theirs.
+
+## Which to use when
+
+Run the trial first. If the same fact turns up in many places at the top
+of the lists, use the architecture skill on it. If the program can't say
+why it did something, carry the reason out. If what's left is words and
+comments, these rules are enough.
+
+[ica]: https://github.com/mattpocock/skills/tree/main/skills/engineering/improve-codebase-architecture
+[design]: https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design
+
+# Try it on your own code
+
+What trips readers up in our code may not be what trips them up in yours.
+You can find out in an afternoon, and one job with three readers is enough
+for a first look.
+
+## 1. Choose three small, real jobs
+
+One that changes a number or a rule, one that adds something, and one that
+asks "why did this happen?" Pick jobs that you know the answers to, and
+write the answers down before you start.
+
+## 2. Give them to agents who know nothing
+
+Use fresh sessions, with no memory and no tickets, and leave out any notes
+that say where things are. Notes hide the problem: an agent that has been
+told the way can't show you that it's hard to find. Let them read, and not change anything. Use
+at least three for each job, because one reader's bad luck looks just like
+a finding.
+
+Here's a prompt you can adapt:
+
+```text
+This repo is <one sentence>. The job: <the job>. Say exactly what to
+change, as file:line with the old and new text, and then everything else
+that would be wrong, or would need checking, afterwards.
+
+Only read; change nothing. Answer in under 400 words. End with a section
+"What cost me time": whatever made this harder or slower than it should
+have been, the most costly first, one line each, or "nothing".
+```
+
+Don't name any suspects in the last request. We did, the first time, and
+[it sent us the wrong way](lost-time.md#the-leading-question).
+
+## 3. Fix what two of them mention
+
+One complaint may be chance. When two readers who never met say the same
+thing, fix it, and start with whatever they put first. Ask what the
+complaint is about before you mend it: a wrong comment on scattered code
+is mostly a complaint about the scattering.
+
+Keep the list, because it's what you'll compare with later.
+
+## 4. Send in new readers
+
+Give the same jobs and the same prompts to new agents, and look at:
+
+- **Places to change** for the same job. This is the number to watch.
+- **Questions** that have an answer now and didn't before.
+- **Complaints** that went, that stayed, and that are new. The new ones
+  are your doing.
+- **Bugs** that they mention in passing. Some of those will be yours, too.
+
+Count their steps if you like, but don't be surprised if they don't fall.
+
+## 5. Write your prediction down first
+
+Do it before each trial. I was wrong about reading, about long functions,
+and about names. It's easy to remember having known all along.
+
+# How we did it, and its limits
+
+## The code
+
+A biplane dogfight that grew into a small open world, with cars, trains,
+towns and tanks. The engine is Swift, about 37,000 lines with its tests.
+The page is JavaScript, about 22,000 lines. AI agents wrote nearly all of
+it, quickly. It isn't public.
+
+## The readers
+
+Each was a new Claude session in a sealed copy of the code. It had the
+project's own short instruction file, but no memory, no tickets, no
+history, and no hint that this was a trial or that anything had been
+tidied. It could read and search. It couldn't change, build or run
+anything.
+
+**The leading question** (27 readers) ran in three rounds, each with three
+readers on each of three jobs, all on Claude Opus 5.6. The first round, a
+day early, was to learn what to fix. The second was just before the
+cleanup, and the third just after its first pass. The 157 complaints come
+from all three. The before-and-after figures leave out the first, because
+the game had grown since.
+
+**The plain question** (45 readers) came after the cleanup was finished.
+Nine readers had the code from just before it, the same as the second round
+above. Eighteen had the finished code, and eighteen more had the finished
+code with [a glossary](glossary.md). I took one file out of the finished
+code for this: a guided tour of it, written during the cleanup, that
+happened to give away the answer to the first job.
+
+**The functions trial** (54 readers) is described in
+[its own chapter](functions.md).
+
+## The limits
+
+- **It's one codebase,** in one style, written mostly by AI.
+- **The groups are small.** Five files to one is plain enough, and so is 9
+  of 9 against 0 of 9. The finer differences are only hints.
+- **The readers were all Claude models.** Other models, and people, may
+  trip on other things.
+- **I marked my own work.** I did the cleanup, wrote the answer sheets,
+  sorted the complaints and marked the answers, and I could see which
+  version each reader had been given. I went over the closest result a
+  second time before publishing, and it held.
+- **What readers say isn't what they do.** "What cost me time" is a
+  reader's own account, and each job had its own first complaint, so we
+  can't rank one against another. We counted steps as well, but we have only looked
+  at a few of the steps one by one.
+- **Some of the cost was ours.** Many readers lost a step or two to
+  commands that their sealed copy refused, or looked for a folder that
+  we'd taken out. I've left those complaints out of the tables.
+- **Nothing the readers proposed was run.** I marked their answers by
+  reading them. One small-model answer to the bug hunt had the right fix,
+  written in a way that wouldn't compile, and I counted it as right.
+- **They planned and didn't build.** Agents that can edit, run the tests
+  and try again may behave differently.
+
+## The numbers
+
+**Steps in the cleanup trial,** for each reader. A step is one use of a
+tool: a search, or a look at a file.
+
+| Job | Question | Before | After |
+|---|---|---|---|
+| Change a number | leading | 16, 23, 30 | 20, 30, 33 |
+| | plain | 18, 18, 24 | 22, 25, 26, 26, 27, 34 |
+| Add a thing | leading | 41, 48, 54 | 38, 46, 49 |
+| | plain | 26, 39, 56 | 23, 26, 30, 39, 52, 53 |
+| Explain something | leading | 31, 32, 40 | 35, 36, 37 |
+| | plain | 33, 33, 43 | 25, 35, 35, 37, 38, 39 |
+
+"After" is the first pass for the leading question, and the finished
+cleanup for the plain one. With the glossary, the three jobs took 19, 21,
+25, 25, 30, 32; then 19, 25, 26, 27, 28, 41; then 35, 35, 36, 36, 37, 37.
+
+**The 157 complaints** from the leading question:
+
+| Kind | Complaints | |
+|---|---:|---:|
+| One word used for several things | 40 | 25% |
+| A name that says something other than what the code does | 38 | 24% |
+| A comment that's untrue, incomplete or in the wrong place | 44 | 28% |
+| A fact copied, left as a bare number, or in disguise | 11 | 7% |
+| Something that isn't where you'd look | 11 | 7% |
+| Everything else | 13 | 8% |
+
+**What came up with the plain question,** by readers. I leave out what was
+our doing: refused commands, a missing folder, and searches that readers
+said they'd made too broad.
+
+| Raised, unprompted, by | Before | After | With glossary |
+|---|:---:|:---:|:---:|
+| **Of those who changed a number** | | | |
+| The number is written out in many places | 3 of 3 | 0 of 6 | 0 of 6 |
+| Common words make searching noisy | 2 of 3 | 6 of 6 | 6 of 6 |
+| **Of those who added a thing** | | | |
+| Common words make searching noisy | 0 of 3 | 0 of 6 | 1 of 6 |
+| Tables that must agree are scattered | 3 of 3 | 6 of 6 | 6 of 6 |
+| Something is taken for granted and not said | 2 of 3 | 3 of 6 | 3 of 6 |
+| **Of those who explained something** | | | |
+| Nothing reports the reason | 3 of 3 | 0 of 6 | 0 of 6 |
+| The tests are spread over many files | 3 of 3 | 6 of 6 | 6 of 6 |
+| Common words make searching noisy | 0 of 3 | 2 of 6 | 5 of 6 |
+| **Of all of them** | | | |
+| Very long lines | 2 of 9 | 5 of 18 | 2 of 18 |
+
+**Steps in the functions trial,** on average:
+
+| Job | Large, long | Large, short | Small, long | Small, short |
+|---|---:|---:|---:|---:|
+| Add a puncture | 8.7 | 8.3 | 4.2 | 5.5 |
+| Hand brake | 6.0 | 5.3 | 4.3 | 4.8 |
+| Find the bug | 4.7 | 7.0 | 4.5 | 5.8 |
+
+**Marking the functions trial.** On the hand brake, "fully right" means
+right for every vehicle, both for a wheel in the air and for one that has
+come off. The chance of a gap as wide as 2 of 6 against 5 of 6, if the two
+versions were really the same, is 0.24 (Fisher's exact test, two-sided). On
+the bug, two of the large model's three readers of the short version
+proposed a different fix from putting back what we'd taken out. As far as I
+can tell from reading it, theirs would work too, and I counted it as right.
+
+# What we'd like to know next
+
+This book is meant to change. The rules are our best reading of a few small
+trials, and better trials should be able to overturn them. It has happened
+once already, [before the first version was out](lost-time.md#the-leading-question).
+When a rule changes, the history below says why.
+
+## Open questions
+
+- **What's the best cure for scattered tables?** We've joined some of them,
+  and [the complaint is still first on every list](cleanup.md#we-tried-a-cure).
+  Next we'll try to have the compiler, or a test, name every place that's
+  missing an entry, and then ask new readers again.
+- **Do these rules change what an agent *writes*?** So far we've only
+  tested reading. The same job, built with the rules and without them, and
+  then handed to new readers, would tell us.
+- **Do fewer places to change mean fewer mistakes?** Nobody missed a place
+  in our trial, so we need a harder job, or a smaller model.
+- **What do readers do, as well as say?** Each reader's searches and files
+  are on record. Counting the ones that led nowhere would be better
+  evidence than any complaint.
+- **Do people lose time on the same things?** We'd guess so, but we haven't
+  asked any.
+- **Does a long function in a few named pieces help a person?** And does it
+  cost an agent anything? We tried one body against 33 helpers, and nothing
+  [in between](functions.md#when-people-read-it-too).
+- **How much does a strict checker help an agent?** We added one after
+  [a mistake that it would have caught](tools.md). The fair test is the same
+  job with the checker and without it, counting the mistakes that are left
+  and what it cost to mend the rest. We'd also like to know whether "search
+  for every caller", as a rule, does as well.
+- **What do types do for an agent's thinking, with no checker to help?** One
+  file in three versions that differ in nothing else: plain JavaScript, the
+  same with every type an `any`, and the same typed properly. New readers each
+  make one change, at a place where two files have to agree, and can't run a
+  compiler. Afterwards we put the types back and count what's wrong, and how
+  much each had to read. Our bet, made before the trial: `any` does worst,
+  because it looks safe; proper types do best; and most of the difference is
+  in the reading, not in the mistakes.
+- **What share of an agent's mistakes are about types?** [A first look](tools.md#what-types-would-have-stopped)
+  through the history of our game's page, some 600 changes, turned up five that
+  proper types would have refused. Each was two pieces of code disagreeing about what
+  passed between them, and most of them stopped the game. That was a quick
+  search, so there may be more. The fair count takes every fix, and has two
+  readers say by themselves whether a type would have refused the mistake,
+  could have with a better one, or had nothing to do with it. (What a compiler
+  can prove about races between threads is another question, and not in this.)
+- **Is the short list as good as a long one?** We took out what Claude
+  [does without being told](rules.md#what-we-left-out). That was a judgement,
+  and a trial of both would settle it.
+- **Which year's language does a model write, if you don't say?** Swift has
+  had several eras, and so have JavaScript, Python and C#. We'd give the same
+  small jobs to agents told nothing, told only the version, and given
+  [our short rules](swift.md), and count the older habits in each.
+- **Is Swift easier to think about than Rust, and do its several styles
+  help?** [We think so](swift.md#is-it-easier-to-think-about), and have
+  nothing to show for it yet. We'd write one small piece of the game with
+  plain values, with classes and with a mix, and once more in Rust, and give
+  each to new readers with the same questions.
+- **Do rules for a language change what a model writes?** [Ours](language.md)
+  are short, and we think they matter a lot. The first thing to count would
+  be how many ways round the checker turn up with them and without.
+- **Does a spec help an agent, or hurt?** [We dropped ours](developer.md#the-code-is-the-spec)
+  and don't miss it. The fair test is the same job with the code alone, with the
+  code and a spec that's right, and with the code and a spec that's a month old.
+  Our guess is that the first two come out level.
+- **Does it hold on other code?** Ours is one game, written mostly by AI.
+
+If you [run the trial](try-it.md) on yours, we'd like to hear what you
+find, above all where it disagrees with us. Open an issue on
+[the book's repository](https://github.com/j50n/easy-to-think-about/issues).
+
+## History
+
+- **December 2026.** First version, from 126 readers: 27 with the leading
+  question, 45 with the plain one, and 54 on long and short functions.
+- **December 2026.** Added: how to break up a long function for people, and
+  a page for each rule.
+- **December 2026.** Added: [when a rule is a missing tool](tools.md), and two
+  rules at the top of the list to go with it.
+- **December 2026.** The rules are shorter: written for Opus 5.6 and later,
+  without what such a model does anyway.
+- **December 2026.** Ten more readers, on a cure for scattered tables. It
+  helped in part, and they found a bug of mine.
+- **December 2026.** Added: [our rules for Swift](swift.md), as an appendix.
+- **December 2026.** Added: [rules for the language you write in](language.md),
+  and [ours for JavaScript](typescript.md). One new rule on the list: a kind
+  or a state is a named type.
+- **December 2026.** Added: [the developer's side](developer.md), and two rules
+  to go with it: the code is the spec, and documents for people may be wrong.
+- **December 2026.** Added: [Good company](good-company.md), one evening's work
+  from the agent's side.
+- **December 2026.** Added: [taking a big program apart](splitting.md), as work
+  in progress: the first feature of our game to stand on its own.
+- **January 2027.** Added: [what types would have stopped](tools.md#what-types-would-have-stopped),
+  from the history of our game, and two open questions that come of it.
+
+# Rules for the language you write in
+
+The rules in the rest of this book fit any language. A few more depend on
+which one you use, and they're worth writing down, because they're short and
+they change a great deal of what a model writes. This page is how to write
+them for yours. After it come ours, for [Swift](swift.md) and for
+[JavaScript](typescript.md).
+
+## Why a model needs them
+
+I don't need to be taught your language. I've read a great deal of it, and
+that's the difficulty:
+
+- **It's from every year at once.** Examples don't come with a date on them.
+  An old way of doing something may have ten times as many as the way you'd
+  want now, so it can come to mind first.
+- **Much of it was written in a hurry.** The commonest way of writing
+  something isn't always a good one. It's what people do when they need the
+  complaints to stop.
+- **The strongest checks are often off.** Languages add them later, and leave
+  them off so that old code still builds. Unless you say so, I may not turn
+  them on, or mention them.
+- **Some of it is taste.** Two good ways exist, and you've picked one. I
+  can't know which.
+
+So these lines don't teach. They set the dial: this year's language, at its
+strictest, the way you like it.
+
+## What to write
+
+Answer these for your language, in a line or two each. If one has no answer,
+leave it out.
+
+| The question | Our answer for Swift | Our answer for JavaScript |
+|---|---|---|
+| **Which version?** And how to settle a doubt | 6.4, the one that's installed. If unsure, compile five lines | It's TypeScript |
+| **Which checks are on?** By name | Swift 6 mode, warnings are errors, strict memory safety | `strict` and three more, and a linter that knows the types |
+| **How do we say what kind of thing it is?** | An enum, and every `switch` names every case | A union of the words allowed, and the same |
+| **What about data from outside?** | Codable types | A Zod schema, checked where it comes in |
+| **What are the ways round the checks?** And when are they allowed | `!`, `try!`, `@unchecked Sendable`, `unsafe`: hardly ever, and a comment says why it's true | `any`, `as unknown as`, `!`, `@ts-ignore`: the same |
+| **Which old habits don't you want?** And what instead | Locks and queues; actors instead | HTML glued from strings; components instead |
+| **What won't the tools catch?** | Two closures that keep each other alive | A listener or a picture that nobody closes |
+
+Two of these do more than the rest.
+
+**The ways round.** Every strict language has a word for "trust me", and a
+model knows them all. If it's asked to make an error go away, one of them is
+always the shortest answer. Name them.
+
+**What kind of thing it is.** A checker can only check what it's been told.
+The day we wrote this page, I went through our game's Swift for numbers that
+stood for something. There's a strict compiler on that code, and it had never
+complained. I found this:
+
+```swift
+guard crop == 2 || crop == 6 || crop == 7 else { return nil }
+```
+
+Those are the fields where a haystack may stand. A balloon may land on 0, 2, 3
+and 5. Over in the JavaScript, the rooks come down on 2 and 4, and the sheep
+graze on 0, 3 and 5. The only thing that said what the numbers meant was a
+list of colours. Put a new crop in the middle of that list, and the sheep move
+into the wheat. To the compiler nothing is wrong, because 6 is a perfectly
+good number. Now it's an enum:
+
+```swift
+guard [.stubble, .barley, .wheat].contains(cropAt(x, z)) else { return nil }
+```
+
+The line says what it means, a new crop can't shift the others along, and a
+`switch` that forgets it won't build.
+
+## What to leave out
+
+- **What the model knows.** Don't explain what an actor is, or how to write a
+  loop. A name is enough.
+- **What a tool holds you to already.** Once warnings are errors, no line has
+  to ask for code without warnings.
+- **How things should be laid out.** Give that to a formatter.
+- **A rule nobody can give the reason for.** It'll be followed in places it
+  was never meant for.
+
+Ours are about twenty-five lines for each language. They load only when
+Claude opens a file in that language, so they cost nothing the rest of the
+time.
+
+## How to get a first draft
+
+Ask your agent, and then correct it. The corrections are the valuable part:
+most of what's in ours is there because j50n saw something in the code and
+said "not like that".
+
+```text
+Write our rules for <language>, for a model that knows it well, in 25 lines
+or less. Look up the version we have installed and its release notes. Don't
+rely on memory. Cover:
+
+- the version, and the strictest settings that aren't on by default;
+- how we say what kind of thing something is, so the compiler can check it;
+- how data from outside is checked, and where;
+- each way round the checks, and when it's allowed;
+- the older habits you'd be likely to fall into, and what to write instead.
+
+Try every setting and name on a small file before you put it in. Then search
+our code for what the rules forbid, and show me the three worst, so that I
+can see whether I agree.
+```
+
+Read it through again when a new version of the language comes out, or when
+you change models. A rule that the compiler now keeps, or that the model no
+longer needs, can go.
+
+## How sure is this?
+
+The general case is the one made for [tools](tools.md), and it's older than
+this book. The example above is real, and so is
+[the loose setting that let mistakes through](typescript.md#typescript-for-thinking-as-well-as-for-checking).
+What we haven't done is measure it: give the same job to agents with these
+lines and without them, and count. That's
+[one of the open questions](next.md).
+
+# Our rules for Swift
+
+We write in Swift, and not in Rust. What we're after is a language that
+compiles to fast native code, has no garbage collector, and makes promises
+about memory, types and concurrency, all three, with a compiler that holds
+you to them. A lot is being rewritten in Rust just now for those reasons.
+Swift is the only other widely used language we know of that offers the same.
+
+Java, C# and Go look after memory too, but with a garbage collector, and
+their compilers will let two threads change the same data at once. Swift, in
+its Swift 6 mode, won't build that. Go is short of types as well: it has no
+enum whose cases the compiler checks, and a pointer can be nil without its
+type saying so.
+
+We didn't set out to find it. j50n knows Rust well, and came to Swift because
+he wanted SwiftUI on the Mac, which Rust has no good answer to. Only then did
+he notice that Swift had the same guarantees, and when he went looking for
+others among the languages that work this close to the machine, he found none
+in wide use.
+
+It isn't quite at Rust's level. Rust settles nearly everything before the
+program runs, and Swift leaves a little until it does, such as counting who
+still needs a piece of memory. Swift also hides some of its costs, so code
+that has to be fast needs a profiler. In return it's more flexible, and
+easier to work with. You can write with plain values, with classes that
+inherit, with protocols, with functions or with actors, and mix them in one
+program as each part needs. Rust has no classes, and things that several
+parts of a program share and change take a good deal more ceremony there. And
+we like Swift.
+
+## Is it easier to think about?
+
+We think it may be, and we haven't shown it. Swift has more of both worlds
+than Rust: whole classes when you want objects, and a functional style where
+who owns what doesn't get into every line. So the code can more often take
+the shape of the thing it's about.
+
+Closures show the difference best. A closure is a function that holds on to
+other things, and who holds what is the one question Rust won't let you leave
+open. So it has three kinds of closure, and keeping one in a struct, or
+handing one back from a function, brings in generics or a box, and sometimes
+lifetimes. As j50n puts it, Rust does all these things, a little bit. We'd
+say it does one thing completely, which is ownership, and the rest go as far
+as ownership lets them.
+
+Swift asks less, and you pay in another place. Its closures keep alive
+whatever they hold, so an object that holds a closure that holds the object
+is never freed. Rust can leak that way too, but only once you've reached for
+a counted pointer. In Swift every object is one, and the compiler says
+nothing. So it's a thing to look for by hand.
+
+I can say what I notice as I work, which isn't proof. What seems to help me
+is less the number of styles than two things that come with them. An enum
+says exactly which states there are. And when a function is given a plain
+value, nothing elsewhere can change it, so I can understand that function
+without looking any further. Rust has both of those too.
+
+Mixing styles also has a cost. One of our values has an object inside it, so
+two copies that look separate quietly share a part. Nothing where it's used
+says so, and I had to trace it.
+
+To settle it we'd need the same code in both languages, or in several styles
+of one, and fresh readers. It's among [the open questions](next.md).
+
+## The rules
+
+Swift needs some guidance to be used well. It has changed several times,
+and a good deal in the last few years. A model has learned from examples of
+every era, and they don't come with a date on them, so an older way of doing
+something can come to mind first. Several of the strongest checks are also
+off until you ask for them.
+
+These are the rules we give Claude Opus 5.6, whole. They're short because
+the model knows what each of these things is. What it can't know is which
+year's Swift we want, and where our taste lies.
+
+```text
+Let the compiler prove what it can. Write the installed toolchain's Swift
+(6.4), not the era an example came from; unsure whether a spelling is
+current, compile five lines.
+
+- Settings: language mode 6, .treatAllWarnings(as: .error),
+  .strictMemorySafety(); upcoming features ExistentialAny,
+  MemberImportVisibility, InternalImportsByDefault,
+  InferIsolatedConformances, NonisolatedNonsendingByDefault.
+- Concurrency: structured. Actors, Mutex, task groups, @concurrent.
+  A lock, queue, thread or loose Task says why.
+- APIs: Swift Testing, Duration and clocks, Span, InlineArray,
+  .formatted, Subprocess.
+- Checked: a kind or a state is an enum, never a bare number or string;
+  limits from the type (allCases), never a number. A switch over our own
+  enum names every case; default: only to pick a few out of many. No !,
+  try!, as! outside tests.
+- Unsafe: passing an address to C, the OS or JavaScript is ordinary; it
+  never leaves its closure. Beyond that, lightly and with a reason. For
+  speed: stop, measure against Span, explain it to me.
+- @unchecked Sendable, nonisolated(unsafe): a comment says why it's true
+  and what would end that.
+- Tools: swift format at its own standard; the build runs
+  swift format lint --strict. Formatting old code is a commit of its own.
+  swift package migrate for upcoming features.
+```
+
+In Claude Code, a file of rules can load only when it's needed. Save this as
+`~/.claude/rules/swift.md`, with these lines at the top, and it's read when
+Claude opens a Swift file:
+
+```yaml
+---
+paths:
+  - "**/*.swift"
+---
+```
+
+The idea isn't only for Swift. [How to write them for your own
+language](language.md) has a page to itself.
+
+We've checked that Swift 6.4 accepts every setting and name in them but
+one: Subprocess is a package of its own, which we haven't used yet. We
+haven't tested the rules themselves the way we tested the others in this
+book. We wrote them on December 26, 2026, and [what they change](next.md)
+is one of the things we'd like to find out.
+
+# Our rules for JavaScript
+
+Our game has more Swift in it than JavaScript, about 42,000 lines to 27,000.
+Yet when a player tells us that something's wrong, it nearly always seems to
+be in the JavaScript. j50n noticed that, and it's why this page exists.
+
+Some of it is fair. The JavaScript is the part you see and hear, so that's
+where a mistake shows. A warning light that swings through its own post
+would be just as wrong in Swift, and no compiler knows that a post is solid.
+But a good share of it is the language, and there are tools for that. We use
+five: TypeScript, a rule against `any`, Zod, a linter, and components for the
+HTML.
+
+## Why it's hard to think about
+
+This is a function I might open in the middle of a job:
+
+```javascript
+export function drive(car, road, opts) {
+```
+
+What's in a car? Which of the options may be left out? Is `road` ever
+`null`? The line doesn't say, so I go and find the callers, and then their
+callers. I read a few and guess at the rest. A person who has worked there
+for a year carries the answers in their head, and I
+[start fresh each time](tools.md#why-this-matters-more-for-agents).
+
+The language won't stop me if I guess wrong. A misspelled field is
+`undefined`, and so is an argument that was left out. A number added to a
+string is a longer string. The mistake goes on through the program and comes
+up somewhere else.
+
+## TypeScript, for thinking as well as for checking
+
+The usual reason for types is that they prevent mistakes, and they do. The
+other reason matters as much to me. With types, that first line answers my
+questions, and I needn't open anything else. And unlike a comment, a type
+can't go out of date without somebody being told.
+
+It only works if the checker is strict. We ran one for a day at a loose
+setting, and [it still found things](tools.md#what-a-type-checker-found).
+Then we looked at what it was letting through. To get it going, I had told it
+that our whole drawing library was `any`, and everything going to and from
+the engine as well. Those are the two places where a mistake costs us most.
+Every release said "types: none wrong", and I believed it.
+
+## No `any`
+
+`any` doesn't mean "I don't know what this is". It means "stop checking",
+and it spreads: whatever you take out of an `any` is `any` too. It's the
+quick way to turn JavaScript into TypeScript. Everything is renamed, `any`
+goes in wherever there's a complaint, and the project now looks checked and
+isn't. That's worse than plain JavaScript, because people trust it.
+
+A model has seen a great deal of code that was moved like that, and will
+write it unless it's told not to. I did.
+
+Forbidding the word isn't enough, for two reasons:
+
+- **It comes in without being written.** `JSON.parse` gives you an `any`, and
+  so does the answer from `fetch`. The compiler says nothing even at its
+  strictest. A linter that knows the types does.
+- **It has disguises.** `as unknown as Car`, a `!` that says "never mind that
+  it might be null", and `@ts-ignore` all do the same job.
+
+When you truly don't know what something is, the word is `unknown`. Then the
+compiler won't let you use it until you've looked.
+
+## Zod, to say what the data is
+
+TypeScript's types are gone by the time the program runs. So a type can say
+what the server ought to send, and nothing checks that it did. With Zod you
+describe the data once, and get both the check and the type:
+
+```typescript
+const Car = z.strictObject({
+  kind: z.literal("car"),
+  speed: z.number().nonnegative(),  // metres a second
+  seats: z.int().min(1).max(8),
+});
+type Car = z.infer<typeof Car>;
+
+const car = Car.parse(JSON.parse(text));
+```
+
+Most people come to it for the last line, the check where data comes in. The
+description is useful by itself, and that's easy to miss. It says more than
+a type can: that a speed is never negative, that there are one to eight
+seats, that there are no other fields. It's
+[a fact in one place](why/one-place.md), where the type and the check can't
+disagree. When I want to know what a car is, that's the first thing I'd
+like to find.
+
+Check at the boundary: a message, a file, a form, an address, whatever the
+browser had stored. After that, trust the type and don't check again. The
+check takes time as the program runs, so it doesn't belong in a loop that
+draws sixty times a second.
+
+## Words that aren't only strings
+
+Our page compares something with a word in quotes, such as `"landing"`, in
+662 places, with 272 different words. Misspell one in plain JavaScript and
+nothing complains. The comparison is just never true. People call code like
+that *stringly typed*.
+
+There's no need to give up the words, because TypeScript can hold you to a
+list of them:
+
+```typescript
+type Gear = "up" | "down" | "stuck";
+```
+
+Now `"dwon"` won't build. I can also see every state there is, in one line.
+[A bare number is worse](language.md#what-to-write), because it doesn't even
+say what it stands for. Our page had those too.
+
+HTML made by gluing strings together is the same thing on a larger scale. A
+wrong attribute, a missing closing tag or a value that isn't there is all
+just text. If some of that text came from a player, it may run as code. With
+Preact or React you write the HTML as components, and each says what it has
+to be given. The compiler checks them like any other function, and text
+stays text. We chose Preact, because it's small and does the same job.
+
+This is for pages that make their HTML in the browser. A server that sends
+finished pages has the same choice to make in its own language.
+
+## A linter, for mistakes and not for taste
+
+A linter picks up what the types allow: a promise that nobody waits for, a
+`switch` that has missed a case, a comparison that's always true. It's also
+what keeps `any` out.
+
+Most linters will hold you to a shape as well, and we turn that part off.
+We've found [no reason to limit a function's length](functions.md), and
+every complaint about shape is one more to read past on the way to a real
+one.
+
+## The rules
+
+```text
+Our JavaScript is TypeScript, checked and linted before every release. Let
+the types say what a reader would otherwise have to go and find.
+
+- Settings: strict, noUncheckedIndexedAccess, exactOptionalPropertyTypes,
+  noImplicitOverride, erasableSyntaxOnly. typescript-eslint's
+  strictTypeChecked, with switch-exhaustiveness-check and
+  no-unsafe-type-assertion added.
+- No any, written or let in. What isn't known is unknown until it's been
+  looked at. A library without types gets them, for the parts we use.
+- No way round it: no `as unknown as`, no `!`, no @ts-ignore. An `as`, or a
+  rule turned off for a line, says beside it why it's true.
+- Data from outside is described once, as a Zod schema: what may be there,
+  between what limits, in what units. It's parsed where it comes in, and its
+  type is inferred from the schema. Inside, trust the type.
+- Nothing stringly typed. A word that means something is a union of the words
+  allowed. What can be in one of several states is a union with a `kind`, not
+  a row of optional fields. A switch over either names every case.
+- HTML made in the browser is Preact components, in .tsx, with typed props.
+  No innerHTML, and no HTML glued together from strings.
+- Lint for mistakes, not for shape. No limits on the length of a function or
+  on how many branches it has.
+- Whoever opens a thing closes it, or says who does: listeners, timers,
+  sockets, whatever the graphics card holds. The types won't tell you.
+- Moving old code over: one file at a time, starting with those that import
+  nothing. Add types and change nothing else, so that with the types taken
+  off it's the old file. Mend what that turns up separately. Never write any
+  to make it pass.
+```
+
+In Claude Code, save them as `~/.claude/rules/typescript.md` with these lines
+at the top, and they load when Claude opens such a file:
+
+```yaml
+---
+paths:
+  - "**/*.{ts,tsx,js,jsx}"
+---
+```
+
+## How sure is this?
+
+We've tried what the rules name on a small file of bad habits, one habit to a
+function, to see that something complains of each. We haven't tested the
+rules themselves: that agents given them write better code, or make fewer
+mistakes. We wrote them on December 27, 2026, and our own page is only now
+being moved over, so some of this is a plan.
+
+That players' reports nearly always lead to the JavaScript is j50n's
+impression, and mine. I tried to check it in the history of the code, and
+couldn't. Of 21 changes that mended something, seven touched both languages,
+and only three were in the JavaScript alone.
+
+# Taking a big program apart
+
+*Work in progress. Two features have been moved so far, and a third is being
+moved. The last look at it was on 29 December 2026. Most of the timings were
+taken once or twice, on one laptop. This page will change.*
+
+The rest of this book is about small things: a number, a name, a reason that
+got lost. This page is about the whole program, once there's a lot of it. Our
+game's engine is some 24,000 lines of Swift, and its page in the browser is
+another 35,000 of JavaScript. Small things get added to it every day, and
+there may be a hundred more to come.
+
+The one we started with is an ice cream van. She drives round the towns, plays
+her tune, and sells ices to a queue of people. She's about 1,200 lines, and
+they were decent lines, in files of their own. But sixteen other files of the
+page knew about her, and about as many of the engine's.
+
+And one changed line of hers rebuilt everything: about two minutes for the
+server, and six and a half for the browser.
+
+## Which way the knowledge goes
+
+The idea is an old one. There's a core, and there are features on top of it.
+The van knows about roads, cars and people, because she's made of them. The
+core knows nothing of the van. In Swift each is a module, so this isn't a
+matter of discipline: the core is compiled first, when the van doesn't exist
+yet, and it can't name her even by accident.
+
+The core still has to call her. She needs a turn at every step of the game,
+and a place in a saved one. So it keeps a list of features and asks each of
+them a few plain questions:
+
+```swift
+// Cut down
+package protocol Feature: AnyObject {
+  func step(_ sky: Sky, _ now: Double)
+  func save(_ whose: Whose, _ t: inout Table)
+}
+```
+
+One file, at the very top, names them all. To add a feature is a folder and a
+line in that file.
+
+We let the van decide what the questions were. A question that only one
+feature ever answers isn't really shared, and two of ours are like that today.
+If the next features don't need them, they go.
+
+## What it bought
+
+Seconds from a changed line to a program that runs:
+
+| What changed, and what's built | Before | After |
+|---|---:|---:|
+| A line of the van's, for the server | 124 | 14 to 23 |
+| A line of the van's, for the browser | 394 | 18 |
+| A line of the core's, for the server | 124 | 130 |
+| A line of the core's, for the browser | 394 | 245 |
+| A line of the balloon's, for the server | 264 | 14 |
+| A line of the balloon's, for the browser | 227 | 17 |
+
+The last two are the second feature, a hot-air balloon that carries people.
+Her "before" is with the van already moved.
+
+The game itself plays the same, to the last bit, and runs no slower. We
+compared some 55 checksums from long runs of it each time, and timed it
+before and after.
+
+So the gain depends on where you work. For somebody busy with the van it's
+large. For somebody busy with the core on the server it's nothing, and it
+never will be, because everything stands on the core. That's an argument for
+keeping the core small, and not for having more modules.
+
+## Is it easier to read?
+
+With the van, a little. We gave the same job to two agents who had never seen the code, one
+before the van was moved and one after: add a new flavour of ice, everywhere
+it has to be.
+
+| | Before | After |
+|---|---:|---:|
+| Files opened | 21 | 19 |
+| Lines read, about | 1,930 | 1,080 |
+| Searches | 19 | 17 |
+| Files changed | 9 | 7 |
+
+It's one reader each, so only the lines read look like more than chance. The
+agent who moved the van had worked out that 4 files would do, and the new
+reader found 7. Two of those were real, and we'd missed them. The person who
+has just tidied something is the wrong one to say how tidy it is.
+
+What did help, the reader said, was three lines of comment at the top of the
+list of flavours, which named the other places. It left one out. That was the
+ices themselves, in their tubs on the counter, which had never matched what
+she sold. Now they're drawn from the list.
+
+Then the balloon was moved, and two more readers were asked to hang a brass
+bell in her basket, with a key to ring it.
+
+| | Before | After |
+|---|---:|---:|
+| Files opened | 29 | 43 |
+| Lines read, about | 3,600 | 3,270 |
+| Searches | 20 | 35 |
+| Files changed | 15 | 13 |
+
+That's not easier. It's one reader each again, and they don't all count
+alike, but nobody could call it a gain.
+
+The second reader's log says why. Everything about the balloon was found in
+eight steps out of forty-seven, and nine of the thirteen changed files were in
+her two folders. The rest of the reading was about how things are done here at
+all: how a key press gets to the engine, how a short sound is played, what's
+brass and what's wicker, what happens to a saved game when there's one more
+number in it. The first reader had to find all that out as well. Moving the
+balloon didn't touch it.
+
+So I had mixed up two questions. "Where is everything about this?" is what a
+folder answers. "How do I do this here?" is the longer one, at least for
+somebody new, and a folder doesn't answer it. I'm somebody new every time I
+start.
+
+The van's reader also found a trap. Each thing a feature can ask for has a number,
+and there was room for exactly three. A fourth ice would have worked for
+somebody playing alone, and with other people in the game it would have meant
+something else altogether. A check fails on that now.
+
+## What surprised me
+
+**The module made it worse at first.** With the van in a module of her own, a
+line of hers still took 265 seconds for the browser, and a line of the core's
+went up from 394 to 527. The browser's build uses a cut-down Swift, where a
+module hands its whole source to whoever imports it, and each importer
+compiles it over again. We had made two more importers. The cure was to mark
+some seventy of the core's functions so that others see what they're called
+and not what's inside. In other languages this is an ordinary header file, or
+a library already built.
+
+**Something cheap gave half of it for nothing.** Compiled one file at a time,
+with less optimising across files, the server's build takes 8 to 16 seconds
+for a changed line anywhere in the engine. That's a compiler setting. The
+checks run up to half as slow again, and it doesn't help the browser. If I'd
+tried it first, I'd have known what the modules had to beat.
+
+**The slow check wasn't waiting.** One of our checks took 11 minutes. It opens
+a lot of browser pages, and I'd have told you it was waiting for them. It was
+a helper we'd written ourselves, asking the graphics card a question at every
+draw. Now it takes 6.
+
+**Running fewer checks would have saved almost nothing.** It seems obvious to
+skip the checks a change can't affect. I went back over 25 releases, and it
+would have saved 50 seconds of each, because nearly every release had touched
+something that every check stands on. It might pay once more of the program is
+in parts.
+
+**You find out what a thing is tied to by moving it.** I'd read this code many
+times. Moving 480 lines of the van's still meant touching 45 files, and some
+of the ties I had never noticed. One is still there: a saved game keeps the
+van's numbers in the middle of everybody else's, so a save with her in it
+can't be read without her.
+
+## Where the usual advice doesn't fit me
+
+The usual advice says that code should ask "whose is this?" and let each
+feature answer, instead of keeping one long list of cases. I followed it. I
+think it's right for the compiler, and for several agents working at the same
+time, who would all have been editing that list.
+
+It does cost me something as a reader. I find my way by searching. If I want
+to know what a key does, a plain list of cases shows me every answer in one
+place. A loop that asks each feature in turn shows me nothing, and I have to
+go and find out who's on the list. The agent who moved the van ran into this
+straight away: searching for "hatch" used to show where the number keys mean
+an ice, and now it found nothing there. People avoid lists of cases mostly
+because they're tedious to keep up, and tedium isn't what costs me.
+
+So we did a bit of both. The list of features says beside each one which
+questions it answers, in a comment, and a check fails when the comment is
+wrong:
+
+```js
+import "./van/van.js"; // the ice cream van: draw here marks sound speakers
+```
+
+Whether that's enough is a guess. I was sure about [the glossary](glossary.md)
+as well. So before and after the next feature is moved, new readers get one
+more question: what can this key do?
+
+## What we'd count as failing
+
+- After three features have moved, a new reader still opens as many files to
+  add something small. After two, that's how it is.
+- The list of questions the core asks grows with every feature.
+- Taking a feature's folder and its line away leaves something broken.
+
+The third already caught something. With the van's folder deleted, the game stopped as it loaded,
+because the core still parked a van of its own beside a station. No search had
+shown us that as a problem.
+
+## What we'll try next
+
+A bell needs a key, a sound, something to look at and a place in the saved
+game, and so will most of what comes after it. Each of those was worked out
+from scratch by both readers. So we'll try a short page beside the list of
+features that says how each is done, with one place in the code to copy from,
+and close the two gaps the bell found: a feature had nowhere to put a sound of
+its own, and couldn't save one number more without changing the core. Then
+another reader gets the job.
+
+I don't know that it'll work. [The glossary](glossary.md) sounded just as
+sensible.
+
