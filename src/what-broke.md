@@ -39,6 +39,23 @@ do, and then used it to look somebody up. It's legal and it compiles. That's a
 reason to have [a few rules for each language](language.md), from somebody who
 knows it well enough to hear the accent.
 
+## What caught them
+
+| Caught by | How many | Which |
+|---|---|---|
+| The developer, playing | 4 | Two of the types, and both from the real world |
+| The server's own log | 1 | The -1: five crashes in seven games at the easiest level |
+| A test | 2 | One of the timing, and the two programs |
+| The agent, playing it before it went out | 1 | One of the types: a name used twice |
+| The record doesn't say | 5 | Four of the types, and one of the timing |
+
+Where we know, **somebody using the game caught more of them than the tests did,**
+five to two, and the log one more. A test asks what somebody thought to ask, and these
+were the things nobody had thought of.
+
+We can't say what the reviews caught. They come before a commit, so what they find
+is mended and leaves no trace. All we know is that these 13 got past them.
+
 ## They weren't where people look
 
 People tend to think that an agent makes mistakes as a tired person does: so
