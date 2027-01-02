@@ -1582,69 +1582,8 @@ seconds, and it's now the first step of every release.
 
 It replaced the check for undefined names, since it does that as well.
 
-## What types would have stopped
-
-Later we asked what TypeScript, used properly from the beginning, would have
-made a difference for. The page's history has some 600 changes. A quick search
-of it found five mistakes that proper types would have refused, so there are
-at least five:
-
-| The mistake | What a player saw |
-|---|---|
-| `false` was handed over, where the code expected an object or nothing | A white screen |
-| A function was changed, and two of its callers weren't | The game froze |
-| A colour was looked up that wasn't in the table | The game froze |
-| A value that may be missing was checked for once, and the second time not | Every car vanished (we caught it before the release) |
-| A direction was passed under a name that nothing read | Steam that went the wrong way |
-
-**They're rare, and they're brutal.** That's under one change in a hundred,
-but four of the five stopped the game or emptied it. We also keep a ticket for
-each bug of any size. Of 21, one was of this kind. The rest were roads that
-leaned, paint that was too pale, and pilots who flew into each other, and no
-type would have refused those. But a game with a leaning road is still a game.
-
-**They're all the same mistake.** Each time, two pieces of code disagreed
-about what passed between them, and I was looking at only one of the two. We
-found none that lay inside a single function. So types would have helped at
-[the joins](#what-a-join-is), and hardly anywhere else that we can see.
-
-A strong language helps only where it's used. The game's engine is in Swift,
-which has a proper way to say that there's nobody. I once wrote -1 for it
-instead, and then used it to look somebody up, and the server went down.
-
-This says nothing about how much harder it is to *think* without types. I
-believe that's where most of the cost is, in having to read the callers to
-learn what a name holds, but that's a guess about myself. It's
-[a trial we'd like to run](next.md#open-questions).
-
-## What a join is
-
-**A join is where two pieces that were written, or are read, apart have to
-agree on something, and neither one shows you the whole agreement.**
-
-Each side can be right by itself. The mistake is in the gap between them, so
-reading either one more carefully doesn't find it.
-
-| The join | What has to agree | How ours went wrong |
-|---|---|---|
-| A function and its callers | What's passed, in what order, what may be left out | Two callers weren't changed with it |
-| One who writes a value, and one who reads it | Its name, its shape, and whether it can be missing | A direction under a name that nothing read |
-| A list, and another that goes with it | That what's in one is in the other | A colour that wasn't in the table |
-| Two programs | The form of a message or a file, and who may write where | Two builds of this book's site in one folder, each wiping out the other's work |
-| Now and later | What's saved today can be read by next month's code | A kept world with a new kind of car in it, which wouldn't load |
-| The code and the world | What a hand, a screen or a graphics card really does | A car that couldn't be steered out of a slide, since nobody had told the code that people would try |
-
-Types hold the first two, and the third if the table is typed by its list. A
-test that runs both sides together holds the next two. Nothing holds the last
-one but somebody trying it.
-
-**Distance is what makes it a join,** not the line between two files. When both
-sides are in front of you, you can see whether they agree, and a type adds little.
-For an agent, what's in front of it is what it has read in this sitting. Code
-it wrote this morning may be as far away by now as a stranger's.
-
-So, to find the places in a change that are worth checking, ask: *who else has to
-agree with this, and have I looked at them?*
+Later we went through the history for everything that had really broken, and
+asked how much of it types would have stopped: [what broke, and where](what-broke.md).
 
 ## Start with the strongest guarantee
 
@@ -1738,6 +1677,120 @@ are from one run of one checker. We haven't compared agents working with a
 strict checker and without one. That memory, type and race mistakes get
 past careful people is much older knowledge than this book, and I've no
 reason to think that agents are the exception. I made one of them.
+
+# What broke, and where
+
+A game we made is nearly all new code, written by AI with one developer. So its
+history can say something that opinions can't: what goes wrong in code like
+that, and where.
+
+We looked for real breakage only. A road that leaned, a colour that was too
+pale, something that felt wrong, or something nobody had built yet: none of
+those count here. It had to freeze, crash, refuse to load, draw nothing or lose
+something.
+
+**We found 13, in about 1,300 commits.** The game is some 67,000 lines of
+code, without the comments, and there are 25,000 more of tests and tools.
+
+**At least five of the 13 reached a player.** Another five were caught first, by a
+test or by playing it. For the other three, the record doesn't say. That
+makes one for every 8,000 to 13,000 lines of the game.
+
+## How many were about types
+
+| What broke it | How many | Would types have stopped it? |
+|---|---|---|
+| In the JavaScript: a name that didn't exist or was used twice, a value that could be missing, callers left behind by a change | 6 | Yes for five, probably for the sixth |
+| In the Swift: -1 written for "nobody", and a saved kind of car read as one of four when there were five | 2 | Yes, with types that Swift has and I hadn't used |
+| Timing: something was lost because two things happened in the wrong order | 2 | No |
+| Two programs that disagreed about a file | 1 | No |
+| The real world: a loudspeaker that went away, and a graphics card that was stricter than ours | 2 | No |
+
+**Types would have stopped eight of the 13,** about six in ten. Six of the 13 had
+stopped the game dead: it froze, the server went down, the screen was white, or
+a saved world wouldn't load. Types would have stopped all six.
+
+So they don't catch much, for the size of it. Most of what they catch never gets
+as far as a player anyway. But what they catch is the worst kind.
+
+**A strong language helps only where it's used.** Swift has a proper way to say
+that there's nobody. I knew it, and wrote -1, as game engines in older languages
+do, and then used it to look somebody up. It's legal and it compiles. That's a
+reason to have [a few rules for each language](language.md), from somebody who
+knows it well enough to hear the accent.
+
+## They weren't where people look
+
+People tend to think that an agent makes mistakes as a tired person does: so
+many for every hundred lines, only fewer. What broke here doesn't look like that.
+In none of the 13 was a sum or a step of logic wrong in itself, with everything
+it needed in plain view. The nearest is that -1.
+
+What went wrong was nearly always out of sight at the time. Two pieces of code
+disagreed about what passed between them, and I was looking at one of them. We
+call that place a join.
+
+## What a join is
+
+**A join is where two pieces that were written, or are read, apart have to
+agree on something, and neither one shows you the whole agreement.**
+
+Each side can be right by itself. The mistake is in the gap between them, so
+reading either one more carefully doesn't find it.
+
+| The join | What has to agree | How ours went wrong |
+|---|---|---|
+| A function and its callers | What's passed, in what order, what may be left out | Two callers weren't changed with it |
+| One who writes a value, and one who reads it | Its name, its shape, and whether it can be missing | A direction under a name that nothing read |
+| A list, and another that goes with it | That what's in one is in the other | A colour that wasn't in the table |
+| Two programs | The form of a message or a file, and who may write where | Two builds of this book's site in one folder, each wiping out the other's work |
+| Now and later | What's saved today can be read by next month's code | A kept world with a new kind of car in it, which wouldn't load |
+| The code and the world | What a hand, a screen or a graphics card really does | A car that couldn't be steered out of a slide, since nobody had told the code that people would try |
+
+Types hold the first two, and the third if the table is typed by its list. A
+test that runs both sides together holds the next two. Nothing holds the last
+one but somebody trying it.
+
+**Distance is what makes it a join,** not the line between two files. When both
+sides are in front of you, you can see whether they agree, and a type adds little.
+For an agent, what's in front of it is what it has read in this sitting. Code
+it wrote this morning may be as far away by now as a stranger's.
+
+So, to find the places in a change that are worth checking, ask: *who else has to
+agree with this, and have I looked at them?*
+
+## It's the same for people
+
+This is what makes JavaScript hard for people who share a codebase. Alone, you
+carry both sides of every join in your head, and the language feels quick and
+light. When a second person comes, each join becomes something that one of you
+knows and the other has to guess.
+
+An agent is the far end of that. Each morning it's the new hire, on code that it
+wrote itself. So if we're right, there's nothing special to AI in this: what
+helps an agent is what helps a team, and the agent feels the lack of it first.
+
+## What to do about it
+
+- Write the type where the reader can't see the other end: what a function takes
+  and gives back, what's saved, and what comes in from outside. In between, it
+  adds little.
+- When you check an agent's change, don't read it line by line for slips. Ask
+  what it didn't know, and who else has to agree with it.
+- Then try the thing. Nothing else finds the last row of that table.
+
+## How far to trust this
+
+Thirteen is a small number, from one game. I found them by searching the commits,
+the tickets and our notes for words such as *froze* and *crashed*, and I sorted them
+myself, though some of the mistakes are mine. Whatever was mended before it was
+committed left no trace. And a history shows only what got past the tests and the
+reviews, which are at their best with just the local mistakes that we say are rare.
+
+So it can't tell "seldom made" from "always caught", and it says nothing about how
+much harder it is to *think* without types. I believe the second is where most of the
+cost is, in having to read the callers to learn what a name holds, but that's a
+guess about myself. [We mean to find out](next.md#open-questions).
 
 # How it fits with deep modules
 
@@ -2021,11 +2074,9 @@ When a rule changes, the history below says why.
   much each had to read. Our bet, made before the trial: `any` does worst,
   because it looks safe; proper types do best; and most of the difference is
   in the reading, not in the mistakes.
-- **What share of an agent's mistakes are about types?** [A first look](tools.md#what-types-would-have-stopped)
-  through the history of our game's page, some 600 changes, turned up five that
-  proper types would have refused. Each was two pieces of code disagreeing about what
-  passed between them, and most of them stopped the game. That was a quick
-  search, so there may be more. The fair count takes every fix, and has two
+- **What share of an agent's mistakes are about types?** [A first count](what-broke.md)
+  says eight of the 13 that really broke something. One reader sorted them, and
+  it was the one who'd made them. The fair count takes every fix, and has two
   readers say by themselves whether a type would have refused the mistake,
   could have with a better one, or had nothing to do with it. (What a compiler
   can prove about races between threads is another question, and not in this.)
@@ -2034,7 +2085,7 @@ When a rule changes, the history below says why.
   only a lower one. We don't think so. The developer's claim, from watching: the
   more local a problem is, the less likely there's an error in it, and with the
   whole picture and the right intention there's hardly ever one. What goes wrong is
-  what the agent wasn't looking at: the other side of [a join](tools.md#what-a-join-is), half of what was
+  what the agent wasn't looking at: the other side of [a join](what-broke.md#what-a-join-is), half of what was
   wanted, or what a real person's hands would do. We'll sort every fix in our
   history by where its cause lay. One thing to watch for: history holds only what got
   past the tests and the reviews, and those are at their best with what's
@@ -2088,9 +2139,9 @@ find, above all where it disagrees with us. Open an issue on
   from the agent's side.
 - **December 2026.** Added: [taking a big program apart](splitting.md), as work
   in progress: the first feature of our game to stand on its own.
-- **January 2027.** Added: [what types would have stopped](tools.md#what-types-would-have-stopped),
-  from the history of our game, [what a join is](tools.md#what-a-join-is), and
-  three open questions that come of it.
+- **January 2027.** Added: [what broke, and where](what-broke.md), from the history
+  of our game, with [what a join is](what-broke.md#what-a-join-is), and three open
+  questions that come of it.
 
 # Rules for the language you write in
 

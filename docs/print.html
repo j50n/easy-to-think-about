@@ -37,10 +37,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-fb576389.js";
+            window.path_to_searchindex_js = "searchindex-907787ef.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-31e382d4.js"></script>
+        <script src="toc-627ec1dd.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -1577,70 +1577,8 @@ haven’t dealt with those yet. The script lists the kinds it lets through,
 so that it’s plain what isn’t being checked.</li>
 </ul>
 <p>It replaced the check for undefined names, since it does that as well.</p>
-<h2 id="what-types-would-have-stopped"><a class="header" href="#what-types-would-have-stopped">What types would have stopped</a></h2>
-<p>Later we asked what TypeScript, used properly from the beginning, would have
-made a difference for. The page’s history has some 600 changes. A quick search
-of it found five mistakes that proper types would have refused, so there are
-at least five:</p>
-<div class="table-wrapper">
-<table>
-<thead>
-<tr><th>The mistake</th><th>What a player saw</th></tr>
-</thead>
-<tbody>
-<tr><td><code>false</code> was handed over, where the code expected an object or nothing</td><td>A white screen</td></tr>
-<tr><td>A function was changed, and two of its callers weren’t</td><td>The game froze</td></tr>
-<tr><td>A colour was looked up that wasn’t in the table</td><td>The game froze</td></tr>
-<tr><td>A value that may be missing was checked for once, and the second time not</td><td>Every car vanished (we caught it before the release)</td></tr>
-<tr><td>A direction was passed under a name that nothing read</td><td>Steam that went the wrong way</td></tr>
-</tbody>
-</table>
-</div>
-<p><strong>They’re rare, and they’re brutal.</strong> That’s under one change in a hundred,
-but four of the five stopped the game or emptied it. We also keep a ticket for
-each bug of any size. Of 21, one was of this kind. The rest were roads that
-leaned, paint that was too pale, and pilots who flew into each other, and no
-type would have refused those. But a game with a leaning road is still a game.</p>
-<p><strong>They’re all the same mistake.</strong> Each time, two pieces of code disagreed
-about what passed between them, and I was looking at only one of the two. We
-found none that lay inside a single function. So types would have helped at
-<a href="#what-a-join-is">the joins</a>, and hardly anywhere else that we can see.</p>
-<p>A strong language helps only where it’s used. The game’s engine is in Swift,
-which has a proper way to say that there’s nobody. I once wrote -1 for it
-instead, and then used it to look somebody up, and the server went down.</p>
-<p>This says nothing about how much harder it is to <em>think</em> without types. I
-believe that’s where most of the cost is, in having to read the callers to
-learn what a name holds, but that’s a guess about myself. It’s
-<a href="#open-questions">a trial we’d like to run</a>.</p>
-<h2 id="what-a-join-is"><a class="header" href="#what-a-join-is">What a join is</a></h2>
-<p><strong>A join is where two pieces that were written, or are read, apart have to
-agree on something, and neither one shows you the whole agreement.</strong></p>
-<p>Each side can be right by itself. The mistake is in the gap between them, so
-reading either one more carefully doesn’t find it.</p>
-<div class="table-wrapper">
-<table>
-<thead>
-<tr><th>The join</th><th>What has to agree</th><th>How ours went wrong</th></tr>
-</thead>
-<tbody>
-<tr><td>A function and its callers</td><td>What’s passed, in what order, what may be left out</td><td>Two callers weren’t changed with it</td></tr>
-<tr><td>One who writes a value, and one who reads it</td><td>Its name, its shape, and whether it can be missing</td><td>A direction under a name that nothing read</td></tr>
-<tr><td>A list, and another that goes with it</td><td>That what’s in one is in the other</td><td>A colour that wasn’t in the table</td></tr>
-<tr><td>Two programs</td><td>The form of a message or a file, and who may write where</td><td>Two builds of this book’s site in one folder, each wiping out the other’s work</td></tr>
-<tr><td>Now and later</td><td>What’s saved today can be read by next month’s code</td><td>A kept world with a new kind of car in it, which wouldn’t load</td></tr>
-<tr><td>The code and the world</td><td>What a hand, a screen or a graphics card really does</td><td>A car that couldn’t be steered out of a slide, since nobody had told the code that people would try</td></tr>
-</tbody>
-</table>
-</div>
-<p>Types hold the first two, and the third if the table is typed by its list. A
-test that runs both sides together holds the next two. Nothing holds the last
-one but somebody trying it.</p>
-<p><strong>Distance is what makes it a join,</strong> not the line between two files. When both
-sides are in front of you, you can see whether they agree, and a type adds little.
-For an agent, what’s in front of it is what it has read in this sitting. Code
-it wrote this morning may be as far away by now as a stranger’s.</p>
-<p>So, to find the places in a change that are worth checking, ask: <em>who else has to
-agree with this, and have I looked at them?</em></p>
+<p>Later we went through the history for everything that had really broken, and
+asked how much of it types would have stopped: <a href="#what-broke-and-where">what broke, and where</a>.</p>
 <h2 id="start-with-the-strongest-guarantee"><a class="header" href="#start-with-the-strongest-guarantee">Start with the strongest guarantee</a></h2>
 <p>Three kinds of mistake deserve the strongest tool you can get, because
 they’re the ones that get past reasoning, mine and yours:</p>
@@ -1736,6 +1674,109 @@ are from one run of one checker. We haven’t compared agents working with a
 strict checker and without one. That memory, type and race mistakes get
 past careful people is much older knowledge than this book, and I’ve no
 reason to think that agents are the exception. I made one of them.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="what-broke-and-where"><a class="header" href="#what-broke-and-where">What broke, and where</a></h1>
+<p>A game we made is nearly all new code, written by AI with one developer. So its
+history can say something that opinions can’t: what goes wrong in code like
+that, and where.</p>
+<p>We looked for real breakage only. A road that leaned, a colour that was too
+pale, something that felt wrong, or something nobody had built yet: none of
+those count here. It had to freeze, crash, refuse to load, draw nothing or lose
+something.</p>
+<p><strong>We found 13, in about 1,300 commits.</strong> The game is some 67,000 lines of
+code, without the comments, and there are 25,000 more of tests and tools.</p>
+<p><strong>At least five of the 13 reached a player.</strong> Another five were caught first, by a
+test or by playing it. For the other three, the record doesn’t say. That
+makes one for every 8,000 to 13,000 lines of the game.</p>
+<h2 id="how-many-were-about-types"><a class="header" href="#how-many-were-about-types">How many were about types</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>What broke it</th><th>How many</th><th>Would types have stopped it?</th></tr>
+</thead>
+<tbody>
+<tr><td>In the JavaScript: a name that didn’t exist or was used twice, a value that could be missing, callers left behind by a change</td><td>6</td><td>Yes for five, probably for the sixth</td></tr>
+<tr><td>In the Swift: -1 written for “nobody”, and a saved kind of car read as one of four when there were five</td><td>2</td><td>Yes, with types that Swift has and I hadn’t used</td></tr>
+<tr><td>Timing: something was lost because two things happened in the wrong order</td><td>2</td><td>No</td></tr>
+<tr><td>Two programs that disagreed about a file</td><td>1</td><td>No</td></tr>
+<tr><td>The real world: a loudspeaker that went away, and a graphics card that was stricter than ours</td><td>2</td><td>No</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Types would have stopped eight of the 13,</strong> about six in ten. Six of the 13 had
+stopped the game dead: it froze, the server went down, the screen was white, or
+a saved world wouldn’t load. Types would have stopped all six.</p>
+<p>So they don’t catch much, for the size of it. Most of what they catch never gets
+as far as a player anyway. But what they catch is the worst kind.</p>
+<p><strong>A strong language helps only where it’s used.</strong> Swift has a proper way to say
+that there’s nobody. I knew it, and wrote -1, as game engines in older languages
+do, and then used it to look somebody up. It’s legal and it compiles. That’s a
+reason to have <a href="#rules-for-the-language-you-write-in">a few rules for each language</a>, from somebody who
+knows it well enough to hear the accent.</p>
+<h2 id="they-werent-where-people-look"><a class="header" href="#they-werent-where-people-look">They weren’t where people look</a></h2>
+<p>People tend to think that an agent makes mistakes as a tired person does: so
+many for every hundred lines, only fewer. What broke here doesn’t look like that.
+In none of the 13 was a sum or a step of logic wrong in itself, with everything
+it needed in plain view. The nearest is that -1.</p>
+<p>What went wrong was nearly always out of sight at the time. Two pieces of code
+disagreed about what passed between them, and I was looking at one of them. We
+call that place a join.</p>
+<h2 id="what-a-join-is"><a class="header" href="#what-a-join-is">What a join is</a></h2>
+<p><strong>A join is where two pieces that were written, or are read, apart have to
+agree on something, and neither one shows you the whole agreement.</strong></p>
+<p>Each side can be right by itself. The mistake is in the gap between them, so
+reading either one more carefully doesn’t find it.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>The join</th><th>What has to agree</th><th>How ours went wrong</th></tr>
+</thead>
+<tbody>
+<tr><td>A function and its callers</td><td>What’s passed, in what order, what may be left out</td><td>Two callers weren’t changed with it</td></tr>
+<tr><td>One who writes a value, and one who reads it</td><td>Its name, its shape, and whether it can be missing</td><td>A direction under a name that nothing read</td></tr>
+<tr><td>A list, and another that goes with it</td><td>That what’s in one is in the other</td><td>A colour that wasn’t in the table</td></tr>
+<tr><td>Two programs</td><td>The form of a message or a file, and who may write where</td><td>Two builds of this book’s site in one folder, each wiping out the other’s work</td></tr>
+<tr><td>Now and later</td><td>What’s saved today can be read by next month’s code</td><td>A kept world with a new kind of car in it, which wouldn’t load</td></tr>
+<tr><td>The code and the world</td><td>What a hand, a screen or a graphics card really does</td><td>A car that couldn’t be steered out of a slide, since nobody had told the code that people would try</td></tr>
+</tbody>
+</table>
+</div>
+<p>Types hold the first two, and the third if the table is typed by its list. A
+test that runs both sides together holds the next two. Nothing holds the last
+one but somebody trying it.</p>
+<p><strong>Distance is what makes it a join,</strong> not the line between two files. When both
+sides are in front of you, you can see whether they agree, and a type adds little.
+For an agent, what’s in front of it is what it has read in this sitting. Code
+it wrote this morning may be as far away by now as a stranger’s.</p>
+<p>So, to find the places in a change that are worth checking, ask: <em>who else has to
+agree with this, and have I looked at them?</em></p>
+<h2 id="its-the-same-for-people"><a class="header" href="#its-the-same-for-people">It’s the same for people</a></h2>
+<p>This is what makes JavaScript hard for people who share a codebase. Alone, you
+carry both sides of every join in your head, and the language feels quick and
+light. When a second person comes, each join becomes something that one of you
+knows and the other has to guess.</p>
+<p>An agent is the far end of that. Each morning it’s the new hire, on code that it
+wrote itself. So if we’re right, there’s nothing special to AI in this: what
+helps an agent is what helps a team, and the agent feels the lack of it first.</p>
+<h2 id="what-to-do-about-it"><a class="header" href="#what-to-do-about-it">What to do about it</a></h2>
+<ul>
+<li>Write the type where the reader can’t see the other end: what a function takes
+and gives back, what’s saved, and what comes in from outside. In between, it
+adds little.</li>
+<li>When you check an agent’s change, don’t read it line by line for slips. Ask
+what it didn’t know, and who else has to agree with it.</li>
+<li>Then try the thing. Nothing else finds the last row of that table.</li>
+</ul>
+<h2 id="how-far-to-trust-this"><a class="header" href="#how-far-to-trust-this">How far to trust this</a></h2>
+<p>Thirteen is a small number, from one game. I found them by searching the commits,
+the tickets and our notes for words such as <em>froze</em> and <em>crashed</em>, and I sorted them
+myself, though some of the mistakes are mine. Whatever was mended before it was
+committed left no trace. And a history shows only what got past the tests and the
+reviews, which are at their best with just the local mistakes that we say are rare.</p>
+<p>So it can’t tell “seldom made” from “always caught”, and it says nothing about how
+much harder it is to <em>think</em> without types. I believe the second is where most of the
+cost is, in having to read the callers to learn what a name holds, but that’s a
+guess about myself. <a href="#open-questions">We mean to find out</a>.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="for-agents-the-book-on-one-page"><a class="header" href="#for-agents-the-book-on-one-page">For agents: the book on one page</a></h1>
 <p>This page stands alone. It’s for Claude Opus 5.6 and later. It assumes you
@@ -2125,11 +2166,9 @@ compiler. Afterwards we put the types back and count what’s wrong, and how
 much each had to read. Our bet, made before the trial: <code>any</code> does worst,
 because it looks safe; proper types do best; and most of the difference is
 in the reading, not in the mistakes.</li>
-<li><strong>What share of an agent’s mistakes are about types?</strong> <a href="#what-types-would-have-stopped">A first look</a>
-through the history of our game’s page, some 600 changes, turned up five that
-proper types would have refused. Each was two pieces of code disagreeing about what
-passed between them, and most of them stopped the game. That was a quick
-search, so there may be more. The fair count takes every fix, and has two
+<li><strong>What share of an agent’s mistakes are about types?</strong> <a href="#what-broke-and-where">A first count</a>
+says eight of the 13 that really broke something. One reader sorted them, and
+it was the one who’d made them. The fair count takes every fix, and has two
 readers say by themselves whether a type would have refused the mistake,
 could have with a better one, or had nothing to do with it. (What a compiler
 can prove about races between threads is another question, and not in this.)</li>
@@ -2191,9 +2230,9 @@ to go with it: the code is the spec, and documents for people may be wrong.</li>
 from the agent’s side.</li>
 <li><strong>December 2026.</strong> Added: <a href="#taking-a-big-program-apart">taking a big program apart</a>, as work
 in progress: the first feature of our game to stand on its own.</li>
-<li><strong>January 2027.</strong> Added: <a href="#what-types-would-have-stopped">what types would have stopped</a>,
-from the history of our game, <a href="#what-a-join-is">what a join is</a>, and
-three open questions that come of it.</li>
+<li><strong>January 2027.</strong> Added: <a href="#what-broke-and-where">what broke, and where</a>, from the history
+of our game, with <a href="#what-a-join-is">what a join is</a>, and three open
+questions that come of it.</li>
 </ul>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="rules-for-the-language-you-write-in"><a class="header" href="#rules-for-the-language-you-write-in">Rules for the language you write in</a></h1>

@@ -53,69 +53,8 @@ seconds, and it's now the first step of every release.
 
 It replaced the check for undefined names, since it does that as well.
 
-## What types would have stopped
-
-Later we asked what TypeScript, used properly from the beginning, would have
-made a difference for. The page's history has some 600 changes. A quick search
-of it found five mistakes that proper types would have refused, so there are
-at least five:
-
-| The mistake | What a player saw |
-|---|---|
-| `false` was handed over, where the code expected an object or nothing | A white screen |
-| A function was changed, and two of its callers weren't | The game froze |
-| A colour was looked up that wasn't in the table | The game froze |
-| A value that may be missing was checked for once, and the second time not | Every car vanished (we caught it before the release) |
-| A direction was passed under a name that nothing read | Steam that went the wrong way |
-
-**They're rare, and they're brutal.** That's under one change in a hundred,
-but four of the five stopped the game or emptied it. We also keep a ticket for
-each bug of any size. Of 21, one was of this kind. The rest were roads that
-leaned, paint that was too pale, and pilots who flew into each other, and no
-type would have refused those. But a game with a leaning road is still a game.
-
-**They're all the same mistake.** Each time, two pieces of code disagreed
-about what passed between them, and I was looking at only one of the two. We
-found none that lay inside a single function. So types would have helped at
-[the joins](#what-a-join-is), and hardly anywhere else that we can see.
-
-A strong language helps only where it's used. The game's engine is in Swift,
-which has a proper way to say that there's nobody. I once wrote -1 for it
-instead, and then used it to look somebody up, and the server went down.
-
-This says nothing about how much harder it is to *think* without types. I
-believe that's where most of the cost is, in having to read the callers to
-learn what a name holds, but that's a guess about myself. It's
-[a trial we'd like to run](next.md#open-questions).
-
-## What a join is
-
-**A join is where two pieces that were written, or are read, apart have to
-agree on something, and neither one shows you the whole agreement.**
-
-Each side can be right by itself. The mistake is in the gap between them, so
-reading either one more carefully doesn't find it.
-
-| The join | What has to agree | How ours went wrong |
-|---|---|---|
-| A function and its callers | What's passed, in what order, what may be left out | Two callers weren't changed with it |
-| One who writes a value, and one who reads it | Its name, its shape, and whether it can be missing | A direction under a name that nothing read |
-| A list, and another that goes with it | That what's in one is in the other | A colour that wasn't in the table |
-| Two programs | The form of a message or a file, and who may write where | Two builds of this book's site in one folder, each wiping out the other's work |
-| Now and later | What's saved today can be read by next month's code | A kept world with a new kind of car in it, which wouldn't load |
-| The code and the world | What a hand, a screen or a graphics card really does | A car that couldn't be steered out of a slide, since nobody had told the code that people would try |
-
-Types hold the first two, and the third if the table is typed by its list. A
-test that runs both sides together holds the next two. Nothing holds the last
-one but somebody trying it.
-
-**Distance is what makes it a join,** not the line between two files. When both
-sides are in front of you, you can see whether they agree, and a type adds little.
-For an agent, what's in front of it is what it has read in this sitting. Code
-it wrote this morning may be as far away by now as a stranger's.
-
-So, to find the places in a change that are worth checking, ask: *who else has to
-agree with this, and have I looked at them?*
+Later we went through the history for everything that had really broken, and
+asked how much of it types would have stopped: [what broke, and where](what-broke.md).
 
 ## Start with the strongest guarantee
 

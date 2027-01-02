@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-fb576389.js";
+            window.path_to_searchindex_js = "searchindex-907787ef.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-31e382d4.js"></script>
+        <script src="toc-627ec1dd.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -215,11 +215,9 @@ compiler. Afterwards we put the types back and count what’s wrong, and how
 much each had to read. Our bet, made before the trial: <code>any</code> does worst,
 because it looks safe; proper types do best; and most of the difference is
 in the reading, not in the mistakes.</li>
-<li><strong>What share of an agent’s mistakes are about types?</strong> <a href="tools.html#what-types-would-have-stopped">A first look</a>
-through the history of our game’s page, some 600 changes, turned up five that
-proper types would have refused. Each was two pieces of code disagreeing about what
-passed between them, and most of them stopped the game. That was a quick
-search, so there may be more. The fair count takes every fix, and has two
+<li><strong>What share of an agent’s mistakes are about types?</strong> <a href="what-broke.html">A first count</a>
+says eight of the 13 that really broke something. One reader sorted them, and
+it was the one who’d made them. The fair count takes every fix, and has two
 readers say by themselves whether a type would have refused the mistake,
 could have with a better one, or had nothing to do with it. (What a compiler
 can prove about races between threads is another question, and not in this.)</li>
@@ -228,7 +226,7 @@ an agent slips as a tired person does, at some rate for every hundred lines,
 only a lower one. We don’t think so. The developer’s claim, from watching: the
 more local a problem is, the less likely there’s an error in it, and with the
 whole picture and the right intention there’s hardly ever one. What goes wrong is
-what the agent wasn’t looking at: the other side of <a href="tools.html#what-a-join-is">a join</a>, half of what was
+what the agent wasn’t looking at: the other side of <a href="what-broke.html#what-a-join-is">a join</a>, half of what was
 wanted, or what a real person’s hands would do. We’ll sort every fix in our
 history by where its cause lay. One thing to watch for: history holds only what got
 past the tests and the reviews, and those are at their best with what’s
@@ -281,9 +279,9 @@ to go with it: the code is the spec, and documents for people may be wrong.</li>
 from the agent’s side.</li>
 <li><strong>December 2026.</strong> Added: <a href="splitting.html">taking a big program apart</a>, as work
 in progress: the first feature of our game to stand on its own.</li>
-<li><strong>January 2027.</strong> Added: <a href="tools.html#what-types-would-have-stopped">what types would have stopped</a>,
-from the history of our game, <a href="tools.html#what-a-join-is">what a join is</a>, and
-three open questions that come of it.</li>
+<li><strong>January 2027.</strong> Added: <a href="what-broke.html">what broke, and where</a>, from the history
+of our game, with <a href="what-broke.html#what-a-join-is">what a join is</a>, and three open
+questions that come of it.</li>
 </ul>
 
                     </main>

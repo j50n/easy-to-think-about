@@ -37,11 +37,9 @@ When a rule changes, the history below says why.
   much each had to read. Our bet, made before the trial: `any` does worst,
   because it looks safe; proper types do best; and most of the difference is
   in the reading, not in the mistakes.
-- **What share of an agent's mistakes are about types?** [A first look](tools.md#what-types-would-have-stopped)
-  through the history of our game's page, some 600 changes, turned up five that
-  proper types would have refused. Each was two pieces of code disagreeing about what
-  passed between them, and most of them stopped the game. That was a quick
-  search, so there may be more. The fair count takes every fix, and has two
+- **What share of an agent's mistakes are about types?** [A first count](what-broke.md)
+  says eight of the 13 that really broke something. One reader sorted them, and
+  it was the one who'd made them. The fair count takes every fix, and has two
   readers say by themselves whether a type would have refused the mistake,
   could have with a better one, or had nothing to do with it. (What a compiler
   can prove about races between threads is another question, and not in this.)
@@ -50,7 +48,7 @@ When a rule changes, the history below says why.
   only a lower one. We don't think so. The developer's claim, from watching: the
   more local a problem is, the less likely there's an error in it, and with the
   whole picture and the right intention there's hardly ever one. What goes wrong is
-  what the agent wasn't looking at: the other side of [a join](tools.md#what-a-join-is), half of what was
+  what the agent wasn't looking at: the other side of [a join](what-broke.md#what-a-join-is), half of what was
   wanted, or what a real person's hands would do. We'll sort every fix in our
   history by where its cause lay. One thing to watch for: history holds only what got
   past the tests and the reviews, and those are at their best with what's
@@ -104,6 +102,6 @@ find, above all where it disagrees with us. Open an issue on
   from the agent's side.
 - **December 2026.** Added: [taking a big program apart](splitting.md), as work
   in progress: the first feature of our game to stand on its own.
-- **January 2027.** Added: [what types would have stopped](tools.md#what-types-would-have-stopped),
-  from the history of our game, [what a join is](tools.md#what-a-join-is), and
-  three open questions that come of it.
+- **January 2027.** Added: [what broke, and where](what-broke.md), from the history
+  of our game, with [what a join is](what-broke.md#what-a-join-is), and three open
+  questions that come of it.

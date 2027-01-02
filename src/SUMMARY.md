@@ -32,6 +32,7 @@
 - [Does a glossary help?](glossary.md)
 - [Long functions or short](functions.md)
 - [When a rule is a missing tool](tools.md)
+- [What broke, and where](what-broke.md)
 
 # Using it
 
