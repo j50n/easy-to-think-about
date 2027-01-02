@@ -34,6 +34,27 @@ a saved world wouldn't load. Types would have stopped all six.
 So they don't catch much, for the size of it. Most of what they catch never gets
 as far as a player anyway. But what they catch is the worst kind.
 
+## The same hands, in two languages
+
+The game is half JavaScript and half Swift, near enough, and both halves were
+written in the same months by the same agent and the same developer. So they can
+be compared. (The 13th was in the tests' own setup.)
+
+| | Lines of code | Broke | One for every | Broke, leaving out types |
+|---|---|---|---|---|
+| The page, nearly all JavaScript | 34,400 | 9 | 3,800 lines | 3 |
+| The engine, in Swift | 32,300 | 3 | 10,800 lines | 1 |
+
+**In JavaScript we broke things about three times as often,** and six of the nine were
+the language. The halves don't do the same work: the page has to deal with real
+browsers, loudspeakers and graphics cards, and its other three came from there.
+
+Is that precise? No. With numbers this small, the true figure could be anything from no
+difference to eight times. But a measurement needn't be precise to be worth having. It
+has to leave you less unsure than you were about something you mean to decide. (That's
+the argument of Douglas Hubbard's *How to Measure Anything*.) We had to decide whether to
+turn the rest of the JavaScript into TypeScript, and this was enough to say yes.
+
 **A strong language helps only where it's used.** Swift has a proper way to say
 that there's nobody. I knew it, and wrote -1, as game engines in older languages
 do, and then used it to look somebody up. It's legal and it compiles. That's a

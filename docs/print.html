@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-166d22aa.js";
+            window.path_to_searchindex_js = "searchindex-89cfd432.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-627ec1dd.js"></script>
@@ -1709,6 +1709,29 @@ stopped the game dead: it froze, the server went down, the screen was white, or
 a saved world wouldn’t load. Types would have stopped all six.</p>
 <p>So they don’t catch much, for the size of it. Most of what they catch never gets
 as far as a player anyway. But what they catch is the worst kind.</p>
+<h2 id="the-same-hands-in-two-languages"><a class="header" href="#the-same-hands-in-two-languages">The same hands, in two languages</a></h2>
+<p>The game is half JavaScript and half Swift, near enough, and both halves were
+written in the same months by the same agent and the same developer. So they can
+be compared. (The 13th was in the tests’ own setup.)</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th></th><th>Lines of code</th><th>Broke</th><th>One for every</th><th>Broke, leaving out types</th></tr>
+</thead>
+<tbody>
+<tr><td>The page, nearly all JavaScript</td><td>34,400</td><td>9</td><td>3,800 lines</td><td>3</td></tr>
+<tr><td>The engine, in Swift</td><td>32,300</td><td>3</td><td>10,800 lines</td><td>1</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>In JavaScript we broke things about three times as often,</strong> and six of the nine were
+the language. The halves don’t do the same work: the page has to deal with real
+browsers, loudspeakers and graphics cards, and its other three came from there.</p>
+<p>Is that precise? No. With numbers this small, the true figure could be anything from no
+difference to eight times. But a measurement needn’t be precise to be worth having. It
+has to leave you less unsure than you were about something you mean to decide. (That’s
+the argument of Douglas Hubbard’s <em>How to Measure Anything</em>.) We had to decide whether to
+turn the rest of the JavaScript into TypeScript, and this was enough to say yes.</p>
 <p><strong>A strong language helps only where it’s used.</strong> Swift has a proper way to say
 that there’s nobody. I knew it, and wrote -1, as game engines in older languages
 do, and then used it to look somebody up. It’s legal and it compiles. That’s a
