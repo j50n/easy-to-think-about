@@ -50,7 +50,7 @@ When a rule changes, the history below says why.
   only a lower one. We don't think so. The developer's claim, from watching: the
   more local a problem is, the less likely there's an error in it, and with the
   whole picture and the right intention there's hardly ever one. What goes wrong is
-  what the agent wasn't looking at: the other side of a join, half of what was
+  what the agent wasn't looking at: the other side of [a join](tools.md#what-a-join-is), half of what was
   wanted, or what a real person's hands would do. We'll sort every fix in our
   history by where its cause lay. One thing to watch for: history holds only what got
   past the tests and the reviews, and those are at their best with what's
@@ -105,4 +105,5 @@ find, above all where it disagrees with us. Open an issue on
 - **December 2026.** Added: [taking a big program apart](splitting.md), as work
   in progress: the first feature of our game to stand on its own.
 - **January 2027.** Added: [what types would have stopped](tools.md#what-types-would-have-stopped),
-  from the history of our game, and two open questions that come of it.
+  from the history of our game, [what a join is](tools.md#what-a-join-is), and
+  three open questions that come of it.

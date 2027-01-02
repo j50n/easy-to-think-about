@@ -37,7 +37,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-7b9c68f6.js";
+            window.path_to_searchindex_js = "searchindex-fb576389.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-31e382d4.js"></script>
@@ -1604,7 +1604,7 @@ type would have refused those. But a game with a leaning road is still a game.</
 <p><strong>They’re all the same mistake.</strong> Each time, two pieces of code disagreed
 about what passed between them, and I was looking at only one of the two. We
 found none that lay inside a single function. So types would have helped at
-the joins, and hardly anywhere else that we can see.</p>
+<a href="#what-a-join-is">the joins</a>, and hardly anywhere else that we can see.</p>
 <p>A strong language helps only where it’s used. The game’s engine is in Swift,
 which has a proper way to say that there’s nobody. I once wrote -1 for it
 instead, and then used it to look somebody up, and the server went down.</p>
@@ -1612,6 +1612,35 @@ instead, and then used it to look somebody up, and the server went down.</p>
 believe that’s where most of the cost is, in having to read the callers to
 learn what a name holds, but that’s a guess about myself. It’s
 <a href="#open-questions">a trial we’d like to run</a>.</p>
+<h2 id="what-a-join-is"><a class="header" href="#what-a-join-is">What a join is</a></h2>
+<p><strong>A join is where two pieces that were written, or are read, apart have to
+agree on something, and neither one shows you the whole agreement.</strong></p>
+<p>Each side can be right by itself. The mistake is in the gap between them, so
+reading either one more carefully doesn’t find it.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>The join</th><th>What has to agree</th><th>How ours went wrong</th></tr>
+</thead>
+<tbody>
+<tr><td>A function and its callers</td><td>What’s passed, in what order, what may be left out</td><td>Two callers weren’t changed with it</td></tr>
+<tr><td>One who writes a value, and one who reads it</td><td>Its name, its shape, and whether it can be missing</td><td>A direction under a name that nothing read</td></tr>
+<tr><td>A list, and another that goes with it</td><td>That what’s in one is in the other</td><td>A colour that wasn’t in the table</td></tr>
+<tr><td>Two programs</td><td>The form of a message or a file, and who may write where</td><td>Two builds of this book’s site in one folder, each wiping out the other’s work</td></tr>
+<tr><td>Now and later</td><td>What’s saved today can be read by next month’s code</td><td>A kept world with a new kind of car in it, which wouldn’t load</td></tr>
+<tr><td>The code and the world</td><td>What a hand, a screen or a graphics card really does</td><td>A car that couldn’t be steered out of a slide, since nobody had told the code that people would try</td></tr>
+</tbody>
+</table>
+</div>
+<p>Types hold the first two, and the third if the table is typed by its list. A
+test that runs both sides together holds the next two. Nothing holds the last
+one but somebody trying it.</p>
+<p><strong>Distance is what makes it a join,</strong> not the line between two files. When both
+sides are in front of you, you can see whether they agree, and a type adds little.
+For an agent, what’s in front of it is what it has read in this sitting. Code
+it wrote this morning may be as far away by now as a stranger’s.</p>
+<p>So, to find the places in a change that are worth checking, ask: <em>who else has to
+agree with this, and have I looked at them?</em></p>
 <h2 id="start-with-the-strongest-guarantee"><a class="header" href="#start-with-the-strongest-guarantee">Start with the strongest guarantee</a></h2>
 <p>Three kinds of mistake deserve the strongest tool you can get, because
 they’re the ones that get past reasoning, mine and yours:</p>
@@ -2109,7 +2138,7 @@ an agent slips as a tired person does, at some rate for every hundred lines,
 only a lower one. We don’t think so. The developer’s claim, from watching: the
 more local a problem is, the less likely there’s an error in it, and with the
 whole picture and the right intention there’s hardly ever one. What goes wrong is
-what the agent wasn’t looking at: the other side of a join, half of what was
+what the agent wasn’t looking at: the other side of <a href="#what-a-join-is">a join</a>, half of what was
 wanted, or what a real person’s hands would do. We’ll sort every fix in our
 history by where its cause lay. One thing to watch for: history holds only what got
 past the tests and the reviews, and those are at their best with what’s
@@ -2163,7 +2192,8 @@ from the agent’s side.</li>
 <li><strong>December 2026.</strong> Added: <a href="#taking-a-big-program-apart">taking a big program apart</a>, as work
 in progress: the first feature of our game to stand on its own.</li>
 <li><strong>January 2027.</strong> Added: <a href="#what-types-would-have-stopped">what types would have stopped</a>,
-from the history of our game, and two open questions that come of it.</li>
+from the history of our game, <a href="#what-a-join-is">what a join is</a>, and
+three open questions that come of it.</li>
 </ul>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="rules-for-the-language-you-write-in"><a class="header" href="#rules-for-the-language-you-write-in">Rules for the language you write in</a></h1>

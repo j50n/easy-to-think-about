@@ -1606,7 +1606,7 @@ type would have refused those. But a game with a leaning road is still a game.
 **They're all the same mistake.** Each time, two pieces of code disagreed
 about what passed between them, and I was looking at only one of the two. We
 found none that lay inside a single function. So types would have helped at
-the joins, and hardly anywhere else that we can see.
+[the joins](#what-a-join-is), and hardly anywhere else that we can see.
 
 A strong language helps only where it's used. The game's engine is in Swift,
 which has a proper way to say that there's nobody. I once wrote -1 for it
@@ -1616,6 +1616,35 @@ This says nothing about how much harder it is to *think* without types. I
 believe that's where most of the cost is, in having to read the callers to
 learn what a name holds, but that's a guess about myself. It's
 [a trial we'd like to run](next.md#open-questions).
+
+## What a join is
+
+**A join is where two pieces that were written, or are read, apart have to
+agree on something, and neither one shows you the whole agreement.**
+
+Each side can be right by itself. The mistake is in the gap between them, so
+reading either one more carefully doesn't find it.
+
+| The join | What has to agree | How ours went wrong |
+|---|---|---|
+| A function and its callers | What's passed, in what order, what may be left out | Two callers weren't changed with it |
+| One who writes a value, and one who reads it | Its name, its shape, and whether it can be missing | A direction under a name that nothing read |
+| A list, and another that goes with it | That what's in one is in the other | A colour that wasn't in the table |
+| Two programs | The form of a message or a file, and who may write where | Two builds of this book's site in one folder, each wiping out the other's work |
+| Now and later | What's saved today can be read by next month's code | A kept world with a new kind of car in it, which wouldn't load |
+| The code and the world | What a hand, a screen or a graphics card really does | A car that couldn't be steered out of a slide, since nobody had told the code that people would try |
+
+Types hold the first two, and the third if the table is typed by its list. A
+test that runs both sides together holds the next two. Nothing holds the last
+one but somebody trying it.
+
+**Distance is what makes it a join,** not the line between two files. When both
+sides are in front of you, you can see whether they agree, and a type adds little.
+For an agent, what's in front of it is what it has read in this sitting. Code
+it wrote this morning may be as far away by now as a stranger's.
+
+So, to find the places in a change that are worth checking, ask: *who else has to
+agree with this, and have I looked at them?*
 
 ## Start with the strongest guarantee
 
@@ -2005,7 +2034,7 @@ When a rule changes, the history below says why.
   only a lower one. We don't think so. The developer's claim, from watching: the
   more local a problem is, the less likely there's an error in it, and with the
   whole picture and the right intention there's hardly ever one. What goes wrong is
-  what the agent wasn't looking at: the other side of a join, half of what was
+  what the agent wasn't looking at: the other side of [a join](tools.md#what-a-join-is), half of what was
   wanted, or what a real person's hands would do. We'll sort every fix in our
   history by where its cause lay. One thing to watch for: history holds only what got
   past the tests and the reviews, and those are at their best with what's
@@ -2060,7 +2089,8 @@ find, above all where it disagrees with us. Open an issue on
 - **December 2026.** Added: [taking a big program apart](splitting.md), as work
   in progress: the first feature of our game to stand on its own.
 - **January 2027.** Added: [what types would have stopped](tools.md#what-types-would-have-stopped),
-  from the history of our game, and two open questions that come of it.
+  from the history of our game, [what a join is](tools.md#what-a-join-is), and
+  three open questions that come of it.
 
 # Rules for the language you write in
 
