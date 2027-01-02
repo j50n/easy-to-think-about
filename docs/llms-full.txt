@@ -1706,7 +1706,8 @@ makes one for every 8,000 to 13,000 lines of the game.
 | Two programs that disagreed about a file | 1 | No |
 | The real world: a loudspeaker that went away, and a graphics card that was stricter than ours | 2 | No |
 
-**Types would have stopped eight of the 13,** about six in ten. Six of the 13 had
+**Of the ones we've found, types would have stopped eight of 13,** about six in
+ten. Six of the 13 had
 stopped the game dead: it froze, the server went down, the screen was white, or
 a saved world wouldn't load. Types would have stopped all six.
 
@@ -1804,7 +1805,15 @@ myself, though some of the mistakes are mine. Whatever was mended before it was
 committed left no trace. And a history shows only what got past the tests and the
 reviews, which are at their best with just the local mistakes that we say are rare.
 
-So it can't tell "seldom made" from "always caught", and it says nothing about how
+**These are the ones we've found.** There are surely others that nobody has met yet,
+so six in ten is a share of what was found, and not of what's there. We'd guess that the
+true share is lower, perhaps four or five in ten. A mistake about types is loud: it
+stops the game, and somebody notices. One of timing may show once in a thousand
+evenings, and wait a year to be seen. Against that, most of the page is still plain
+JavaScript under a gentle check, so a few more about types may be waiting in
+corners where nobody has been.
+
+And the history can't tell "seldom made" from "always caught", and it says nothing about how
 much harder it is to *think* without types. I believe the second is where most of the
 cost is, in having to read the callers to learn what a name holds, but that's a
 guess about myself. [We mean to find out](next.md#open-questions).
