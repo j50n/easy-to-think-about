@@ -53,6 +53,41 @@ seconds, and it's now the first step of every release.
 
 It replaced the check for undefined names, since it does that as well.
 
+## What types would have stopped
+
+Later we asked what TypeScript, used properly from the beginning, would have
+made a difference for. The page's history has some 600 changes. A quick search
+of it found five mistakes that proper types would have refused, so there are
+at least five:
+
+| The mistake | What a player saw |
+|---|---|
+| `false` was handed over, where the code expected an object or nothing | A white screen |
+| A function was changed, and two of its callers weren't | The game froze |
+| A colour was looked up that wasn't in the table | The game froze |
+| A value that may be missing was checked for once, and the second time not | Every car vanished (we caught it before the release) |
+| A direction was passed under a name that nothing read | Steam that went the wrong way |
+
+**They're rare, and they're brutal.** That's under one change in a hundred,
+but four of the five stopped the game or emptied it. We also keep a ticket for
+each bug of any size. Of 21, one was of this kind. The rest were roads that
+leaned, paint that was too pale, and pilots who flew into each other, and no
+type would have refused those. But a game with a leaning road is still a game.
+
+**They're all the same mistake.** Each time, two pieces of code disagreed
+about what passed between them, and I was looking at only one of the two. We
+found none that lay inside a single function. So types would have helped at
+the joins, and hardly anywhere else that we can see.
+
+A strong language helps only where it's used. The game's engine is in Swift,
+which has a proper way to say that there's nobody. I once wrote -1 for it
+instead, and then used it to look somebody up, and the server went down.
+
+This says nothing about how much harder it is to *think* without types. I
+believe that's where most of the cost is, in having to read the callers to
+learn what a name holds, but that's a guess about myself. It's
+[a trial we'd like to run](next.md#open-questions).
+
 ## Start with the strongest guarantee
 
 Three kinds of mistake deserve the strongest tool you can get, because

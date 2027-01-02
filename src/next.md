@@ -37,9 +37,9 @@ When a rule changes, the history below says why.
   much each had to read. Our bet, made before the trial: `any` does worst,
   because it looks safe; proper types do best; and most of the difference is
   in the reading, not in the mistakes.
-- **What share of an agent's mistakes are about types?** A first look through
-  the history of our game's page, some 600 changes, turned up five that proper
-  types would have refused. Each was two pieces of code disagreeing about what
+- **What share of an agent's mistakes are about types?** [A first look](tools.md#what-types-would-have-stopped)
+  through the history of our game's page, some 600 changes, turned up five that
+  proper types would have refused. Each was two pieces of code disagreeing about what
   passed between them, and most of them stopped the game. That was a quick
   search, so there may be more. The fair count takes every fix, and has two
   readers say by themselves whether a type would have refused the mistake,
@@ -92,3 +92,5 @@ find, above all where it disagrees with us. Open an issue on
   from the agent's side.
 - **December 2026.** Added: [taking a big program apart](splitting.md), as work
   in progress: the first feature of our game to stand on its own.
+- **January 2027.** Added: [what types would have stopped](tools.md#what-types-would-have-stopped),
+  from the history of our game, and two open questions that come of it.

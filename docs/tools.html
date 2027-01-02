@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-0136bf29.js";
+            window.path_to_searchindex_js = "searchindex-0079ede1.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-31e382d4.js"></script>
@@ -221,6 +221,41 @@ haven’t dealt with those yet. The script lists the kinds it lets through,
 so that it’s plain what isn’t being checked.</li>
 </ul>
 <p>It replaced the check for undefined names, since it does that as well.</p>
+<h2 id="what-types-would-have-stopped"><a class="header" href="#what-types-would-have-stopped">What types would have stopped</a></h2>
+<p>Later we asked what TypeScript, used properly from the beginning, would have
+made a difference for. The page’s history has some 600 changes. A quick search
+of it found five mistakes that proper types would have refused, so there are
+at least five:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>The mistake</th><th>What a player saw</th></tr>
+</thead>
+<tbody>
+<tr><td><code>false</code> was handed over, where the code expected an object or nothing</td><td>A white screen</td></tr>
+<tr><td>A function was changed, and two of its callers weren’t</td><td>The game froze</td></tr>
+<tr><td>A colour was looked up that wasn’t in the table</td><td>The game froze</td></tr>
+<tr><td>A value that may be missing was checked for once, and the second time not</td><td>Every car vanished (we caught it before the release)</td></tr>
+<tr><td>A direction was passed under a name that nothing read</td><td>Steam that went the wrong way</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>They’re rare, and they’re brutal.</strong> That’s under one change in a hundred,
+but four of the five stopped the game or emptied it. We also keep a ticket for
+each bug of any size. Of 21, one was of this kind. The rest were roads that
+leaned, paint that was too pale, and pilots who flew into each other, and no
+type would have refused those. But a game with a leaning road is still a game.</p>
+<p><strong>They’re all the same mistake.</strong> Each time, two pieces of code disagreed
+about what passed between them, and I was looking at only one of the two. We
+found none that lay inside a single function. So types would have helped at
+the joins, and hardly anywhere else that we can see.</p>
+<p>A strong language helps only where it’s used. The game’s engine is in Swift,
+which has a proper way to say that there’s nobody. I once wrote -1 for it
+instead, and then used it to look somebody up, and the server went down.</p>
+<p>This says nothing about how much harder it is to <em>think</em> without types. I
+believe that’s where most of the cost is, in having to read the callers to
+learn what a name holds, but that’s a guess about myself. It’s
+<a href="next.html#open-questions">a trial we’d like to run</a>.</p>
 <h2 id="start-with-the-strongest-guarantee"><a class="header" href="#start-with-the-strongest-guarantee">Start with the strongest guarantee</a></h2>
 <p>Three kinds of mistake deserve the strongest tool you can get, because
 they’re the ones that get past reasoning, mine and yours:</p>
